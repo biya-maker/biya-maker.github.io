@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="딴짓플레이 — 2026 생활 계산기 19개, 테스트 8개, 데일리 게임 5개">
-  <meta property="article:modified_time" content="2026-11-22">
+  <meta property="article:modified_time" content="2026-12-02">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
   <meta name="twitter:image:alt" content="딴짓플레이 — 2026 생활 계산기 19개, 테스트 8개, 데일리 게임 5개">
@@ -60,7 +60,7 @@
       {
         "@type": "Question",
         "name": "신용카드 소득공제는 얼마부터 받을 수 있나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "연간 카드·현금영수증 사용액이 총급여의 25%를 넘는 부분부터 공제됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 총급여 7,000만 원 이하라면 도서·공연·영화·체육시설 30%입니다. 기본한도는 총급여 7,000만 원 이하 300만 원(2026년 사용분부터 자녀 1명 350만 원, 2명 이상 400만 원), 초과 250만 원(자녀 1명 275만 원, 2명 이상 300만 원)입니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "연간 카드·현금영수증 사용액이 총급여의 25%를 넘는 부분부터 공제됩니다. 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 도서·공연·박물관·미술관·영화관람료·체육시설(문화체육 사용분) 30%이고, 문화체육 30%는 총급여 7,000만 원 이하만 적용되며 넘으면 신용카드 15%로 계산합니다. 기본한도는 총급여 7,000만 원 이하 300만 원(2026년 사용분부터 자녀 1명 350만 원, 2명 이상 400만 원), 초과 250만 원(자녀 1명 275만 원, 2명 이상 300만 원)입니다. 공제액이 기본한도를 넘으면 넘은 금액과 전통시장·대중교통 공제액(총급여 7,000만 원 이하면 문화체육 공제액까지 합산) 중 작은 금액을 연 300만 원(7,000만 원 초과는 200만 원)까지 추가로 공제합니다." }
       },
       {
         "@type": "Question",
@@ -75,7 +75,7 @@
       {
         "@type": "Question",
         "name": "월세 세액공제는 어떤 사람이 받을 수 있나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "총급여 8,000만 원(종합소득금액 7,000만 원) 이하인 무주택 세대의 세대주 또는 세대주의 배우자가 대상입니다. 국민주택규모(85㎡, 수도권 외 100㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 하고, 월세액은 연 1,000만 원까지 공제됩니다. 공제율은 총급여 5,500만 원 이하 17%, 초과 8,000만 원 이하 15%입니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "총급여 8,000만 원(종합소득금액 7,000만 원) 이하인 무주택 세대의 세대주가 대상입니다. 세대주가 월세액 세액공제, 주택마련저축 소득공제, 주택임차차입금 원리금상환액, 장기주택저당차입금 이자상환액 공제를 하나도 받지 않으면 세대원(세대 구성원)도 같은 요건으로 공제받을 수 있습니다. 2026년 귀속부터는 세대주와 다른 시·군·구에 사는 배우자도 요건을 갖추면 세대주와 별도로 추가 공제됩니다(두 사람 월세 합계 1,000만 원 한도). 국민주택규모(85㎡, 수도권 외 100㎡, 자녀 3명 이상 100㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 하고, 월세액은 연 1,000만 원까지 공제됩니다. 공제율은 총급여 5,500만 원 이하 17%, 초과 8,000만 원 이하 15%입니다." }
       },
       {
         "@type": "Question",
@@ -139,7 +139,7 @@
     <div class="wrap">
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
-          <span class="badge ok">2026년 11월 22일 기준</span>
+          <span class="badge ok">2026년 12월 2일 기준</span>
           <span style="display:flex;gap:6px">
             <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
@@ -234,9 +234,11 @@
             </label>
           </div>
           <label class="field">
-            <span>도서·공연·영화·체육시설 (30%, 총급여 7,000만 원 이하)</span>
+            <span>도서·공연·박물관·미술관·영화관람료·체육시설 (30%, 총급여 7,000만 원 이하)</span>
             <span class="input-row"><span class="input-wrap"><input id="culture" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span></span>
+            <span class="field-hint">총급여 7,000만 원을 넘으면 30% 대신 신용카드 사용분 15%로 계산합니다.</span>
           </label>
+          <p class="note-inline" style="margin-top:0">공제액이 기본한도(300만·250만 원)를 넘으면, 넘은 금액 안에서 전통시장·대중교통(총급여 7,000만 원 이하면 문화체육 포함) 공제액을 연 300만 원(7,000만 원 초과는 200만 원)까지 더 공제합니다.</p>
         </div>
 
         <div class="field-group">
@@ -335,7 +337,7 @@
       </div>
 
       <article class="article" id="guide">
-        <p class="updated">2026년 11월 22일 기준 · 읽는 시간 약 7분 · 2026년 귀속(2027년 1~2월 정산) 기준</p>
+        <p class="updated">2026년 12월 2일 기준 · 읽는 시간 약 7분 · 2026년 귀속(2027년 1~2월 정산) 기준</p>
         <h2 style="border-top:0;padding-top:0;margin-top:0" id="g1">1. 환급액은 다섯 단계로 만들어진다</h2>
         <p>연말정산은 세금을 더 내는 절차가 아니라, <strong>1년 동안 매달 급여에서 떼어 간 세금</strong>과 <strong>실제로 내야 할 세금</strong>을 비교해 차액을 돌려받거나 더 내는 절차입니다. 실제로 내야 할 세금을 결정세액, 이미 낸 세금을 기납부세액이라고 합니다. 결정세액이 기납부세액보다 작으면 환급, 크면 추가 납부입니다. 흔히 말하는 ‘13월의 월급’은 이 차액입니다.</p>
         <p>결정세액은 다음 다섯 단계로 계산합니다. 이 계산기도 같은 순서로 계산하고, 결과 화면에 각 단계의 금액을 그대로 보여 줍니다.</p>
@@ -354,6 +356,7 @@
             <thead><tr><th>항목</th><th>2026년 귀속 기준</th></tr></thead>
             <tbody>
               <tr><td>신용카드 등 기본한도</td><td>총급여 7,000만 원 이하 300만 원 → <strong>자녀 1명 350만 원, 2명 이상 400만 원</strong> / 7,000만 원 초과 250만 원 → 275만 원, 300만 원. 여기서 자녀는 <strong>20세 이하</strong>로 세고, 영유아도 포함됩니다</td></tr>
+              <tr><td>신용카드 등 추가한도</td><td>기본한도를 넘는 공제액이 있을 때만 <strong>전통시장·대중교통(총급여 7,000만 원 이하면 문화체육 포함) 공제액</strong>을 연 300만 원(7,000만 원 초과 200만 원)까지 더 공제합니다. 문화체육(도서·공연·박물관·미술관·영화관람료·체육시설) 30%는 총급여 7,000만 원 이하만이고, 넘으면 신용카드 15%로 봅니다</td></tr>
               <tr><td>자녀세액공제 대상</td><td>8세 이상 → <strong>9세 이상</strong>(2017년생 제외, 2016. 12. 31. 이전 출생). 금액은 1명 25만 원, 2명 55만 원, 3명부터 1명당 40만 원 추가. 2018년생 이하는 13세가 되는 과세기간(2031년 귀속)부터</td></tr>
               <tr><td>교육비 세액공제</td><td>9세 미만·초등 2학년 이하 자녀의 <strong>예체능 학원·체육시설 수강료</strong> 포함(1인 300만 원), 자녀 교육비의 소득요건 폐지</td></tr>
               <tr><td>월세 세액공제</td><td>무주택 <strong>주말부부 배우자</strong>도 추가 공제, 3자녀 이상 가구는 전용 100㎡까지</td></tr>
@@ -385,9 +388,11 @@
         <h2 id="g4">4. 자주 틀리는 지점</h2>
         <ul>
           <li><strong>연봉과 총급여를 혼동</strong> — 비과세 식대(월 20만 원), 자가운전보조금, 육아수당 등은 총급여에서 빠집니다. 연봉을 그대로 넣으면 세금이 실제보다 크게 나옵니다.</li>
-          <li><strong>카드 25% 문턱</strong> — 카드 공제는 쓴 금액 전체가 아니라 총급여의 25%를 넘는 부분에만 적용됩니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 없습니다.</li>
+          <li><strong>카드 25% 문턱</strong> — 카드 공제는 쓴 금액 전체가 아니라 총급여의 25%를 넘는 부분에만 적용됩니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 없습니다. 이 25%는 공제율이 낮은 신용카드 15% → 체크카드·현금영수증·문화체육 30% → 전통시장·대중교통 40% 순서로 채운 것으로 계산합니다.</li>
+          <li><strong>추가한도는 기본한도를 다 쓴 뒤에만</strong> — 전통시장·대중교통·문화체육 공제액을 더 받는 것은 기본한도(300만·250만 원)를 넘는 공제액이 있을 때뿐입니다. 기본한도에 여유가 있으면 전통시장에서 써도 추가 공제는 없습니다.</li>
           <li><strong>결정세액이 0원이면 환급도 0원</strong> — 세액공제를 더 받아도 낼 세금이 없으면 돌려받을 돈이 늘지 않습니다. 이 계산기는 결정세액을 0원 아래로 내리지 않습니다.</li>
           <li><strong>자녀 나이 기준을 하나로 착각</strong> — 자녀세액공제는 2026년 귀속 9세 이상(2017년생 제외)이지만, 기본공제·교육비·신용카드 기본한도는 20세 이하 자녀로 셉니다. 2017·2018년생 자녀는 카드 한도와 기본공제에는 들어가고 세액공제에서는 뺔니다.</li>
+          <li><strong>월세 공제는 세대주만 받는 것</strong> — 무주택 세대의 세대주가 기본 대상이고, 세대주가 월세액 세액공제·주택마련저축 소득공제·주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액 공제를 하나도 받지 않을 때만 세대원이 대신 받을 수 있습니다. 세대원이어도 무주택·소득·주택·전입 요건은 세대주와 똑같이 갖춰야 합니다.</li>
           <li><strong>소득공제와 세액공제의 차이</strong> — 소득공제는 과세표준을 줄여 세율만큼(예: 15%) 세금이 줄고, 세액공제는 세금에서 바로 뺍니다. 같은 100만 원이라도 세액공제가 더 크게 작용합니다.</li>
           <li><strong>4대보험 추정치</strong> — 이 계산기의 국민연금·건강보험료는 총급여를 12로 나눠 2026년 요율로 계산한 값입니다. 실제 고지액은 비과세 항목과 정산 시점에 따라 몇만 원 차이가 날 수 있습니다.</li>
         </ul>
@@ -404,7 +409,7 @@
           </details>
           <details>
             <summary>신용카드 소득공제는 얼마부터 받을 수 있나요?</summary>
-            <p>연간 카드·현금영수증 사용액이 총급여의 25%를 넘는 부분부터입니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 총급여 7,000만 원 이하라면 도서·공연·영화·체육시설 30%입니다. 기본한도는 7,000만 원 이하 300만 원(자녀 1명 350만 원, 2명 이상 400만 원), 초과 250만 원(275만 원, 300만 원)이고, 전통시장·대중교통분은 별도 한도로 더 받을 수 있습니다.</p>
+            <p>연간 카드·현금영수증 사용액이 총급여의 25%를 넘는 부분부터입니다. 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 도서·공연·박물관·미술관·영화관람료·체육시설(문화체육 사용분) 30%이고, 문화체육 30%는 총급여 7,000만 원 이하만 적용되며 넘으면 신용카드 15%로 계산합니다. 기본한도는 7,000만 원 이하 300만 원(자녀 1명 350만 원, 2명 이상 400만 원), 초과 250만 원(275만 원, 300만 원)입니다. 공제액이 기본한도를 넘으면 넘은 금액과 전통시장·대중교통 공제액(총급여 7,000만 원 이하면 문화체육 공제액까지 합산) 중 작은 금액을 연 300만 원(7,000만 원 초과는 200만 원)까지 추가로 공제합니다.</p>
           </details>
           <details>
             <summary>자녀세액공제는 몇 살부터 받나요?</summary>
@@ -416,7 +421,7 @@
           </details>
           <details>
             <summary>월세 세액공제는 어떤 사람이 받을 수 있나요?</summary>
-            <p>총급여 8,000만 원(종합소득금액 7,000만 원) 이하인 무주택 세대의 세대주 또는 세대주의 배우자가 대상입니다. 국민주택규모(85㎡, 수도권 외 100㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 하고, 월세액은 연 1,000만 원까지 공제됩니다. 공제율은 총급여 5,500만 원 이하 17%, 초과 8,000만 원 이하 15%입니다.</p>
+            <p>총급여 8,000만 원(종합소득금액 7,000만 원) 이하인 무주택 세대의 세대주가 대상입니다. 세대주가 월세액 세액공제, 주택마련저축 소득공제, 주택임차차입금 원리금상환액, 장기주택저당차입금 이자상환액 공제를 하나도 받지 않으면 세대원(세대 구성원)도 같은 요건으로 공제받을 수 있습니다. 2026년 귀속부터는 세대주와 다른 시·군·구에 사는 배우자도 요건을 갖추면 세대주와 별도로 추가 공제됩니다(두 사람 월세 합계 1,000만 원 한도). 국민주택규모(85㎡, 수도권 외 100㎡, 자녀 3명 이상 100㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 하고, 월세액은 연 1,000만 원까지 공제됩니다. 공제율은 총급여 5,500만 원 이하 17%, 초과 8,000만 원 이하 15%입니다.</p>
           </details>
           <details>
             <summary>2017년생 자녀는 왜 자녀세액공제를 못 받나요?</summary>
@@ -432,7 +437,8 @@
           <strong>적용 기준과 근거</strong><br>
           · 국세청, 「근로소득」·「연말정산 종합 안내」 — 근로소득공제·기본세율·특별세액공제(2026-11 확인)<br>
           · 소득세법 제47조(근로소득공제)·제50조·제51조(기본공제·추가공제)·제55조(세율)·제59조(근로소득세액공제)·제59조의2(자녀세액공제)·제59조의3(연금계좌)·제59조의4(특별세액공제·표준세액공제)<br>
-          · 조세특례제한법 제95조의2(월세액 세액공제)·제126조의2 제10항(신용카드 등 사용금액 소득공제, 2025. 12. 23. 개정) 및 같은 법 시행령 제121조의2 제18항(자녀 수 기준: 20세 이하·소득 100만 원 이하)<br>
+          · 조세특례제한법 제95조의2 제1항(월세액 세액공제 — 세대주가 월세·주택마련저축·주택임차차입금·장기주택저당차입금 공제를 받지 않으면 세대원)·제2항(2026년 귀속 배우자 추가 공제), 소득세법 제52조 제4항·제5항(주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액)<br>
+          · 조세특례제한법 제126조의2 제2항(공제율)·제10항(기본한도)·제11항(추가한도 — 전통시장·대중교통에 문화체육 합산 300만 원) 및 같은 법 시행령 제121조의2 제18항(자녀 수 기준: 20세 이하·소득 100만 원 이하)<br>
           · 소득세법 부칙(법률 제21548호, 2026. 4. 21. 공포) 제2조 — 자녀세액공제 나이를 2026년 9세·2027년 10세·2028년 11세·2029년 12세로 단계 인상하고 2017년생은 제외<br>
           · 국세청 「2026년 귀속 근로소득 전산매체 제출요령」 — 자녀공제 검증 조건(9세 이상, 2017년생 제외: 2016. 12. 31. 이전 출생)<br>
           · 국민건강보험공단, 「2026년도 보험료율 인상 안내」 — 건강보험 7.19%, 장기요양 0.9448%<br>
@@ -549,7 +555,9 @@
     return { pension: Math.round(pension), health: Math.round(health), ltci: Math.round(ltci) };
   }
 
-  /* 신용카드 등 소득공제 — 최저사용금액은 공제율이 낮은 순서로 차감 */
+  /* 신용카드 등 소득공제 — 조특법 제126조의2 제2항·제10항·제11항
+     최저사용금액(총급여 25%)은 공제율이 낮은 순서(신용카드 15% → 체크·현금영수증·문화체육 30% → 전통시장·대중교통 40%)로 채운다.
+     문화체육 30%는 총급여 7,000만 원 이하만. 넘으면 결제 수단대로(신용카드 15%) 본다. */
   function cardDeduction(total, c) {
     var low = total <= 70000000;
     var baseLimit;
@@ -558,21 +566,32 @@
     var extraLimit = low ? 3000000 : 2000000;
 
     var remaining = total * 0.25;
-    var buckets = [c.credit, c.check, c.market, c.transit, c.culture];
-    var net = buckets.map(function (amt) {
+    function after(amt) {
       var used = Math.min(amt, remaining);
       remaining -= used;
       return amt - used;
-    });
+    }
+    /* 7,000만 원 초과자의 문화체육 사용분은 별도 공제율이 없어 신용카드 사용분(15%)으로 합산 */
+    var creditNet = after(c.credit + (low ? 0 : c.culture));
+    var checkNet = after(c.check);
+    var cultureNet = low ? after(c.culture) : 0;
+    var marketNet = after(c.market);
+    var transitNet = after(c.transit);
 
-    var general = net[0] * 0.15 + net[1] * 0.30 + (low ? 0 : net[4] * 0.30);
-    var extra = net[2] * 0.40 + net[3] * 0.40 + (low ? net[4] * 0.30 : 0);
-    var deduction = Math.min(general, baseLimit) + Math.min(extra, extraLimit);
+    var weighted = creditNet * 0.15 + checkNet * 0.30 + cultureNet * 0.30 +
+      marketNet * 0.40 + transitNet * 0.40;
+    /* 추가한도 대상: 전통시장·대중교통 공제액(총급여 7,000만 원 이하면 문화체육 공제액까지 합산), 연 300만·200만 원 한도 */
+    var extraEligible = Math.min(marketNet * 0.40 + transitNet * 0.40 + cultureNet * 0.30, extraLimit);
+    var basePart = Math.min(weighted, baseLimit);
+    var additional = Math.min(Math.max(0, weighted - baseLimit), extraEligible);
+    var deduction = basePart + additional;
 
     return {
-      deduction: deduction, baseLimit: baseLimit, extraLimit: extraLimit,
-      general: general, extra: extra, threshold: total * 0.25,
-      net: net, gross: c.credit + c.check + c.market + c.transit + c.culture
+      deduction: deduction, basePart: basePart, additional: additional,
+      baseLimit: baseLimit, extraLimit: extraLimit,
+      weighted: weighted, extraEligible: extraEligible, threshold: total * 0.25,
+      net: [creditNet, checkNet, marketNet, transitNet, cultureNet],
+      gross: c.credit + c.check + c.market + c.transit + c.culture
     };
   }
 
@@ -702,6 +721,8 @@
     if (c.total && c.total < 10000000) w.push("<b>총급여가 1,000만 원 미만입니다.</b> 근로장려금·결정세액 0원 등 다른 제도가 적용될 수 있으니 입력값을 확인하세요.");
     var spent = card.gross;
     if (spent > c.total && c.total > 0) w.push("<b>카드 사용액이 총급여보다 큽니다.</b> 사용액(" + manLabel(spent) + ")과 총급여(" + manLabel(c.total) + ")를 다시 확인하세요.");
+    if (c.culture > 0 && c.total > 70000000) w.push("<b>총급여가 7,000만 원을 넘습니다.</b> 문화체육 사용분(도서·공연·박물관·미술관·영화관람료·체육시설)의 30% 공제는 총급여 7,000만 원 이하만 받습니다. 입력한 " + manLabel(c.culture) + "은 신용카드 사용분 15%로 계산했습니다.");
+    if (card.additional > 0) w.push("<b>기본한도를 넘어 추가한도 " + won(card.additional) + "을 더했습니다.</b> 전통시장·대중교통" + (c.total <= 70000000 ? "·문화체육" : "") + " 공제액을 연 " + (c.total <= 70000000 ? "300" : "200") + "만 원까지 더할 수 있습니다.");
     var inputSum = c.pensionSave + c.insurance + c.medical + c.eduPrimary + c.eduCollege + c.rent + c.donation;
     if (inputSum > c.total && c.total > 0) w.push("<b>세액공제 항목 합계가 총급여보다 큽니다.</b> 항목별 한도(연금 900만 원, 보험료 100만 원, 월세 1,000만 원 등)를 넘겨 입력했는지 확인하세요.");
     if (c.pensionSave > 9000000) w.push("<b>연금계좌 납입액이 900만 원을 넘습니다.</b> 초과분은 세액공제 대상이 아니라 계산에서 제외했습니다.");
@@ -768,7 +789,12 @@
     row("인적공제 (" + c.family + "명 + 추가공제)", "−" + won(r.personal));
     row("연금보험료공제 (국민연금)" + (c.auto ? " · 추정" : ""), "−" + won(r.pensionIns));
     row("특별소득공제 (건강보험·장기요양)" + (c.auto ? " · 추정" : ""), "−" + won(r.special));
-    row("신용카드 등 소득공제" + (r.card.gross ? " (사용액 " + manLabel(r.card.gross) + ")" : ""), "−" + won(r.cardApplied));
+    if (r.card.additional > 0) {
+      row("신용카드 등 소득공제 — 기본한도 (사용액 " + manLabel(r.card.gross) + ", 한도 " + manLabel(r.card.baseLimit) + ")", "−" + won(r.card.basePart));
+      row("신용카드 등 소득공제 — 추가한도 (전통시장·대중교통" + (c.total <= 70000000 ? "·문화체육" : "") + ")", "−" + won(r.card.additional));
+    } else {
+      row("신용카드 등 소득공제" + (r.card.gross ? " (사용액 " + manLabel(r.card.gross) + ")" : ""), "−" + won(r.cardApplied));
+    }
     row("소득공제 합계", won(r.deductionSum), "sum");
 
     head("② 과세표준과 산출세액");
