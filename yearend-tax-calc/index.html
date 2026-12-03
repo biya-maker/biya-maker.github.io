@@ -140,10 +140,11 @@
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">2026년 12월 2일 기준</span>
-          <span style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 총급여 5천·자녀 1</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"total":"8,000","family":"4","kids":"2","kidsTax":"2","elder":"0","disabled":"0","single":false,"credit":"2,500","check":"800","market":"200","transit":"100","culture":"50","pensionSave":"900","insurance":"100","medical":"400","medicalSpecial":"0","eduPrimary":"600","eduCollege":"0","rent":"800","donation":"0","paid":"4,000,000"}}'>예시: 총급여 8천·월세</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
-          </span>
+          </div>
         </div>
 
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
@@ -447,24 +448,24 @@
       </article>
 
       <div class="section" style="padding-bottom:0">
-        <div class="section-head"><h2>이어서 쓸 만한 것</h2></div>
+        <div class="section-head"><h2>연관 계산기</h2></div>
         <div class="card-grid">
-          <a class="tool-card" href="../year-end-quiz-2026/index.html">
-            <span class="tool-icon coral" aria-hidden="true">🧾</span>
-            <h3>2026 올해 결산 퀴즈</h3>
-            <p>2026년에 실제로 있었던 일 10문항. 점수와 등급, 문항별 해설까지.</p>
-            <span class="tool-go">풀어 보기</span>
+          <a class="tool-card" href="../salary-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">💰</span>
+            <h3>2026 연봉 실수령액 계산기</h3>
+            <p>연말정산 전에 매달 통장에 들어오는 금액부터. 4대보험·간이세액표.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../daily-fortune/index.html">
-            <span class="tool-icon green" aria-hidden="true">🔮</span>
-            <h3>오늘의 운세</h3>
-            <p>생년월일과 카드 한 장으로 보는 오늘의 총운·금전·직장운.</p>
-            <span class="tool-go">보러 가기</span>
+          <a class="tool-card" href="../insurance-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🧾</span>
+            <h3>2026 4대보험료 계산기</h3>
+            <p>연말정산 소득공제에 들어가는 국민연금·건강보험료를 항목별로.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../jeonse-calc/index.html">
-            <span class="tool-icon" aria-hidden="true">🏠</span>
-            <h3>전세 vs 월세 계산기</h3>
-            <p>대출 이자와 기회비용까지 넣은 실질 주거비 비교.</p>
+          <a class="tool-card" href="../global-income-tax-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">🧮</span>
+            <h3>2026 종합소득세 계산기</h3>
+            <p>부업·프리랜서 수입이 있으면 5월에 더 내는 세금.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
         </div>
@@ -497,6 +498,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";

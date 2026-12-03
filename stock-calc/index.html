@@ -160,7 +160,9 @@
             </div>
 
             <div class="cta-row">
-              <button class="btn btn-primary" type="button" id="resetBtn">예시값으로 초기화</button>
+              <button class="btn btn-ghost" type="button" data-preset='{"fields":{"avgPrice":"50000","qty":"100","addPrice":"40000","addQty":"100","addAmount":"4000000","targetPct":"10"}}'>예시: 5만·100주 → 4만</button>
+              <button class="btn btn-ghost" type="button" data-preset='{"fields":{"avgPrice":"80000","qty":"50","addPrice":"65000","addQty":"40","addAmount":"2600000","targetPct":"15"}}'>예시: 8만·50주 → 6.5만</button>
+              <button class="btn btn-primary" type="button" id="resetBtn">기본값으로</button>
             </div>
           </form>
 
@@ -260,25 +262,25 @@
       </article>
 
       <div class="section" style="padding-bottom:0">
-        <div class="section-head"><h2>다른 도구도 써 보세요</h2></div>
+        <div class="section-head"><h2>연관 계산기</h2></div>
         <div class="card-grid">
-          <a class="tool-card" href="../jeonse-calc/index.html">
-            <span class="tool-icon" aria-hidden="true">🏠</span>
-            <h3>전세 vs 월세 계산기</h3>
-            <p>대출 이자와 기회비용까지 반영한 실질 주거비 비교.</p>
+          <a class="tool-card" href="../dividend-yield-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">💵</span>
+            <h3>2026 배당 수익률 계산기</h3>
+            <p>물타기한 평단에서 배당을 받으면 수익률이 얼마인지. 세후 배당금까지.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../trend-2026/index.html">
-            <span class="tool-icon coral" aria-hidden="true">🎯</span>
-            <h3>2026 트렌드 고사</h3>
-            <p>올해의 밈·신조어 10문항, 점수와 해설.</p>
-            <span class="tool-go">테스트 시작</span>
+          <a class="tool-card" href="../compound-interest-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🌱</span>
+            <h3>2026 적립식 복리</h3>
+            <p>매달 같은 금액을 넣을 때 몇 년 뒤 얼마가 되는지.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../index.html">
-            <span class="tool-icon" aria-hidden="true">🗂️</span>
-            <h3>딴짓플레이 홈</h3>
-            <p>전체 도구 목록과 사이트 소개.</p>
-            <span class="tool-go">둘러보기</span>
+          <a class="tool-card" href="../capital-gains-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">🏷️</span>
+            <h3>2026 양도소득세</h3>
+            <p>목표가에 팔았을 때 세금을 빼면 실제로 남는 금액.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
         </div>
       </div>
@@ -310,6 +312,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";

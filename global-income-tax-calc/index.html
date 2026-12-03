@@ -125,10 +125,11 @@
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">소득세법 제55조 · 2026년 귀속 기준</span>
-          <span style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 총수입 8천·장부</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"revenue":"50,000,000","expense":"","simpleRate":"80","otherIncome":"2,000,000","dependents":"2","senior":"0","disabled":"0","singleParent":false,"pension":"","health":"","otherDed":"","standardCredit":true,"creditInput":"","prepaid":""},"seg":[["[aria-label=&#39;경비 계산 방식&#39;]","[data-mode=\"simple\"]"]]}'>예시: 총수입 5천·단순 80%</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
-          </span>
+          </div>
         </div>
 
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
@@ -427,6 +428,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";

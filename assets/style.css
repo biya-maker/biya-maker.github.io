@@ -780,10 +780,15 @@ small { font-size: .82rem; }
 }
 .quiz-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
 }
-.quiz-actions .btn { flex: 1; }
+.quiz-actions .btn {
+  flex: 1 1 140px;
+  min-width: 140px;
+  white-space: nowrap;
+}
 
 /* 결과 카드 */
 .result-card {
@@ -960,6 +965,32 @@ small { font-size: .82rem; }
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
+}
+
+/* 대표 예시 프리셋 버튼 */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.preset-bar .btn[aria-pressed="true"] {
+  border-color: var(--line-accent);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+@media (max-width: 560px) {
+  .preset-bar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .preset-bar .btn {
+    font-size: .79rem;
+    padding: 8px 11px;
+  }
+  .preset-bar #resetBtn {
+    margin-left: auto;
+  }
 }
 .info-list {
   display: grid;

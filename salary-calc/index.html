@@ -135,10 +135,11 @@
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">2026년 11월 기준</span>
-          <span style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 연봉 5천·부양 3명</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"pay":"8,000","nontax":"200,000","family":"4","kids":"2"},"seg":[["#modeSeg","[data-mode=\"annual\"]"]]}'>예시: 연봉 8천·부양 4명</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
-          </span>
+          </div>
         </div>
 
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
@@ -377,6 +378,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script src="../assets/withholding-2026.js"></script>
 <script>
 (function () {

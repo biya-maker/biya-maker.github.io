@@ -186,7 +186,9 @@
             </div>
 
             <div class="cta-row">
-              <button class="btn btn-primary" type="button" id="resetBtn">예시값으로 초기화</button>
+              <button class="btn btn-ghost" type="button" data-preset='{"fields":{"dJeonse":"30000","loan":"20000","loanRate":"4.5","maintJ":"8","dWolse":"10000","rent":"80","maintW":"12","oppRate":"3.0","years":"2"}}'>예시: 전세 3억 vs 월세 80만</button>
+              <button class="btn btn-ghost" type="button" data-preset='{"fields":{"dJeonse":"40000","loan":"25000","loanRate":"5.0","maintJ":"10","dWolse":"5000","rent":"95","maintW":"15","oppRate":"3.5","years":"2"}}'>예시: 전세 4억 vs 월세 95만</button>
+              <button class="btn btn-primary" type="button" id="resetBtn">기본값으로</button>
             </div>
           </form>
 
@@ -280,25 +282,25 @@
       </article>
 
       <div class="section" style="padding-bottom:0">
-        <div class="section-head"><h2>다른 도구도 써 보세요</h2></div>
+        <div class="section-head"><h2>연관 계산기</h2></div>
         <div class="card-grid">
-          <a class="tool-card" href="../stock-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">📉</span>
-            <h3>주식 물타기 계산기</h3>
-            <p>추가 매수 후 평단가·손익분기·목표 매도가.</p>
+          <a class="tool-card" href="../loan-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🏦</span>
+            <h3>2026 대출 원리금 계산기</h3>
+            <p>전세대출 이자를 원리금균등·원금균등·만기일시로 비교. 거치기간까지.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../trend-2026/index.html">
-            <span class="tool-icon coral" aria-hidden="true">🎯</span>
-            <h3>2026 트렌드 고사</h3>
-            <p>올해의 밈·신조어 10문항, 점수와 해설.</p>
-            <span class="tool-go">테스트 시작</span>
+          <a class="tool-card" href="../dsr-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">📐</span>
+            <h3>2026 DSR 대출 한도</h3>
+            <p>전세대출을 더 받을 수 있는지, 스트레스 DSR로 심사해 봅니다.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
-          <a class="tool-card" href="../index.html">
-            <span class="tool-icon" aria-hidden="true">🗂️</span>
-            <h3>딴짓플레이 홈</h3>
-            <p>전체 도구 목록과 사이트 소개.</p>
-            <span class="tool-go">둘러보기</span>
+          <a class="tool-card" href="../prepayment-fee-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">💳</span>
+            <h3>2026 중도상환수수료</h3>
+            <p>이사 가며 대출을 갚을 때 잔존일수에 비례해 붙는 수수료.</p>
+            <span class="tool-go">계산해 보기</span>
           </a>
         </div>
       </div>
@@ -330,6 +332,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";

@@ -125,10 +125,11 @@
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">2026년 11월 기준 · 소득세법</span>
-          <span style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 7억→16억·1주택</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"sale":"1,200,000,000","buy":"650,000,000","cost":"50,000,000","start":"2016-11-01","end":"2026-11-20","resY":"10","resM":"0","houses":"2","adjBuy":false,"adjSell":true,"temp2":false}}'>예시: 6.5억→12억·2주택</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
-          </span>
+          </div>
         </div>
 
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
@@ -405,6 +406,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";

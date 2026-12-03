@@ -125,10 +125,11 @@
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">근로기준법 제18조·제55조 · 2026년 최저임금 기준</span>
-          <span style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 최저시급·주 20시간</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"wage":"12,000","weekHours":"40","workDays":"5","attend":"yes","deduct":"insurance"}}'>예시: 시급 1.2만·주 40시간</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
-          </span>
+          </div>
         </div>
 
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
@@ -359,6 +360,7 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
 <script>
 (function () {
   "use strict";
