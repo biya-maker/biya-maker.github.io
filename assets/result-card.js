@@ -70,6 +70,13 @@
     return out;
   }
 
+  function cutLines(lines, n) {
+    if (lines.length <= n) return lines;
+    var out = lines.slice(0, n);
+    out[n - 1] = out[n - 1].replace(/\s+$/, "") + "…";
+    return out;
+  }
+
   function drawBackground(ctx) {
     var g = ctx.createLinearGradient(0, 0, W * 0.3, H);
     g.addColorStop(0, "#eff6ff");
@@ -174,7 +181,7 @@
     if (test) {
       blocks.push({
         type: "kicker", text: test,
-        font: font(33, 700), color: C.brandDark, height: 44, gap: 34,
+        font: font(33, 700), color: C.brandDark, height: 44, gap: 28,
         align: "left", size: 33
       });
     }
@@ -187,24 +194,24 @@
       var tLines = wrap(ctx, title, titleW);
       if (tLines.length > 3) { tSize = 72; ctx.font = font(tSize, 800); tLines = wrap(ctx, title, titleW); }
       if (tLines.length > 4) { tSize = 62; ctx.font = font(tSize, 800); tLines = wrap(ctx, title, titleW); }
-      if (tLines.length > 5) tLines = tLines.slice(0, 5);
+      if (tLines.length > 5) tLines = cutLines(tLines, 5);
       blocks.push({
         type: "lines", lines: tLines, font: font(tSize, 800), color: C.ink,
-        lineHeight: Math.round(tSize * 1.16), size: tSize, gap: 30,
+        lineHeight: Math.round(tSize * 1.16), size: tSize, gap: 26,
         height: tLines.length * Math.round(tSize * 1.16)
       });
     }
 
     var meta = String(cfg.meta || "").trim();
     if (meta) {
-      blocks.push({ type: "pill", text: meta, font: font(26, 700), height: 56, gap: 26, color: C.brandDark, bg: C.brandSoft });
+      blocks.push({ type: "pill", text: meta, font: font(26, 700), height: 56, gap: 22, color: C.brandDark, bg: C.brandSoft });
     }
 
     var score = String(cfg.score === 0 || cfg.score ? cfg.score : "").trim();
     if (score) {
       blocks.push({
         type: "score", text: score, label: cfg.scoreLabel || "점",
-        height: 210, gap: 30
+        height: 200, gap: 26
       });
     }
 
@@ -212,10 +219,10 @@
     if (summary) {
       ctx.font = font(37, 500);
       var sLines = wrap(ctx, summary, INNER);
-      if (sLines.length > 5) sLines = sLines.slice(0, 5);
+      if (sLines.length > 4) sLines = cutLines(sLines, 4);
       blocks.push({
         type: "lines", lines: sLines, font: font(37, 500), color: C.ink2,
-        lineHeight: 58, size: 37, gap: 32, height: sLines.length * 58
+        lineHeight: 58, size: 37, gap: 26, height: sLines.length * 58
       });
     }
 
@@ -223,18 +230,66 @@
     if (extra) {
       ctx.font = font(32, 600);
       var eLines = wrap(ctx, extra, INNER);
-      if (eLines.length > 3) eLines = eLines.slice(0, 3);
+      if (eLines.length > 2) eLines = cutLines(eLines, 2);
       blocks.push({
         type: "lines", lines: eLines, font: font(32, 600), color: C.ink2,
-        lineHeight: 50, size: 32, gap: 26, height: eLines.length * 50
+        lineHeight: 50, size: 32, gap: 22, height: eLines.length * 50
       });
     }
 
     var tags = Array.isArray(cfg.tags) ? cfg.tags.filter(Boolean).slice(0, 5) : [];
     if (tags.length) {
-      blocks.push({ type: "tags", tags: tags, height: 62, gap: 32 });
+      ctx.font = font(25, 700);
+      var rows = [], cur = [], x = 0;
+      tags.forEach(function (t) {
+        var w = ctx.measureText(t).width + 44;
+        if (x + w > INNER && cur.length) { rows.push(cur); cur = []; x = 0; }
+        cur.push({ text: t, width: w });
+        x += w + 12;
+      });
+      if (cur.length) rows.push(cur);
+      if (rows.length > 2) rows = rows.slice(0, 2);
+      var tagH = rows.length * 56 - 12;
+      blocks.push({ type: "tags", rows: rows, height: tagH, gap: 24 });
     }
 
+    var top = 336, availBottom = H - 176;
+    var avail = availBottom - top;
+    var totalOf = function () { return blocks.reduce(function (a, b) { return a + b.height + b.gap; }, 0); };
+    var total = totalOf();
+
+    /* 넘칠 때: 조언 문단 → 요약 줄 → 태그 둘째 줄 순으로 덜어 낸다 */
+    if (total > avail) {
+      blocks = blocks.filter(function (b) { return b.type !== "lines" || b.size === 37; });
+      total = totalOf();
+    }
+    if (total > avail) {
+      var sb = blocks.filter(function (b) { return b.type === "lines" && b.size === 37; })[0];
+      if (sb && sb.lines.length > 2) { sb.lines = cutLines(sb.lines, 2); sb.height = sb.lines.length * sb.lineHeight; }
+      total = totalOf();
+    }
+    if (total > avail) {
+      var tb = blocks.filter(function (b) { return b.type === "tags"; })[0];
+      if (tb && tb.rows.length > 1) { tb.rows = tb.rows.slice(0, 1); tb.height = 44; }
+      total = totalOf();
+    }
+    var y = top;
+
+    /* 큰 이모지 — 오른쪽 위 빈자리를 채우는 장식 */
+    if (cfg.emoji) {
+      var cx = W - PAD - 92;
+      var cy = top + 70;
+      ctx.fillStyle = "rgba(49,130,246,0.10)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "96px \"Apple Color Emoji\", \"Noto Color Emoji\", \"Segoe UI Emoji\", " + STACK;
+      ctx.fillText(String(cfg.emoji).slice(0, 4), cx, cy + 4);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
     var total = blocks.reduce(function (a, b) { return a + b.height + b.gap; }, 0);
     var top = 340;
     var y = top;
@@ -295,23 +350,20 @@
         ctx.fillStyle = C.ink3;
         ctx.fillText(b.label, PAD + nw + 14, y + 168);
       } else if (b.type === "tags") {
-        var x = PAD;
-        var rowY = y;
         ctx.font = font(25, 700);
-        b.tags.forEach(function (t) {
-          var w = ctx.measureText(t).width + 44;
-          if (x + w > W - PAD && x > PAD) {
-            x = PAD;
-            rowY += 54;
-          }
-          ctx.fillStyle = C.accentSoft;
-          roundRect(ctx, x, rowY, w, 44, 22);
-          ctx.fill();
-          ctx.fillStyle = "#d9483c";
-          ctx.textBaseline = "middle";
-          ctx.fillText(t, x + 22, rowY + 23);
-          ctx.textBaseline = "alphabetic";
-          x += w + 12;
+        b.rows.forEach(function (row, ri) {
+          var rowY = y + ri * 56;
+          var cx2 = PAD;
+          row.forEach(function (t) {
+            ctx.fillStyle = C.accentSoft;
+            roundRect(ctx, cx2, rowY, t.width, 44, 22);
+            ctx.fill();
+            ctx.fillStyle = "#d9483c";
+            ctx.textBaseline = "middle";
+            ctx.fillText(t.text, cx2 + 22, rowY + 23);
+            ctx.textBaseline = "alphabetic";
+            cx2 += t.width + 12;
+          });
         });
       }
       y += b.height + b.gap;
