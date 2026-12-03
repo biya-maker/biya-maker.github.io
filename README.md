@@ -1,6 +1,6 @@
 # 딴짓플레이 (Ddanjit Play) — 미니 웹 허브
 
-생활 계산기·테스트·운세 페이지를 모은 **순수 정적(HTML/CSS/JS) 멀티 페이지 사이트**입니다. 2026-11-22 기준 **37개 페이지**(홈 1 + 도구 32종 + 소개·개인정보·문의·404 4종)이고, 검색엔진 소유확인 파일 2개까지 합치면 HTML 39개입니다.
+생활 계산기·테스트·운세 페이지를 모은 **순수 정적(HTML/CSS/JS) 멀티 페이지 사이트**입니다. 2026-12-03 기준 **42개 페이지**(홈 1 + 도구 37종 + 소개·개인정보·문의·404 4종)이고, 검색엔진 소유확인 파일 2개까지 합치면 HTML 44개입니다.
 백엔드·빌드 도구·프레임워크가 없어서 GitHub Pages / Cloudflare Pages / Vercel 어디에나 폴더째 올리면 바로 동작합니다.
 
 ```
@@ -28,15 +28,20 @@ web_hub/
 ├── parental-leave-calc/index.html  2026 육아휴직급여 계산기 (6+6 제도) + 해설·FAQ
 ├── weekly-holiday-pay-calc/index.html 2026 주휴수당·알바 실수령액 계산기 + 해설·FAQ
 ├── exchange-rate-calc/index.html   2026 환율·환전 수수료 계산기 (12개 통화) + 해설·FAQ
+├── char-counter/index.html         2026 글자수 세기·줄바꿈 정리기 (공백 포함·제외·바이트) + 해설·FAQ
+├── annual-leave-pay-calc/index.html 2026 연차수당 계산기 (통상시급·근속별 발생일수) + 해설·FAQ
 ├── worker-type-test/index.html     2026 직장인 유형 테스트 (10문항·7유형)
 ├── spending-type-test/index.html   2026 소비 유형 테스트 (10문항·7유형)
 ├── investment-type-test/index.html 2026 투자 성향 테스트 (10문항·5단계)
 ├── korean-spelling-quiz/index.html 2026 한국어 맞춤법 퀴즈 (12문항)
 ├── idiom-quiz/index.html           2026 사자성어 퀴즈 (12문항)
 ├── korean-history-quiz/index.html  2026 한국사 상식 퀴즈 (12문항)
+├── spacing-quiz/index.html         2026 한글 띄어쓰기 퀴즈 (15문항)
+├── proverb-quiz/index.html         2026 속담·관용구 퀴즈 (14문항)
 ├── lunch-roulette/index.html        점심 메뉴 룰렛 (6카테고리·메뉴 편집·키워드 복사)
 ├── lotto-generator/index.html       로또 6/45 번호 생성기 (고정수·제외수·1~5게임)
 ├── daily-quiz/index.html            오늘의 상식 퀴즈 (하루 1문제·45문제 아카이브)
+├── holiday-calendar/index.html     2026~2027 공휴일·황금연휴 달력 (D-day·연차 추천)
 ├── year-end-quiz-2026/index.html 2026 올해 결산 퀴즈 (10문항)
 ├── daily-fortune/index.html      오늘의 운세 (날짜 시드 · 연속 참여일)
 ├── trend-2026/index.html   2026 연말 트렌드 고사 (10문항 퀴즈 + 해설 글)
@@ -106,7 +111,7 @@ grep -rl "딴짓플레이\|ddanjitplay\|Ddanjit Play" . | xargs sed -i 's/딴짓
 
 - [x] canonical·OG·sitemap·robots 주소 교체 (`https://biya-maker.github.io`) · `og:image` 1200×630 공통 이미지 37개 페이지 적용(2026-11-22)
 - [ ] `about.html`에 운영자 이름·상호 보완 — 연락 메일은 `ddanjitplay@gmail.com`으로 반영 완료(2026-11-22), 이름·상호만 남음
-- [x] Search Console / 네이버 서치어드바이저에 `sitemap.xml` 제출 (2026-11-22 URL 17개 기준 → 이후 36개로 확장, 재제출 권장)
+- [x] Search Console / 네이버 서치어드바이저에 `sitemap.xml` 제출 (2026-11-22 URL 17개 기준 → 같은 해 11-22에 36개 → 2026-12-03 41개로 확장, 재제출 권장)
 - [ ] 승인 후 `ads.txt` 생성 (예: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`) 후 루트에 배치
 - [ ] 광고 코드 삽입 위치: 각 페이지의 `<main>` 안 섹션 사이. 계산 결과 영역 위에는 넣지 않는 편이 사용성에 좋습니다.
 - [ ] 정책 페이지 링크가 모든 페이지 푸터에 있는지 확인 (구현됨)
@@ -180,6 +185,18 @@ headless Chromium(Playwright) + 로컬 `python3 -m http.server` 환경에서 확
 - **허브 개편**: `#calculators` 19개 · `#tests` 8개 · `#daily` 5개 = **32개 카드**. cat-jump·섹션 카운트·히어로 칩·소개 문단·meta/OG를 32개 기준으로 고쳤고, “다음에 추가될 주제”(`#soon`)는 “32개 도구, 모두 열렸습니다”(`#complete`)로 바꿨습니다.
 - **사이트맵**: 새 19개 URL 추가 → **36개 URL**.
 - **검증**: 배치별 자동 점검 통과(계산기 4-A 516/516, 4-B 10시나리오 전부 통과, 테스트 4-C 396/396+30/30, 데일리 4-D 215/215). 통합 후 홈을 모바일 390×844·데스크톱 1280×800 라이트/다크로 다시 열어 카드 32개 링크·오버플로 0·콘솔 에러 0을 확인했습니다.
+
+## 2026-12-03 추가 — 신규 5종 (도구 32 → 37)
+
+기존 UX 보강(`0c4159b`) 위에 새 도구 5개를 더해 홈 카드·사이트맵·문서를 37개 기준으로 맞췄습니다. 다섯 페이지 모두 GA4(`G-RSMVB22LRW`)·canonical·OG·다크 모드·모바일 레이아웃을 기존 페이지와 같은 형식으로 갖추고, 각자 "/char-counter/" 같은 루트 하위 경로로 배포됩니다.
+
+- **글자수 세기·줄바꿈 정리기** (`/char-counter/`): 붙여 넣은 글의 공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어 수·줄 수를 실시간으로 계산합니다. 중복 공백과 빈 줄 정리, 되돌리기, 자소서 1,000자 같은 글자 제한까지.
+- **2026 연차수당 계산기** (`/annual-leave-pay-calc/`): 월급·1일 소정근로시간으로 통상시급을 구해 미사용 연차일수만큼의 연차수당(세전)을 계산합니다. 근속연수별 법정 연차 발생일수 표와 입사일 기준 자동 채우기 포함.
+- **한글 띄어쓰기 퀴즈** (`/spacing-quiz/`): 가장 자주 틀리는 띄어쓰기 15문항, 고르면 즉시 정답·해설, 점수·등급·오답 노트와 결과 카드 PNG 저장.
+- **속담·관용구 퀴즈** (`/proverb-quiz/`): 빈칸 채우기·뜻 맞추기 14문항, 만점 100점과 등급, 즉시 해설, 결과 카드 PNG 저장.
+- **2026~2027 공휴일·황금연휴 달력** (`/holiday-calendar/`): 2026년 12월~2027년 법정·대체공휴일 달력(월 필터·전체 보기), 연차 1~3일로 만드는 황금연휴 12가지, 다음 연휴 D-day.
+- **허브·사이트맵**: `#calculators` 21개 · `#tests` 10개 · `#daily` 6개 = **37개 카드**. cat-jump·섹션 카운트·소개 문단·meta/OG·`about.html` 도구 목록을 37개 기준으로 고쳤습니다. 새 5개 URL을 더해 사이트맵은 **41개 URL**입니다.
+- **검증**: 5페이지 기능 검증 전 항목 통과, 콘솔·페이지 오류 0건(`work/new_tools_2026-12-03/verification-log.txt`). 배포 후 라이브 6곳 + 사이트맵 HTTP 200·콘솔 오류 0·홈 카드 링크를 다시 확인했습니다.
 
 ## 라이선스·출처
 

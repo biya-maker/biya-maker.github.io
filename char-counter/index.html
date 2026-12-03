@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== SITE META ===== -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 글자수 세기 · 줄바꿈 정리기 (공백 포함·제외·바이트) | 딴짓플레이</title>
+  <meta name="description" content="자소서·블로그·인스타그램 글을 붙여 넣으면 공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어 수와 줄 수를 실시간으로 셉니다. 군더더기 공백과 빈 줄을 한 번에 정리하고 자소서 1,000자 기준까지 확인하세요.">
+  <meta name="keywords" content="글자수 세기, 글자수 계산기, 공백 포함 글자수, 공백 제외 글자수, 바이트 계산, UTF-8 바이트, EUC-KR 바이트, 자소서 글자수, 인스타 글자수, 줄바꿈 정리, 공백 정리">
+  <meta name="author" content="딴짓플레이">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://biya-maker.github.io/char-counter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="딴짓플레이">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2026 글자수 세기 · 줄바꿈 정리기">
+  <meta property="og:description" content="공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어·줄 수를 실시간으로. 공백 정리 버튼까지.">
+  <meta property="og:url" content="https://biya-maker.github.io/char-counter/">
+  <meta property="og:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="딴짓플레이 — 2026 생활 계산기, 테스트, 데일리 게임">
+  <meta property="article:modified_time" content="2026-12-03">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta name="twitter:image:alt" content="딴짓플레이 — 2026 생활 계산기, 테스트, 데일리 게임">
+  <meta name="twitter:title" content="2026 글자수 세기 · 줄바꿈 정리기">
+  <meta name="twitter:description" content="공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어·줄 수를 실시간으로.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <!-- ===== /SITE META ===== -->
+  <script src="../assets/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "딴짓플레이", "item": "https://biya-maker.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "2026 글자수 세기", "item": "https://biya-maker.github.io/char-counter/" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "공백 포함 글자수와 공백 제외 글자수 중 무엇을 봐야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지원하는 곳의 안내를 먼저 확인해야 합니다. 자기소개서 입력창은 대부분 공백을 포함한 글자수로 제한하고, 일부 기업과 학교 과제는 공백 제외 기준을 씁니다. 이 도구는 두 수치를 함께 보여 주므로, 안내 문구가 ‘공백 포함 1,000자’인지 ‘공백 제외 1,000자’인지 확인한 뒤 해당 숫자를 보면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "UTF-8과 EUC-KR 바이트는 왜 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "같은 글자라도 인코딩 방식이 다르면 차지하는 바이트가 달라집니다. UTF-8에서 한글 한 글자는 3바이트, 영문과 숫자는 1바이트입니다. EUC-KR(CP949)은 한글 한 글자가 2바이트, 영문과 숫자가 1바이트입니다. 그래서 한글이 많은 글은 UTF-8 바이트가 EUC-KR보다 1.5배가량 커집니다. 오래된 사이트가 ‘2,000바이트’ 제한을 둘 때는 대개 EUC-KR 기준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "자소서 1,000자 제한은 공백을 포함한 것인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대부분의 채용 사이트는 공백을 포함한 글자수로 제한합니다. 다만 기업마다 기준이 달라 지원 화면의 안내 문구를 확인하는 것이 가장 정확합니다. 안내가 없으면 공백 포함 수치를 기준으로 맞추는 편이 안전합니다. 줄바꿈도 한 글자로 계산되는 경우가 많으므로, 문단을 많이 나눌수록 실제 글자수가 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이모지와 특수문자는 몇 자로 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 사람이 읽는 글자 단위로 셉니다. 그래서 ‘😀’ 같은 이모지도 한 글자로 계산합니다. 다만 바이트 계산에서는 차이가 납니다. UTF-8에서 이모지는 4바이트를 차지하고, EUC-KR로는 아예 표현할 수 없습니다. 바이트 제한이 있는 곳에 이모지를 넣으면 예상보다 많은 용량을 쓰거나 저장 자체가 안 될 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 글이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산과 정리는 브라우저 안에서만 이루어지고 서버로 보내지 않습니다. 저장도 하지 않으므로 새로고침하거나 창을 닫으면 입력한 글은 사라집니다. 회사 기밀 문서나 개인정보가 들어간 글도 이 화면에서 세어 볼 수 있지만, 공용 컴퓨터라면 사용 후 창을 닫는 편이 좋습니다." }
+    }
+  ]
+}
+  </script>
+<style>
+  .counter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  @media (min-width: 760px) { .counter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .metric { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; }
+  .metric dt { font-size: .76rem; font-weight: 700; color: var(--ink-3); margin-bottom: 4px; }
+  .metric dd { margin: 0; font-size: 1.28rem; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .metric dd small { font-size: .74rem; font-weight: 600; color: var(--ink-3); margin-left: 3px; }
+  .metric.hl { background: var(--brand-soft); border-color: var(--line-accent); }
+  .metric.hl dd { color: var(--brand-dark); }
+  #text { width: 100%; min-height: 220px; resize: vertical; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--field-bg); color: var(--ink); font: inherit; font-size: .95rem; line-height: 1.75; padding: 13px 14px; }
+  #text:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(49,130,246,.12); }
+  .limit-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  .limit-chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: var(--r-pill); padding: 6px 12px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+  .limit-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .limit-bar { height: 9px; background: var(--line-2); border-radius: var(--r-pill); overflow: hidden; margin: 8px 0 6px; }
+  .limit-bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .15s ease, background .15s ease; }
+  .limit-bar i.warn { background: var(--warn); }
+  .limit-bar i.over { background: var(--accent); }
+  .limit-note { font-size: .84rem; color: var(--ink-2); margin: 0; }
+  .limit-note b { color: var(--ink); }
+  .byte-note { font-size: .78rem; color: var(--ink-3); margin: 8px 0 0; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+</style>
+  <!-- ===== Google Analytics 4 (gtag.js) ===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSMVB22LRW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RSMVB22LRW');
+  </script>
+  <!-- ===== /Google Analytics 4 ===== -->
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<!-- ===== 공통 헤더 ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="딴짓플레이 홈">
+      <span class="brand-mark" aria-hidden="true">딴</span>
+      딴짓플레이<span class="brand-dot">.</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators" aria-current="page">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 글자수 세기</div>
+      <h1>2026 글자수 세기<br>줄바꿈 정리기</h1>
+      <p>자기소개서, 블로그 초안, 인스타그램 캡션을 붙여 넣으면 <strong>공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어 수, 줄 수</strong>를 입력하는 동안 바로 셉니다. 자소서 1,000자 같은 제한을 골라 남은 글자수를 확인하고, 군더더기 공백과 빈 줄은 버튼 한 번으로 정리하세요.</p>
+      <div class="hero-chips">
+        <span class="chip">실시간 계산</span>
+        <span class="chip">공백·줄바꿈 정리</span>
+        <span class="chip">전송·저장 없음</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:16px">
+    <div class="wrap">
+      <div class="tool-shell">
+        <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="badge ok">2026 기준 · 브라우저에서만 계산</span>
+          <span style="display:flex;gap:6px">
+            <button class="btn btn-ghost btn-sm" id="sampleBtn" type="button">예시 넣기</button>
+            <button class="btn btn-ghost btn-sm" id="clearBtn" type="button">비우기</button>
+          </span>
+        </div>
+
+        <label class="field" style="margin-bottom:8px">
+          <span>글 입력 <small style="font-weight:500;color:var(--ink-3)">붙여 넣으면 바로 세어 줍니다</small></span>
+          <textarea id="text" placeholder="여기에 자기소개서, 블로그 초안, 인스타그램 캡션을 붙여 넣으세요." spellcheck="false"></textarea>
+        </label>
+
+        <div class="limit-row" role="group" aria-label="글자수 제한 선택">
+          <button class="limit-chip" type="button" data-limit="0" aria-pressed="true">제한 없음</button>
+          <button class="limit-chip" type="button" data-limit="500" aria-pressed="false">자소서 500자</button>
+          <button class="limit-chip" type="button" data-limit="1000" aria-pressed="false">자소서 1,000자</button>
+          <button class="limit-chip" type="button" data-limit="2000" aria-pressed="false">자소서 2,000자</button>
+          <button class="limit-chip" type="button" data-limit="2200" aria-pressed="false">인스타 2,200자</button>
+        </div>
+
+        <div id="limitPanel" hidden>
+          <div class="limit-bar"><i id="limitBar"></i></div>
+          <p class="limit-note" id="limitNote"></p>
+        </div>
+
+        <div class="counter-grid">
+          <dl class="metric hl"><dt>공백 포함 글자수</dt><dd><span id="mAll">0</span><small>자</small></dd></dl>
+          <dl class="metric"><dt>공백 제외 글자수</dt><dd><span id="mNoSpace">0</span><small>자</small></dd></dl>
+          <dl class="metric"><dt>단어 수</dt><dd><span id="mWords">0</span><small>개</small></dd></dl>
+          <dl class="metric"><dt>줄 수</dt><dd><span id="mLines">0</span><small>줄</small></dd></dl>
+          <dl class="metric"><dt>UTF-8</dt><dd><span id="mUtf8">0</span><small>bytes</small></dd></dl>
+          <dl class="metric"><dt>EUC-KR 근사</dt><dd><span id="mEuc">0</span><small>bytes</small></dd></dl>
+        </div>
+        <p class="byte-note" id="byteNote">바이트는 UTF-8(한글 3·영문 1)과 EUC-KR(한글 2·영문 1) 기준으로 계산합니다. EUC-KR 값은 근사치입니다.</p>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="cleanBtn" type="button">공백·줄바꿈 정리</button>
+          <button class="btn btn-ghost" id="undoBtn" type="button" disabled>되돌리기</button>
+          <button class="btn btn-ghost" id="copyTextBtn" type="button">본문 복사</button>
+          <button class="btn btn-ghost" id="copyStatsBtn" type="button">통계 복사</button>
+        </div>
+        <p class="note-inline">입력한 글은 서버로 전송되지 않고 저장되지도 않습니다. 새로고침하면 사라집니다.</p>
+      </div>
+
+      <article class="article" id="guide">
+        <p class="updated">2026년 12월 3일 기준 · 읽는 시간 약 6분</p>
+
+        <h2 style="border-top:0;padding-top:0;margin-top:0" id="g1">1. 글자수는 ‘무엇을 세는지’부터 맞춘다</h2>
+        <p>글자수 제한에 걸렸을 때 가장 먼저 확인할 것은 세는 기준입니다. 같은 1,000자라도 공백을 포함하는지, 줄바꿈을 글자로 치는지, 한글을 몇 바이트로 보는지에 따라 실제로 쓸 수 있는 분량이 크게 달라집니다. 이 도구가 공백 포함과 공백 제외를 나란히 보여 주는 이유도 그 때문입니다. 채용 사이트 입력창은 대개 공백을 포함해 세고, 학교 과제나 일부 기업은 공백을 제외한 수치를 요구합니다.</p>
+        <p>줄바꿈도 확인해야 합니다. 대부분의 입력창은 줄바꿈을 한 글자로 계산합니다. 문단을 다섯 개로 나누면 다섯 글자를 쓴 셈입니다. 반대로 어떤 시스템은 줄바꿈을 두 글자(CR+LF)로 저장하기도 합니다. 이 도구는 붙여 넣은 글을 있는 그대로 세므로, 제출 직전에는 실제 입력창의 카운터와 한 번 대조해 보는 편이 안전합니다.</p>
+
+        <h2 id="g2">2. UTF-8과 EUC-KR은 왜 두 배 가까이 차이 나나</h2>
+        <p>한글 한 글자는 UTF-8에서 3바이트, EUC-KR에서 2바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 그래서 한글이 대부분인 글은 UTF-8 기준 바이트가 EUC-KR보다 1.5배가량 커집니다. 예를 들어 “안녕하세요”는 다섯 글자이고, EUC-KR로는 10바이트, UTF-8로는 15바이트입니다.</p>
+        <p>오래된 사이트가 “2,000바이트까지 입력 가능”이라고 안내할 때는 보통 EUC-KR 기준입니다. 반면 요즘 웹 서비스와 API는 UTF-8을 씁니다. 어느 쪽인지 모르면 더 큰 값인 UTF-8을 기준으로 여유를 두는 편이 안전합니다. 이 화면의 EUC-KR 값은 한글 2·영문 1로 계산한 근사치이고, EUC-KR에 없는 이모지나 일부 문자는 실제로 저장되지 않을 수 있습니다.</p>
+
+        <h2 id="g3">3. 공백과 빈 줄을 정리하면 생기는 일</h2>
+        <p>웹에서 글을 복사하면 줄 끝에 보이지 않는 공백이 붙고, 빈 줄이 두세 개씩 겹치는 경우가 많습니다. 이 상태로 붙여 넣으면 글자수는 늘어나는데 읽는 사람에게는 아무 정보가 없습니다. 정리 버튼은 ① 줄마다 앞뒤 공백 제거, ② 연속된 공백을 하나로, ③ 세 줄 이상 이어진 빈 줄을 한 줄로, ④ 문서 앞뒤의 빈 줄 제거를 한 번에 합니다. 문장 사이의 띄어쓰기 한 칸은 그대로 두므로 내용은 바뀌지 않습니다.</p>
+        <p>정리 전후 글자수를 비교해 보면 생각보다 많이 줄어듭니다. 1,000자 제한에 950자로 아슬아슬했다면, 정리만으로 30~50자가 확보되는 경우도 흔합니다. 다만 정리는 되돌릴 수 있어야 하므로 이 도구는 직전 상태를 기억해 두고 ‘되돌리기’ 버튼을 제공합니다. 붙여 넣은 원문은 따로 백업해 두는 편이 좋습니다.</p>
+
+        <h2 id="g4">4. 어디에 몇 자까지 쓸 수 있나</h2>
+        <div class="spec-wrap">
+        <table>
+          <thead><tr><th>용도</th><th>흔한 제한</th><th>기준</th></tr></thead>
+          <tbody>
+            <tr><td>자기소개서 문항</td><td>500자·1,000자·1,500자·2,000자</td><td>공백 포함(기업별로 다름)</td></tr>
+            <tr><td>인스타그램 캡션</td><td>2,200자</td><td>공백·줄바꿈 포함</td></tr>
+            <tr><td>블로그 검색 노출 제목</td><td>30~60자 권장</td><td>검색 결과에서 잘리는 길이</td></tr>
+            <tr><td>메타 설명(description)</td><td>80~160자 권장</td><td>검색엔진 표시 길이</td></tr>
+            <tr><td>문자 메시지(SMS)</td><td>90바이트(EUC-KR)</td><td>한글 45자 안팎</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>표의 숫자는 널리 쓰이는 기준이고, 실제 제한은 지원하는 서비스의 입력창 안내가 우선합니다. 특히 자기소개서는 기업마다 공백 포함 여부가 달라, 같은 1,000자라도 체감 분량이 다릅니다. 제출 전에는 지원 화면의 카운터와 이 도구의 숫자를 나란히 놓고 확인하세요.</p>
+
+        <h2 id="g5">5. 자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>공백 포함 글자수와 공백 제외 글자수 중 무엇을 봐야 하나요?</summary>
+            <p>지원하는 곳의 안내를 먼저 확인해야 합니다. 자기소개서 입력창은 대부분 공백을 포함한 글자수로 제한하고, 일부 기업과 학교 과제는 공백 제외 기준을 씁니다. 이 도구는 두 수치를 함께 보여 주므로, 안내 문구가 ‘공백 포함 1,000자’인지 ‘공백 제외 1,000자’인지 확인한 뒤 해당 숫자를 보면 됩니다.</p>
+          </details>
+          <details>
+            <summary>UTF-8과 EUC-KR 바이트는 왜 다른가요?</summary>
+            <p>같은 글자라도 인코딩 방식이 다르면 차지하는 바이트가 달라집니다. UTF-8에서 한글 한 글자는 3바이트, 영문과 숫자는 1바이트입니다. EUC-KR(CP949)은 한글 한 글자가 2바이트, 영문과 숫자가 1바이트입니다. 그래서 한글이 많은 글은 UTF-8 바이트가 EUC-KR보다 1.5배가량 커집니다. 오래된 사이트가 ‘2,000바이트’ 제한을 둘 때는 대개 EUC-KR 기준입니다.</p>
+          </details>
+          <details>
+            <summary>자소서 1,000자 제한은 공백을 포함한 것인가요?</summary>
+            <p>대부분의 채용 사이트는 공백을 포함한 글자수로 제한합니다. 다만 기업마다 기준이 달라 지원 화면의 안내 문구를 확인하는 것이 가장 정확합니다. 안내가 없으면 공백 포함 수치를 기준으로 맞추는 편이 안전합니다. 줄바꿈도 한 글자로 계산되는 경우가 많으므로, 문단을 많이 나눌수록 실제 글자수가 줄어듭니다.</p>
+          </details>
+          <details>
+            <summary>이모지와 특수문자는 몇 자로 세나요?</summary>
+            <p>이 도구는 사람이 읽는 글자 단위로 셉니다. 그래서 ‘😀’ 같은 이모지도 한 글자로 계산합니다. 다만 바이트 계산에서는 차이가 납니다. UTF-8에서 이모지는 4바이트를 차지하고, EUC-KR로는 아예 표현할 수 없습니다. 바이트 제한이 있는 곳에 이모지를 넣으면 예상보다 많은 용량을 쓰거나 저장 자체가 안 될 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>입력한 글이 서버로 전송되나요?</summary>
+            <p>아니요. 모든 계산과 정리는 브라우저 안에서만 이루어지고 서버로 보내지 않습니다. 저장도 하지 않으므로 새로고침하거나 창을 닫으면 입력한 글은 사라집니다. 회사 기밀 문서나 개인정보가 들어간 글도 이 화면에서 세어 볼 수 있지만, 공용 컴퓨터라면 사용 후 창을 닫는 편이 좋습니다.</p>
+          </details>
+        </div>
+
+        <div class="sources">
+          <strong>참고 자료</strong><br>
+          · Unicode Consortium, UTF-8 인코딩 규칙<br>
+          · KS X 1001 / Microsoft CP949(EUC-KR 확장) 문자 집합<br>
+          · 문화체육관광부, 한글 맞춤법(띄어쓰기·문장 부호)<br>
+        </div>
+      </article>
+
+      <div class="section" style="padding-bottom:0">
+        <div class="section-head"><h2>이어서 쓸 만한 것</h2></div>
+        <div class="card-grid">
+          <a class="tool-card" href="../spacing-quiz/index.html">
+            <span class="tool-icon" aria-hidden="true">⌨️</span>
+            <h3>2026 한글 띄어쓰기 퀴즈</h3>
+            <p>의존 명사·조사 15문항. 자소서 쓰기 전에 한 번.</p>
+            <span class="tool-go">풀어 보기</span>
+          </a>
+          <a class="tool-card" href="../korean-spelling-quiz/index.html">
+            <span class="tool-icon green" aria-hidden="true">✍️</span>
+            <h3>2026 한국어 맞춤법 퀴즈</h3>
+            <p>며칠·왠지·금세·안 돼. 표기 12문항.</p>
+            <span class="tool-go">풀어 보기</span>
+          </a>
+          <a class="tool-card" href="../proverb-quiz/index.html">
+            <span class="tool-icon coral" aria-hidden="true">🗝️</span>
+            <h3>2026 속담·관용구 퀴즈</h3>
+            <p>빈칸 채우기와 뜻 맞추기 14문항.</p>
+            <span class="tool-go">풀어 보기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 공통 푸터 ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      딴짓플레이
+      <span>생활 계산기와 가벼운 테스트로 매일의 판단을 조금 더 쉽게.</span>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="footer-legal">
+      <p>글자수와 바이트는 브라우저에서 계산한 값이며, 지원 사이트의 입력창 기준과 다를 수 있습니다. 제출 전 해당 사이트의 카운터를 함께 확인하세요.</p>
+      <p>© <span data-year>2026</span> 딴짓플레이 (Ddanjit Play) · 문의 ddanjitplay@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var text = $("text");
+  var lastClean = null;
+  var limit = 0;
+
+  function chars(s) { return Array.from(s).length; }
+  function noSpaceChars(s) { return Array.from(s.replace(/\s/g, "")).length; }
+  function words(s) {
+    var t = s.trim();
+    if (!t) return 0;
+    return t.split(/\s+/).length;
+  }
+  function lines(s) {
+    if (!s) return 0;
+    return s.split("\n").length;
+  }
+  function utf8Bytes(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xd800 && c <= 0xdbff) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+  function eucKrBytes(s) {
+    var n = 0;
+    var arr = Array.from(s);
+    for (var i = 0; i < arr.length; i++) {
+      var cp = arr[i].codePointAt(0);
+      if (cp < 0x80) n += 1;
+      else n += 2;
+    }
+    return n;
+  }
+
+  function update() {
+    var v = text.value;
+    var all = chars(v);
+    $("mAll").textContent = all.toLocaleString("ko-KR");
+    $("mNoSpace").textContent = noSpaceChars(v).toLocaleString("ko-KR");
+    $("mWords").textContent = words(v).toLocaleString("ko-KR");
+    $("mLines").textContent = lines(v).toLocaleString("ko-KR");
+    $("mUtf8").textContent = utf8Bytes(v).toLocaleString("ko-KR");
+    $("mEuc").textContent = eucKrBytes(v).toLocaleString("ko-KR");
+
+    if (limit > 0) {
+      var left = limit - all;
+      var p = Math.min(100, (all / limit) * 100);
+      var bar = $("limitBar");
+      bar.style.width = p + "%";
+      bar.className = p >= 100 ? "over" : (p >= 90 ? "warn" : "");
+      $("limitNote").innerHTML = left >= 0
+        ? "<b>" + limit.toLocaleString("ko-KR") + "자</b> 기준 · 남은 글자 <b>" + left.toLocaleString("ko-KR") + "자</b> (공백 포함)"
+        : "<b>" + limit.toLocaleString("ko-KR") + "자</b> 기준을 <b>" + Math.abs(left).toLocaleString("ko-KR") + "자</b> 넘었습니다";
+    }
+  }
+
+  function setLimit(v) {
+    limit = v;
+    Array.prototype.forEach.call(document.querySelectorAll(".limit-chip"), function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-limit")) === v));
+    });
+    $("limitPanel").hidden = v === 0;
+    update();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".limit-chip"), function (b) {
+    b.addEventListener("click", function () { setLimit(Number(b.getAttribute("data-limit"))); });
+  });
+
+  function clean(s) {
+    var out = s.replace(/\r\n?/g, "\n");
+    out = out.replace(/[\u00a0\u2000-\u200b\u3000\t]/g, " ");
+    out = out.split("\n").map(function (line) {
+      return line.replace(/[ ]{2,}/g, " ").replace(/^ +| +$/g, "");
+    }).join("\n");
+    out = out.replace(/\n{3,}/g, "\n\n");
+    out = out.replace(/^\n+|\n+$/g, "");
+    return out;
+  }
+
+  $("cleanBtn").addEventListener("click", function () {
+    var before = text.value;
+    var after = clean(before);
+    if (!before.trim()) return;
+    lastClean = before;
+    $("undoBtn").disabled = false;
+    text.value = after;
+    update();
+    var removed = chars(before) - chars(after);
+    SL.flashButton($("cleanBtn"), "공백·줄바꿈 정리", removed > 0 ? removed + "자 정리됨 ✓" : "정리할 것이 없어요 ✓");
+  });
+
+  $("undoBtn").addEventListener("click", function () {
+    if (lastClean === null) return;
+    text.value = lastClean;
+    lastClean = null;
+    $("undoBtn").disabled = true;
+    update();
+    SL.flashButton($("undoBtn"), "되돌리기", "되돌렸어요 ✓");
+  });
+
+  $("copyTextBtn").addEventListener("click", function () {
+    SL.copy(text.value).then(function () {
+      SL.flashButton($("copyTextBtn"), "본문 복사");
+    }).catch(function () {
+      text.select();
+      window.prompt("아래 글을 복사해 주세요.", text.value);
+    });
+  });
+
+  function statsText() {
+    var v = text.value;
+    return [
+      "[딴짓플레이] 글자수 세기",
+      "공백 포함 " + chars(v).toLocaleString("ko-KR") + "자",
+      "공백 제외 " + noSpaceChars(v).toLocaleString("ko-KR") + "자",
+      "단어 " + words(v).toLocaleString("ko-KR") + "개 · " + lines(v).toLocaleString("ko-KR") + "줄",
+      "UTF-8 " + utf8Bytes(v).toLocaleString("ko-KR") + " bytes · EUC-KR 약 " + eucKrBytes(v).toLocaleString("ko-KR") + " bytes"
+    ].join("\n");
+  }
+
+  $("copyStatsBtn").addEventListener("click", function () {
+    SL.copy(statsText()).then(function () {
+      SL.flashButton($("copyStatsBtn"), "통계 복사");
+    }).catch(function () {
+      window.prompt("아래 내용을 복사해 주세요.", statsText());
+    });
+  });
+
+  $("sampleBtn").addEventListener("click", function () {
+    text.value = "안녕하세요.  저는  반도체   설계 엔지니어로 일하고 있습니다.\n\n\n\n이번에   새로운  팀으로  옮기게  되었습니다.   \n기존  업무에서  배운  점을  정리해  보았습니다.   \n\n\n잘  부탁드립니다.   ";
+    update();
+  });
+
+  $("clearBtn").addEventListener("click", function () {
+    text.value = "";
+    lastClean = null;
+    $("undoBtn").disabled = true;
+    update();
+    text.focus();
+  });
+
+  text.addEventListener("input", update);
+  update();
+
+  window.SLCharCounter = {
+    count: function (s) {
+      return { all: chars(s), noSpace: noSpaceChars(s), words: words(s), lines: lines(s), utf8: utf8Bytes(s), eucKr: eucKrBytes(s) };
+    },
+    clean: clean,
+    statsText: statsText
+  };
+})();
+</script>
+</body>
+</html>
