@@ -207,7 +207,7 @@
             <div class="result-line"><span>체크·현금영수증 <b id="nCheck">0</b>만 × 30%</span><b id="lCheck">-</b></div>
             <div class="result-line"><span>전통시장 <b id="nMarket">0</b>만 × 40%</span><b id="lMarket">-</b></div>
             <div class="result-line"><span>대중교통 <b id="nTransit">0</b>만 × 40%</span><b id="lTransit">-</b></div>
-            <div class="result-line"><span>문화체육 <b id="nCulture">0</b>만 × 30%</span><b id="lCulture">-</b></div>
+            <div class="result-line"><span>문화체육 <b id="nCulture">0</b>만 × <span id="cultureRate">30%</span></span><b id="lCulture">-</b></div>
             <div class="result-line"><span>공제율 적용 합계</span><b id="lWeighted">-</b></div>
             <div class="result-line"><span>기본한도 적용</span><b id="lBasePart">-</b></div>
             <div class="result-line"><span>추가한도 적용 (전통시장·대중교통)</span><b id="lAdditional">-</b></div>
@@ -433,7 +433,7 @@
   }
 
   var CATS = [
-    { key: "market", label: "전통시장 (대중교통도 같은 40%)", rate: "40%", keys: ["market"] },
+    { key: "market", label: "전통시장 (대중교통 동일)", rate: "40%", keys: ["market"] },
     { key: "check", label: "체크카드·현금영수증", rate: "30%", keys: ["check"] },
     { key: "credit", label: "신용카드", rate: "15%", keys: ["credit"] },
     { key: "culture", label: "문화체육", rate: "30%", keys: ["culture"] }
@@ -531,7 +531,13 @@
     $("lCheck").textContent = won(cd.net.check * 0.30);
     $("lMarket").textContent = won(cd.net.market * 0.40);
     $("lTransit").textContent = won(cd.net.transit * 0.40);
-    $("lCulture").textContent = won(cd.net.culture * 0.30);
+    if (c.total > 70000000) {
+      $("cultureRate").textContent = "신용카드 15%에 합산";
+      $("lCulture").textContent = "위 신용카드 줄에 포함";
+    } else {
+      $("cultureRate").textContent = "30%";
+      $("lCulture").textContent = won(cd.net.culture * 0.30);
+    }
     $("lWeighted").textContent = won(cd.weighted);
     $("lBasePart").textContent = won(cd.basePart) + " (한도 " + manLabel(cd.baseLimit) + ")";
     $("lAdditional").textContent = cd.additional > 0 ? won(cd.additional) : "0원 (대상 아님)";
@@ -555,7 +561,7 @@
     if (c.culture > 0 && c.total > 70000000) {
       warns.push("<b>총급여가 7,000만 원을 넘습니다.</b> 문화체육 사용분 30% 대신 신용카드 15%로 계산했습니다.");
     }
-    if (cd.basePart >= cd.baseLimit && cd.additional > 0 && cd.additional >= cd.extraEligible - 1) {
+    if (cd.additional > 0 && cd.additional >= cd.extraLimit - 1) {
       warns.push("<b>기본한도와 추가한도를 모두 채웠습니다.</b> 12월에 더 써도 소득공제는 늘지 않습니다.");
     }
     if (cd.weighted > cd.baseLimit && cd.extraEligible < 1) {
@@ -593,8 +599,11 @@
       var totalNeed = remainThreshold + need;
       var delta = dmax - D0;
       var rate = totalNeed > 0 ? Math.round(delta / totalNeed * 1000) / 10 : 0;
+      var needCell = totalNeed > 0
+        ? won(totalNeed) + (remainThreshold > 0 ? '<br><span class="muted">문턱 ' + manLabel(remainThreshold) + ' + ' + manLabel(need) + '</span>' : '')
+        : "추가 없음";
       pb.push('<tr><th>' + cat.label + ' <span class="muted">(' + cat.rate + ')</span></th><td>'
-        + (totalNeed > 0 ? won(totalNeed) + '<br><span class="muted">문턱 ' + manLabel(remainThreshold) + ' + ' + manLabel(need) + '</span>' : "추가 없음")
+        + needCell
         + '</td><td>' + won(dmax) + '</td><td>' + (delta > 0 ? "+" + won(delta) + ' <span class="muted">(' + rate + '%)</span>' : "0원") + '</td></tr>');
     });
     $("planBody").innerHTML = pb.join("");
