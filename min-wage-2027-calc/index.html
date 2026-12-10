@@ -126,8 +126,8 @@
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
           <span class="badge ok">2027년 기준 · 2026.12.10 확인</span>
           <div class="preset-bar">
-            <button class="btn btn-ghost btn-sm" id="presetA" type="button" data-preset='{"fields":{"hourly":"10,700","dayHours":"8","weekDays":"5","ot":"0","night":"0","holiday":"0"},"seg":[["#sizeGroup","[data-size=big5]"],["#yearGroup","[data-year=2027]"]]}'>예시: 주 40시간 최저시급</button>
-            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"hourly":"11,000","dayHours":"8","weekDays":"5","ot":"6","night":"3","holiday":"4"},"seg":[["#sizeGroup","[data-size=big5]"],["#yearGroup","[data-year=custom]"]]}'>예시: 연장6·야간3·휴일4</button>
+            <button class="btn btn-ghost btn-sm" id="presetA" type="button" data-preset='{"fields":{"hourly":"10,700","dayHours":"8","weekDays":"5","ot":"0","night":"0","holiday":"0"},"seg":[["#sizeGroup","[data-size=big5]"],["#yearGroup","[data-base]"]]}'>예시: 주 40시간 최저시급</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"hourly":"11,000","dayHours":"8","weekDays":"5","ot":"6","night":"3","holiday":"4"},"seg":[["#sizeGroup","[data-size=big5]"]]}'>예시: 연장6·야간3·휴일4</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
           </div>
         </div>
@@ -135,8 +135,8 @@
         <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
           <div class="field-group-title"><span class="dot"></span>1. 시급 <small>최저임금 기준을 누르면 자동으로 채워집니다</small></div>
           <div class="segmented" id="yearGroup" role="group" aria-label="최저임금 기준 연도">
-            <button type="button" data-year="2027" aria-pressed="true">2027년 10,700원</button>
-            <button type="button" data-year="2026" aria-pressed="false">2026년 10,320원</button>
+            <button type="button" data-base="2027" aria-pressed="true">2027년 10,700원</button>
+            <button type="button" data-base="2026" aria-pressed="false">2026년 10,320원</button>
           </div>
           <label class="field" style="margin-top:12px">
             <span>적용 시급</span>
@@ -598,10 +598,10 @@
   }
 
   $("yearGroup").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-year]");
+    var b = e.target.closest("button[data-base]");
     if (!b) return;
-    var y = b.getAttribute("data-year");
-    selectSegment("yearGroup", "data-year", y);
+    var y = b.getAttribute("data-base");
+    selectSegment("yearGroup", "data-base", y);
     state.year = y;
     $("hourly").value = MIN[y].toLocaleString("ko-KR");
     updateHints();
@@ -623,10 +623,10 @@
     var y = h === MIN["2027"] ? "2027" : h === MIN["2026"] ? "2026" : null;
     if (y) {
       state.year = y;
-      selectSegment("yearGroup", "data-year", y);
+      selectSegment("yearGroup", "data-base", y);
       $("hourlyHint").textContent = y + "년 최저임금 " + MIN[y].toLocaleString("ko-KR") + "원 · 월 환산 " + MONTH_MIN[y].toLocaleString("ko-KR") + "원(209시간)";
     } else {
-      selectSegment("yearGroup", "data-year", "custom");
+      selectSegment("yearGroup", "data-base", "custom");
       $("hourlyHint").textContent = "최저임금(2027년 10,700원)과 비교해 미달 여부를 표시합니다.";
     }
     var wh = Math.min(SL.num($("dayHours").value, 0) * SL.num($("weekDays").value, 0), 40);
@@ -664,7 +664,7 @@
     $("holiday").value = "0";
     state.year = "2027";
     state.big5 = true;
-    selectSegment("yearGroup", "data-year", "2027");
+    selectSegment("yearGroup", "data-base", "2027");
     selectSegment("sizeGroup", "data-size", "big5");
     updateHints();
     $("resultBox").hidden = true;
