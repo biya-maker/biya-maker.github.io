@@ -564,6 +564,13 @@
     };
   }
 
+  /* 같은 생일로 다른 띠를 봤을 때의 총운 점수 — makeResult와 같은 계산식 */
+  function scoreOf(i) {
+    var y = state.year || 2027, m = state.month || 6, d = state.day || 15;
+    var seed = (y * 37 + m * 11 + d * 7 + i * 13) % 97;
+    return clamp(Z[i].base + (seed % 9) - 4, 50, 98);
+  }
+
   function stars(n) {
     var full = Math.round(n / 20);
     var out = "";
@@ -611,7 +618,7 @@
     $("rEmoji").textContent = z.emoji;
 
     $("zodiacGrid").innerHTML = Z.map(function (item, i) {
-      var s = clamp(item.base + ((state.month || 6) * 3 + (state.day || 15) + i) % 9 - 4, 50, 98);
+      var s = i === state.idx ? r.total : scoreOf(i);
       return '<div class="zodiac-mini' + (i === state.idx ? " is-me" : "") + '">'
         + '<div class="zm-head"><span class="zm-name">' + item.emoji + " " + item.name + '</span><span class="zm-score">' + s + "</span></div>"
         + "<p>" + item.keyword + " · " + item.summary.split(".")[0] + "</p></div>";
