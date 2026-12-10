@@ -228,7 +228,7 @@
           <div class="field-group-title" style="margin:18px 0 6px"><span class="dot green"></span>월급과 공제 후 금액</div>
           <div class="spec-wrap">
             <table class="calc-table">
-              <caption>2027년 기준 · 단위: 원 · 월 환산 4.354주</caption>
+              <caption id="deductCaption">2027년 기준 · 단위: 원 · 월 환산 4.354주</caption>
               <tbody id="deductBody"></tbody>
             </table>
           </div>
@@ -554,7 +554,13 @@
     d.push(row("3.3% 원천징수 (소득세 3% + 지방소득세 0.3%)", "−" + won(r.tax33)));
     d.push(row("3.3% 공제 후", won(r.net33), "sum"));
     $("deductBody").innerHTML = d.join("");
-    $("deductNote").innerHTML = "근로소득세(간이세액표)와 지방소득세는 반영하지 않았습니다. 4대보험은 2027년 근로자 부담 요율을 썼고, 고용보험은 2027년 요율 미확정으로 0.9%를 가정했습니다.";
+    if (s.year === "2026") {
+      $("deductCaption").textContent = "2026년 시급 비교 · 단위: 원 · 월 환산 4.354주 · 공제는 2027년 요율";
+      $("deductNote").innerHTML = "<b>2026년 최저시급(10,320원)으로 비교 중입니다.</b> 4대보험은 2027년 요율을 그대로 적용했습니다. 근로소득세(간이세액표)와 지방소득세는 반영하지 않았습니다.";
+    } else {
+      $("deductCaption").textContent = "2027년 기준 · 단위: 원 · 월 환산 4.354주";
+      $("deductNote").innerHTML = "근로소득세(간이세액표)와 지방소득세는 반영하지 않았습니다. 4대보험은 2027년 근로자 부담 요율을 썼고, 고용보험은 2027년 요율 미확정으로 0.9%를 가정했습니다.";
+    }
 
     /* 계산 과정 */
     var t = [];

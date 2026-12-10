@@ -517,7 +517,7 @@
 
     $("sThreshold").textContent = won(threshold);
     $("sGross").textContent = won(gross);
-    $("sBaseLimit").textContent = manLabel(cd.baseLimit) + " (추가 " + manLabel(cd.extraLimit) + ")";
+    $("sBaseLimit").textContent = manLabel(cd.baseLimit) + " · 추가한도 " + manLabel(cd.extraLimit);
     $("sRemain").textContent = remainThreshold > 0
       ? "문턱 " + manLabel(remainThreshold)
       : "한도 " + manLabel(Math.max(0, cd.baseLimit - cd.basePart)) + " / 추가 " + manLabel(Math.max(0, cd.extraLimit - cd.additional));
