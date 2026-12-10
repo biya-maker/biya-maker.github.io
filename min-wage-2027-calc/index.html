@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== SITE META ===== -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2027 최저시급 10,700원 — 야간·연장·휴일수당 계산기 | 딴짓플레이</title>
+  <meta name="description" content="2027년 적용 최저임금 시간급 10,700원(월 2,236,300원, 209시간)을 기본값으로 시급·1일/1주 근무시간·5인 이상/미만·연장·야간(22~06시)·휴일근로를 넣으면 기본급, 주휴수당, 가산수당, 주급·월급과 4대보험·3.3% 공제 후 실수령액까지 계산합니다. 2026년 10,320원 비교 토글 포함.">
+  <meta name="keywords" content="2027 최저시급, 2027 최저임금 10700, 2027 최저임금 월 환산액, 2236300원, 야간수당 계산기, 연장수당 계산기, 휴일수당 계산기, 주휴수당 2027, 5인 미만 가산수당, 알바 월급 계산, 4대보험 2027 요율, 3.3% 원천징수">
+  <meta name="author" content="딴짓플레이">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://biya-maker.github.io/min-wage-2027-calc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="딴짓플레이">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 최저시급 10,700원 — 야간·연장·휴일수당 계산기">
+  <meta property="og:description" content="2027년 최저임금 10,700원(월 2,236,300원)으로 기본급·주휴수당·연장·야간·휴일수당과 4대보험·3.3% 공제 후 실수령액을 계산합니다.">
+  <meta property="og:url" content="https://biya-maker.github.io/min-wage-2027-calc/">
+  <meta property="og:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="딴짓플레이 — 2027 최저시급·야간·연장수당 계산기">
+  <meta property="article:modified_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta name="twitter:image:alt" content="딴짓플레이 — 2027 최저시급·야간·연장수당 계산기">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <!-- ===== /SITE META ===== -->
+  <script src="../assets/theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "딴짓플레이", "item": "https://biya-maker.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "2027 최저시급·야간·연장수당 계산기", "item": "https://biya-maker.github.io/min-wage-2027-calc/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 최저임금은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,700원입니다. 고용노동부 고시 제2026-60호(2026년 8월 5일)로 확정됐고, 1주 소정근로 40시간·월 209시간 기준 월 환산액은 2,236,300원입니다. 2026년 10,320원보다 380원(3.7%) 오른 금액이며, 사업의 종류별 구분 없이 모든 사업장에 똑같이 적용되고 도급제 근로자도 별도 기준을 두지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "최저임금에 연장·야간·휴일 가산수당도 포함되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "포함되지 않습니다. 최저임금법 시행령 제5조에 따라 연장·야간·휴일근로의 가산수당(근로기준법 제56조)과 연차유급휴가 미사용 수당 등은 최저임금 산입 임금에서 뺍니다. 그래서 최저임금 위반 여부는 기본급과 주휴수당 등 소정근로 대가로만 따지고, 야간수당을 많이 받는다고 해서 시급이 최저임금에 못 미치는 것을 상쇄할 수는 없습니다. 이 계산기도 같은 기준으로 최저임금 미달을 경고합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "5인 미만 사업장도 야간수당을 줘야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "5인 미만 사업장에는 근로기준법 제56조가 적용되지 않아 연장·야간·휴일근로의 가산수당을 의무로 지급할 필요가 없습니다. 다만 실제로 일한 시간에 대한 임금(1배)은 지급해야 하고, 주휴수당(제55조 제1항)과 최저임금법은 5인 미만에도 적용됩니다. 이 계산기에서 사업장 규모를 '5인 미만'으로 고르면 가산 없이 1배로 계산하고 그 차이를 표시합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "주 15시간 미만이면 주휴수당이 없나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 4주를 평균해 1주 소정근로시간이 15시간 미만인 초단시간 근로자에게는 근로기준법 제18조 제3항에 따라 휴일 규정이 적용되지 않아 주휴수당이 발생하지 않습니다. 14시간 59분까지는 없고, 15시간이 되는 주부터 하루분(주 소정근로시간 ÷ 5, 최대 8시간)이 붙습니다. 매주 시간이 달라지면 4주 평균으로 판단합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 4대보험료율은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2027년 근로자 부담은 국민연금 5%(전체 10%), 건강보험 3.595%(전체 7.19%), 장기요양 0.4997%(건강보험료의 13.90%)이고, 고용보험 실업급여분은 2027년 요율이 아직 확정되지 않아 2026년과 같은 0.9%로 계산했습니다. 합계는 9.9947%로, 2026년 9.7174%에서 국민연금 인상분만큼 올랐습니다. 사업주가 전액 부담하는 산재보험은 근로자 공제에 없습니다." }
+      }
+    ]
+  }
+  </script>
+  <!-- ===== Google Analytics 4 (gtag.js) ===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSMVB22LRW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RSMVB22LRW');
+  </script>
+  <!-- ===== /Google Analytics 4 ===== -->
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<!-- ===== 공통 헤더 ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="딴짓플레이 홈">
+      <span class="brand-mark" aria-hidden="true">딴</span>
+      딴짓플레이<span class="brand-dot">.</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators" aria-current="page">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 2027 최저시급·수당 계산기</div>
+      <h1>2027 최저시급·<br>야간·연장·휴일수당 계산기</h1>
+      <p>2027년 최저임금 <strong>시간급 10,700원</strong>(월 2,236,300원·209시간)을 기본값으로 넣어 두었습니다. 시급과 근무 형태, 연장·야간·휴일근로 시간을 넣으면 <strong>기본급·주휴수당·가산수당</strong>과 주급·월급, 4대보험·3.3% 공제 후 실수령액까지 한 번에 나옵니다. 2026년 10,320원과 비교하는 토글도 있습니다.</p>
+      <div class="hero-chips">
+        <span class="chip">2027년 10,700원</span>
+        <span class="chip">고용노동부 고시 제2026-60호</span>
+        <span class="chip">전송·저장 없음</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:16px">
+    <div class="wrap">
+      <div class="tool-shell">
+        <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
+          <span class="badge ok">2027년 기준 · 2026.12.10 확인</span>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="presetA" type="button" data-preset='{"fields":{"hourly":"10,700","dayHours":"8","weekDays":"5","ot":"0","night":"0","holiday":"0"},"seg":[["#sizeGroup","[data-size=big5]"],["#yearGroup","[data-year=2027]"]]}'>예시: 주 40시간 최저시급</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"hourly":"11,000","dayHours":"8","weekDays":"5","ot":"6","night":"3","holiday":"4"},"seg":[["#sizeGroup","[data-size=big5]"],["#yearGroup","[data-year=custom]"]]}'>예시: 연장6·야간3·휴일4</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
+          <div class="field-group-title"><span class="dot"></span>1. 시급 <small>최저임금 기준을 누르면 자동으로 채워집니다</small></div>
+          <div class="segmented" id="yearGroup" role="group" aria-label="최저임금 기준 연도">
+            <button type="button" data-year="2027" aria-pressed="true">2027년 10,700원</button>
+            <button type="button" data-year="2026" aria-pressed="false">2026년 10,320원</button>
+          </div>
+          <label class="field" style="margin-top:12px">
+            <span>적용 시급</span>
+            <span class="input-row">
+              <span class="input-wrap"><input id="hourly" type="text" inputmode="numeric" value="10,700" autocomplete="off"><span class="unit">원</span></span>
+            </span>
+            <span class="field-hint" id="hourlyHint">2027년 최저임금 10,700원 · 월 환산 2,236,300원(209시간)</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title"><span class="dot green"></span>2. 근무 시간 <small>소정근로(계약) 시간을 넣으세요</small></div>
+          <div class="field-grid">
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">1일 근무시간</span>
+              <span class="input-wrap"><input id="dayHours" type="text" inputmode="decimal" value="8" autocomplete="off"><span class="unit">시간</span></span>
+            </label>
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">1주 근무일수</span>
+              <span class="input-wrap"><input id="weekDays" type="text" inputmode="numeric" value="5" autocomplete="off"><span class="unit">일</span></span>
+            </label>
+          </div>
+          <p class="note-inline" id="weekHint">주 소정근로 40시간 · 주휴 8시간</p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title"><span class="dot coral"></span>3. 사업장 규모 <small>가산수당 의무가 갈립니다</small></div>
+          <div class="segmented" id="sizeGroup" role="group" aria-label="사업장 규모">
+            <button type="button" data-size="big5" aria-pressed="true">5인 이상</button>
+            <button type="button" data-size="small" aria-pressed="false">5인 미만</button>
+          </div>
+          <p class="note-inline" id="sizeHint">5인 이상은 연장·야간·휴일근로에 가산수당이 붙습니다(근로기준법 제56조).</p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title"><span class="dot"></span>4. 연장·야간·휴일근로 <small>주당 시간, 없으면 0</small></div>
+          <div class="field-grid">
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">연장근로 (소정 외 추가)</span>
+              <span class="input-wrap"><input id="ot" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">시간</span></span>
+            </label>
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">야간근로 (22시~06시)</span>
+              <span class="input-wrap"><input id="night" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">시간</span></span>
+            </label>
+          </div>
+          <label class="field" style="margin-top:10px">
+            <span>휴일근로 (주휴일·공휴일에 일한 시간)</span>
+            <span class="input-row"><span class="input-wrap"><input id="holiday" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">시간</span></span></span>
+            <span class="field-hint">야간근로는 위 근무시간 안에 포함된 22시~06시 시간만 적으세요. 가산분(0.5배)만 따로 더합니다.</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="calcBtn" type="button" style="margin-top:18px">급여 계산하기</button>
+        <p class="note-inline">입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 월 환산은 1주를 4.354주(209시간 ÷ 48시간)로 봅니다.</p>
+      </div>
+
+      <!-- 결과 -->
+      <div id="resultBox" hidden>
+        <div class="tool-shell" style="margin-top:14px">
+          <div class="result-hero">
+            <div class="verdict" id="rVerdict">월 예상 급여 (세전)</div>
+            <div class="big" id="rBig">0원</div>
+            <p class="sub" id="rSub"></p>
+          </div>
+
+          <div class="stat-grid">
+            <dl class="stat"><dt>주 소정근로</dt><dd id="sWeekHours">-</dd></dl>
+            <dl class="stat"><dt>주휴시간</dt><dd id="sHolidayHours">-</dd></dl>
+            <dl class="stat"><dt>월 환산시간</dt><dd id="sMonthHours">-</dd></dl>
+            <dl class="stat hl"><dt>주급 합계</dt><dd id="sWeekTotal">-</dd></dl>
+          </div>
+
+          <div class="formula" id="rFormula"></div>
+          <ul class="warn-list" id="warnList" hidden></ul>
+        </div>
+
+        <div class="tool-shell">
+          <div class="field-group-title" style="margin-bottom:6px"><span class="dot"></span>주급 구성</div>
+          <div class="result-lines">
+            <div class="result-line"><span>기본급 (소정근로 <b id="lWeekHours">40</b>시간)</span><b id="lBase">-</b></div>
+            <div class="result-line"><span>주휴수당 (<b id="lHolHours">8</b>시간)</span><b id="lHoliday">-</b></div>
+            <div class="result-line"><span>연장근로수당 (<b id="lOtHours">0</b>시간)</span><b id="lOt">-</b></div>
+            <div class="result-line"><span>야간근로 가산 (<b id="lNightHours">0</b>시간)</span><b id="lNight">-</b></div>
+            <div class="result-line"><span>휴일근로수당 (<b id="lHolHours2">0</b>시간)</span><b id="lHol">-</b></div>
+            <div class="result-line hl"><span>1주 합계</span><b id="lWeek">-</b></div>
+          </div>
+
+          <div class="field-group-title" style="margin:18px 0 6px"><span class="dot green"></span>월급과 공제 후 금액</div>
+          <div class="spec-wrap">
+            <table class="calc-table">
+              <caption>2027년 기준 · 단위: 원 · 월 환산 4.354주</caption>
+              <tbody id="deductBody"></tbody>
+            </table>
+          </div>
+          <p class="note-inline" id="deductNote"></p>
+
+          <div class="field-group-title" style="margin:18px 0 6px"><span class="dot coral"></span>계산 과정</div>
+          <div class="spec-wrap">
+            <table class="calc-table">
+              <caption>주 단위 계산 · 단위: 원</caption>
+              <tbody id="detailBody"></tbody>
+            </table>
+          </div>
+
+          <div class="cta-row" style="margin-top:14px">
+            <button class="btn btn-primary" id="copyBtn" type="button">결과 복사</button>
+            <button class="btn btn-ghost" id="editBtn" type="button">입력값 수정</button>
+          </div>
+          <p class="disclaimer" style="margin-bottom:0">
+            <strong>참고용 추정치이며 노무·법률 자문이 아닙니다.</strong> 실제 급여는 취업규칙·근로계약, 소정근로일 개근 여부, 연차·결근, 비과세 수당, 사업장별 4대보험 정산과 근로소득세(간이세액표)에 따라 달라집니다. 월급은 세전과 4대보험·3.3% 공제 후 금액만 보여 주며 근로소득세는 반영하지 않았습니다.
+          </p>
+        </div>
+      </div>
+
+      <article class="article" id="guide">
+        <p class="updated">2026년 12월 10일 기준 · 읽는 시간 약 8분 · 2027년 1월 1일 시행분 기준</p>
+
+        <h2 id="g1">1. 2027년 최저임금 10,700원, 어디서 나온 숫자인가</h2>
+        <p>2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용되는 최저임금은 <strong>시간급 10,700원</strong>입니다. 고용노동부가 2026년 8월 5일 <strong>고시 제2026-60호</strong>로 확정했고, 최저임금법 제10조 제1항에 따라 1년 단위로 고시합니다. 2026년 적용 시급 10,320원보다 380원, 비율로는 3.7% 오른 금액입니다.</p>
+        <p>시급만 보면 감이 잘 안 오니 월급으로 바꿔 봅니다. 1주 소정근로 40시간을 기준으로 주휴 8시간을 더한 <strong>월 209시간</strong>에 10,700원을 곱하면 <strong>2,236,300원</strong>입니다. 이 숫자가 뉴스에 나오는 ‘내년 최저임금 월급’이고, 최저임금을 지키는지 따질 때 쓰는 기준선이기도 합니다. 209시간은 1년 365일을 12개월로 나눈 4.345주에 48시간을 곱한 208.57시간을 반올림한 값이라, 4.345주로 계산하면 2,231,000원대로 5,000원쯤 차이가 납니다. 이 계산기는 고시된 월 환산액과 숫자를 맞추려고 <strong>209시간 ÷ 48시간 = 4.354주</strong>를 곱합니다.</p>
+        <p>적용 범위는 업종을 가리지 않습니다. 제조업이든 편의점이든 같은 10,700원이고, 도급제 근로자에게 따로 낮은 기준을 두지도 않습니다. 5인 미만 사업장, 1인 사업장, 단시간 아르바이트 모두 최저임금법의 적용을 받습니다.</p>
+
+        <h2 id="g2">2. 최저임금을 지켰는지 따지는 방법</h2>
+        <p>“시급은 10,700원인데 야간수당까지 받으니 괜찮다”는 말은 통하지 않습니다. <strong>최저임금법 시행령 제5조</strong>는 비교 대상 임금에서 연장·야간·휴일근로의 가산수당, 연차유급휴가 미사용 수당 같은 항목을 빼도록 정하고 있습니다. 최저임금과 비교하는 금액은 <strong>기본급과 주휴수당 등 소정근로의 대가</strong>입니다.</p>
+        <p>월급제라면 월급을 209시간(주 40시간 기준)으로 나눠 시급을 확인합니다. 주 40시간보다 짧게 일하면 실제 소정근로시간과 주휴시간을 더한 시간으로 나눕니다. 예를 들어 주 20시간 근무에 월 120만 원을 받는다면 120만 원 ÷ (20+4시간)×4.354주 ≈ 11,483원이라 최저임금을 넘습니다. 반대로 월 100만 원이면 9,570원 수준이라 미달입니다.</p>
+        <p>수습 근로자는 1년 이상 근로계약을 맺은 경우 3개월 이내에 한해 최저임금의 90%까지 낮출 수 있습니다. 10,700원의 90%는 9,630원입니다. 다만 단순노무직은 수습 감액을 할 수 없고, 3개월을 넘기면 곧바로 100%를 적용해야 합니다. 감액하려면 근로계약서에 수습 기간과 감액 내용을 적어 두어야 합니다.</p>
+
+        <h2 id="g3">3. 야간·연장·휴일수당은 어떻게 붙나</h2>
+        <p>근로기준법 제56조는 연장근로, 야간근로(오후 10시부터 오전 6시까지), 휴일근로에 통상임금의 50% 이상을 가산하도록 정합니다. 실제로는 다음처럼 계산합니다.</p>
+        <div class="spec-wrap">
+          <table>
+            <thead><tr><th>구분</th><th>지급 배율</th><th>계산식</th></tr></thead>
+            <tbody>
+              <tr><td>연장근로 (1일 8시간·1주 40시간 초과)</td><td>1.5배</td><td>연장시간 × 시급 × 1.5</td></tr>
+              <tr><td>야간근로 (22:00~06:00)</td><td>가산 0.5배</td><td>야간시간 × 시급 × 0.5 (기본임금은 근무시간에 포함)</td></tr>
+              <tr><td>휴일근로 8시간 이내</td><td>1.5배</td><td>휴일시간 × 시급 × 1.5</td></tr>
+              <tr><td>휴일근로 8시간 초과</td><td>2배</td><td>초과시간 × 시급 × 2.0</td></tr>
+              <tr><td>야간이면서 연장 (22시 이후 연장)</td><td>2배</td><td>시간 × 시급 × (1 + 0.5 + 0.5)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>가산수당은 <strong>상시근로자 5명 이상</strong> 사업장에 적용됩니다. 5인 미만이면 가산 의무가 없어 실제 일한 시간만큼 1배로 지급하면 되지만, 근무한 시간에 대한 임금 자체를 빼먹을 수는 없습니다. 또 연장근로는 1주 12시간을 넘길 수 없고(제53조), 이를 어기면 사업주가 처벌 대상입니다. 계산기에서 연장 시간을 12시간 넘게 넣으면 경고가 뜨는 이유입니다.</p>
+
+        <h2 id="g4">4. 주휴수당은 5인 미만도 나온다</h2>
+        <p>주휴수당은 1주 소정근로일을 개근한 근로자에게 주는 유급휴일 수당입니다. 계산은 <strong>주 소정근로시간 ÷ 5</strong>로 하루치 시간을 구하고 시급을 곱합니다. 주 40시간이면 8시간, 주 20시간이면 4시간, 주 15시간이면 3시간입니다. 하루 최대 8시간까지만 인정되므로 주 40시간을 넘겨도 8시간분이 상한입니다.</p>
+        <p>조건은 두 가지입니다. 4주 평균 1주 소정근로시간이 <strong>15시간 이상</strong>이어야 하고, 그 주의 소정근로일을 모두 출근해야 합니다. 결근이 있으면 그 주의 주휴수당은 사라지고, 연차나 회사가 승인한 휴가로 쉰 날은 개근으로 봅니다. <strong>5인 미만 사업장에도 주휴일 규정(제55조 제1항)은 적용</strong>되므로, 규모가 작다고 주휴수당을 빼면 임금 체불이 될 수 있습니다.</p>
+        <p>주휴수당도 임금이어서 4대보험료와 소득세를 매기는 기준에 들어갑니다. 이 계산기도 주휴수당을 월급에 포함해 4대보험을 계산합니다.</p>
+
+        <h2 id="g5">5. 숫자로 보는 사례 두 가지</h2>
+        <p>같은 계산기로 실제 계산한 값입니다. 위의 예시 버튼을 눌러 화면에서 그대로 확인할 수 있습니다.</p>
+        <h3>사례 A — 2027년 최저시급, 주 40시간, 5인 이상</h3>
+        <p>시급 10,700원, 1일 8시간, 주 5일, 연장·야간·휴일 0시간.</p>
+        <ul>
+          <li>주 소정근로 40시간 + 주휴 8시간 = 48시간 → 주급 48 × 10,700 = <strong>513,600원</strong></li>
+          <li>월 환산 = 513,600 × 4.354 = <strong>2,236,300원</strong> (고시된 월 환산액과 같습니다)</li>
+          <li>4대보험 9.9947% = 223,512원 → 공제 후 <strong>2,012,788원</strong></li>
+          <li>3.3% 원천징수 = 73,798원 → 공제 후 <strong>2,162,502원</strong></li>
+        </ul>
+        <h3>사례 B — 시급 11,000원, 연장 6시간·야간 3시간·휴일 4시간</h3>
+        <p>시급 11,000원, 1일 8시간, 주 5일, 5인 이상, 연장 6시간, 야간 3시간, 휴일 4시간.</p>
+        <ul>
+          <li>기본급 440,000원 + 주휴 88,000원 = 528,000원</li>
+          <li>연장 6 × 11,000 × 1.5 = 99,000원, 야간 가산 3 × 11,000 × 0.5 = 16,500원, 휴일 4 × 11,000 × 1.5 = 66,000원</li>
+          <li>주급 합계 <strong>709,500원</strong> → 월 <strong>3,089,281원</strong></li>
+          <li>4대보험 308,765원 → 공제 후 <strong>2,780,517원</strong></li>
+        </ul>
+        <p>참고로 같은 조건을 5인 미만으로 바꾸면 연장은 1배(66,000원), 야간 가산은 0원, 휴일은 1배(44,000원)가 되어 주급이 638,000원으로 줄어듭니다. 5인 이상과 미만의 차이가 한 달에 30만 원 가까이 나는 셈입니다.</p>
+
+        <h2 id="g6">6. 2027년에는 4대보험이 더 떼진다</h2>
+        <p>2026년에 이어 2027년에도 국민연금 요율이 오릅니다. 2025년 개정된 국민연금법에 따라 2026년 9.5%에서 시작해 2033년 13%까지 매년 0.5%포인트씩 인상되는데, 2027년은 <strong>10%(근로자 5%)</strong>입니다. 건강보험료율은 7.19%로 동결됐고, 건강보험료에 붙는 장기요양보험료율은 0.9994%(건강보험료의 13.90%)로 올랐습니다. 고용보험 실업급여분은 2027년 요율이 아직 확정되지 않아 2026년과 같은 0.9%로 계산했습니다.</p>
+        <p>근로자 부담을 다 더하면 <strong>9.9947%</strong>입니다. 2024년 9.4%, 2026년 9.7174%에서 계속 올라 10% 선에 닿았습니다. 월급 2,236,300원 기준으로 223,512원이 공제되고, 여기에 근로소득세와 지방소득세가 더 빠집니다. 3.3%는 사업소득(프리랜서) 원천징수율이라 근로자에게는 해당하지 않지만, 아르바이트 계약 형태에 따라 3.3%로 떼는 경우가 있어 함께 보여 줍니다.</p>
+        <p><strong>미반영 항목</strong> — 근로소득세(간이세액표), 지방소득세 10%, 비과세 식대·차량수당, 연차수당·퇴직금, 상여금, 2027년 7월 이후 국민연금 기준소득월액 상·하한 변경, 사업장별 보험료 정산 방식은 반영하지 않았습니다. 2027년 고용보험 요율이 확정되면 계산 기준을 갱신합니다.</p>
+
+        <h2 id="g7">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>2027년 최저임금은 얼마인가요?</summary>
+            <p>시간급 10,700원입니다(고용노동부 고시 제2026-60호, 2026년 8월 5일). 1주 소정근로 40시간·월 209시간 기준 월 환산액은 2,236,300원이고, 2026년 10,320원보다 3.7% 올랐습니다. 업종 구분 없이 모든 사업장에 적용됩니다.</p>
+          </details>
+          <details>
+            <summary>최저임금에 연장·야간·휴일 가산수당도 포함되나요?</summary>
+            <p>아니요. 최저임금법 시행령 제5조가 가산수당과 연차 미사용 수당을 산입에서 빼도록 정하고 있습니다. 최저임금 준수 여부는 기본급과 주휴수당 등 소정근로 대가로만 판단합니다.</p>
+          </details>
+          <details>
+            <summary>5인 미만 사업장도 야간수당을 줘야 하나요?</summary>
+            <p>가산수당 의무는 없습니다(근로기준법 제56조 미적용). 다만 일한 시간만큼의 임금 1배는 지급해야 하고, 주휴수당과 최저임금법은 5인 미만에도 적용됩니다.</p>
+          </details>
+          <details>
+            <summary>주 15시간 미만이면 주휴수당이 없나요?</summary>
+            <p>네. 4주 평균 1주 소정근로시간이 15시간 미만이면 휴일 규정이 적용되지 않아 주휴수당이 발생하지 않습니다(근로기준법 제18조 제3항). 15시간이 되는 주부터 발생합니다.</p>
+          </details>
+          <details>
+            <summary>2027년 4대보험료율은 얼마인가요?</summary>
+            <p>근로자 기준 국민연금 5%, 건강보험 3.595%, 장기요양 0.4997%, 고용보험 0.9%로 합계 9.9947%입니다. 국민연금은 2027년 10%(근로자 5%)로 확정됐고, 고용보험 2027년 요율은 아직 확정 전입니다.</p>
+          </details>
+        </div>
+
+        <div class="sources">
+          <strong>적용 기준과 근거</strong><br>
+          · 고용노동부 고시 제2026-60호(2026. 8. 5.) 「2027년 적용 최저임금 고시」 — 시간급 10,700원, 월 환산액 2,236,300원(월 209시간), 적용기간 2027. 1. 1.~12. 31.<br>
+          · 고용노동부 보도자료(2026. 8. 5.) 「2027년도 적용 최저임금 시간급 10,700원」 — 2026년 10,320원 대비 380원(3.7%) 인상<br>
+          · 최저임금법 제10조(최저임금의 고시), 시행령 제5조(최저임금의 범위 — 가산수당·연차 미사용 수당 등 제외)<br>
+          · 근로기준법 제11조·시행령 제7조 별표 1(5인 미만 적용 범위), 제18조 제3항(초단시간 근로자), 제53조(연장근로의 제한), 제55조(휴일), 제56조(연장·야간·휴일근로 가산), 시행령 제30조(휴일)<br>
+          · 고용노동부 빠른인터넷상담 — 5인 미만 사업장의 주휴일 적용, 제56조 가산수당 미적용(2024~2025 답변)<br>
+          · 국민연금법 부칙(법률 제20903호) — 2026년 9.5%에서 2033년 13%까지 매년 0.5%p 인상, 2027년 10%<br>
+          · 보건복지부 보도자료(2026. 9. 8.) 「2027년도 건강보험료율 7.19% 동결」, 「2027년도 장기요양보험료율 0.9994%」(2026. 10. 30. 제5차 장기요양위원회)<br>
+          · 4대사회보험 정보연계센터 모의계산(2026년 기준) — 보험료 산정 방식
+        </div>
+      </article>
+
+      <div class="section" style="padding-bottom:0">
+        <div class="section-head"><h2>연관 계산기</h2></div>
+        <div class="card-grid">
+          <a class="tool-card" href="../weekly-holiday-pay-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🗓️</span>
+            <h3>주휴수당·알바 실수령액</h3>
+            <p>2026년 시급 기준으로 주휴수당과 월 환산 급여만 따로 보고 싶을 때.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../salary-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">💰</span>
+            <h3>2026 연봉 실수령액</h3>
+            <p>월급제 직장인의 4대보험과 소득세를 빼고 통장에 들어오는 금액.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../annual-leave-pay-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">📆</span>
+            <h3>2026 연차수당 계산기</h3>
+            <p>남은 연차를 돈으로 받을 때 통상시급으로 계산하는 미사용 연차수당.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 공통 푸터 ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      딴짓플레이
+      <span>생활 계산기와 가벼운 테스트로 매일의 판단을 조금 더 쉽게.</span>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="footer-legal">
+      <p>딴짓플레이의 계산 결과는 입력값에 기반한 참고용 추정치이며 금융·세무·법률 자문이 아닙니다. 실제 임금은 근로계약과 사업장 사정에 따라 다를 수 있습니다.</p>
+      <p>© <span data-year>2026</span> 딴짓플레이 (Ddanjit Play) · 문의 ddanjitplay@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTH_FACTOR = 209 / 48; /* 4.354166… — 최저임금 월 환산 209시간과 맞춘 값 */
+  var MIN = { "2027": 10700, "2026": 10320 };
+  var MONTH_MIN = { "2027": 2236300, "2026": 2156880 };
+
+  /* 2027년 4대보험 근로자 부담 */
+  var INS = {
+    pension: 0.05,      /* 국민연금 10%의 근로자 절반 */
+    health: 0.03595,    /* 건강보험 7.19%의 근로자 절반 */
+    ltciRate: 0.1390,   /* 장기요양 = 건강보험료 × 13.90% */
+    employ: 0.009       /* 고용보험 실업급여 0.9% (2027년 요율 미확정, 2026년과 동일 가정) */
+  };
+  var PENSION_MIN = 410000, PENSION_MAX = 6590000; /* 2026.7~2027.6 기준소득월액 */
+
+  var state = { hourly: 10700, day: 8, days: 5, big5: true, ot: 0, night: 0, holiday: 0, year: "2027" };
+
+  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function num(el) { return SL.num(el.value, 0); }
+
+  function readInputs() {
+    state.hourly = Math.max(0, Math.round(num($("hourly"))));
+    state.day = Math.max(0, num($("dayHours")));
+    state.days = Math.max(0, num($("weekDays")));
+    state.ot = Math.max(0, num($("ot")));
+    state.night = Math.max(0, num($("night")));
+    state.holiday = Math.max(0, num($("holiday")));
+    return state;
+  }
+
+  function compute(s) {
+    var h = s.hourly;
+    var rawWeek = s.day * s.days;
+    var weekScheduled = Math.min(rawWeek, 40);
+    var autoOT = Math.max(0, rawWeek - 40);
+    var holidayHours = weekScheduled >= 15 ? Math.min(weekScheduled, 40) / 5 : 0;
+    var otTotal = s.ot + autoOT;
+    var nightCap = weekScheduled + otTotal;
+    var nightHours = Math.min(s.night, nightCap);
+    var nightClamped = s.night > nightCap;
+
+    var base = weekScheduled * h;
+    var holidayPay = holidayHours * h;
+    var otPay = otTotal * h * (s.big5 ? 1.5 : 1);
+    var nightPay = nightHours * h * (s.big5 ? 0.5 : 0);
+    var holPay = Math.min(s.holiday, 8) * h * (s.big5 ? 1.5 : 1)
+      + Math.max(0, s.holiday - 8) * h * (s.big5 ? 2 : 1);
+    var weekTotal = base + holidayPay + otPay + nightPay + holPay;
+    var monthly = weekTotal * MONTH_FACTOR;
+
+    var pensionBase = Math.min(Math.max(monthly, PENSION_MIN), PENSION_MAX);
+    var pension = pensionBase * INS.pension;
+    var health = monthly * INS.health;
+    var ltci = health * INS.ltciRate;
+    var employ = monthly * INS.employ;
+    var four = pension + health + ltci + employ;
+    var tax33 = monthly * 0.033;
+
+    return {
+      rawWeek: rawWeek, weekScheduled: weekScheduled, autoOT: autoOT,
+      holidayHours: holidayHours, otTotal: otTotal, nightHours: nightHours,
+      nightClamped: nightClamped, base: base, holidayPay: holidayPay,
+      otPay: otPay, nightPay: nightPay, holPay: holPay, weekTotal: weekTotal,
+      monthly: monthly,
+      monthHours: (weekScheduled + holidayHours + otTotal + s.holiday) * MONTH_FACTOR,
+      pension: pension, health: health, ltci: ltci, employ: employ,
+      four: four, net4: monthly - four, tax33: tax33, net33: monthly - tax33
+    };
+  }
+
+  function row(label, value, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th>' + label + '</th><td>' + value + '</td></tr>';
+  }
+
+  function render() {
+    var s = readInputs();
+    var r = compute(s);
+
+    $("rBig").textContent = won(r.monthly);
+    $("rVerdict").textContent = "월 예상 급여 (세전)";
+    $("rSub").textContent = "주급 " + won(r.weekTotal) + " × 4.354주 · 4대보험 공제 후 " + won(r.net4);
+
+    $("sWeekHours").textContent = (Math.round(r.weekScheduled * 100) / 100) + "시간";
+    $("sHolidayHours").textContent = (Math.round(r.holidayHours * 100) / 100) + "시간";
+    $("sMonthHours").textContent = (Math.round(r.monthHours * 10) / 10) + "시간";
+    $("sWeekTotal").textContent = won(r.weekTotal);
+
+    $("lWeekHours").textContent = Math.round(r.weekScheduled * 100) / 100;
+    $("lHolHours").textContent = Math.round(r.holidayHours * 100) / 100;
+    $("lOtHours").textContent = Math.round(r.otTotal * 100) / 100;
+    $("lNightHours").textContent = Math.round(r.nightHours * 100) / 100;
+    $("lHolHours2").textContent = Math.round(s.holiday * 100) / 100;
+    $("lBase").textContent = won(r.base);
+    $("lHoliday").textContent = won(r.holidayPay);
+    $("lOt").textContent = won(r.otPay);
+    $("lNight").textContent = won(r.nightPay || 0);
+    $("lHol").textContent = won(r.holPay || 0);
+    $("lWeek").textContent = won(r.weekTotal);
+
+    /* 계산식 */
+    var parts = [];
+    parts.push("기본급 " + Math.round(r.weekScheduled) + "시간 × " + won(s.hourly));
+    if (r.holidayHours > 0) parts.push("주휴 " + (Math.round(r.holidayHours * 100) / 100) + "시간 × " + won(s.hourly));
+    if (r.otTotal > 0) parts.push("연장 " + (Math.round(r.otTotal * 100) / 100) + "시간 × " + won(s.hourly) + " × " + (s.big5 ? "1.5" : "1.0"));
+    if (r.nightHours > 0) parts.push("야간 " + (Math.round(r.nightHours * 100) / 100) + "시간 × " + won(s.hourly) + " × " + (s.big5 ? "0.5" : "0"));
+    if (s.holiday > 0) parts.push("휴일 " + (Math.round(s.holiday * 100) / 100) + "시간 × " + won(s.hourly) + " × " + (s.big5 ? "1.5" : "1.0"));
+    $("rFormula").innerHTML = "<b>1주 급여</b> = " + parts.join(" + ") + " = <b>" + won(r.weekTotal) + "</b><br>"
+      + "<b>월 급여</b> = " + won(r.weekTotal) + " × 4.354주 = <b>" + won(r.monthly) + "</b>";
+
+    /* 경고 */
+    var warns = [];
+    var refYear = s.year === "2026" ? "2026" : "2027";
+    if (s.hourly > 0 && s.hourly < MIN[refYear]) {
+      warns.push("<b>" + refYear + "년 최저임금 " + won(MIN[refYear]) + "보다 낮습니다.</b> 최저임금은 5인 미만·수습(요건 충족 시 90%)을 빼고 그대로 적용됩니다.");
+    }
+    if (r.weekScheduled > 0 && r.weekScheduled < 15) {
+      warns.push("<b>주 소정근로가 15시간 미만이라 주휴수당이 없습니다.</b> 4주 평균 15시간 이상이면 그 주부터 하루분이 붙습니다.");
+    }
+    if (r.rawWeek > 40) {
+      warns.push("<b>1주 소정근로가 " + (Math.round(r.rawWeek * 100) / 100) + "시간이라 40시간을 넘는 " + (Math.round(r.autoOT * 100) / 100) + "시간을 연장근로로 옮겼습니다.</b> 연장근로는 주 12시간까지만 허용됩니다.");
+    }
+    if (!s.big5 && (s.ot > 0 || s.night > 0 || s.holiday > 0)) {
+      warns.push("<b>5인 미만 사업장은 가산수당 의무가 없습니다.</b> 연장·야간·휴일근로를 1배로 계산했고, 야간 가산은 0원입니다.");
+    }
+    if (s.big5 && r.otTotal > 12) {
+      warns.push("<b>연장근로가 주 12시간을 넘습니다(" + (Math.round(r.otTotal * 100) / 100) + "시간).</b> 근로기준법 제53조의 한도를 넘어 사업주가 처벌받을 수 있는 구간입니다.");
+    }
+    if (r.nightClamped) {
+      warns.push("<b>야간근로 시간을 근무시간 안으로 줄여 계산했습니다.</b> 야간 가산은 소정·연장 시간에 포함된 22시~06시 시간에만 붙습니다.");
+    }
+    var warnList = $("warnList");
+    if (warns.length) {
+      warnList.hidden = false;
+      warnList.innerHTML = warns.map(function (w) { return "<li>" + w + "</li>"; }).join("");
+    } else {
+      warnList.hidden = true;
+      warnList.innerHTML = "";
+    }
+
+    /* 공제 표 */
+    var d = [];
+    d.push('<tr class="head"><th>구분</th><td>금액</td></tr>');
+    d.push(row("월 급여 (세전)", won(r.monthly), "sum"));
+    d.push(row("국민연금 5%", "−" + won(r.pension)));
+    d.push(row("건강보험 3.595%", "−" + won(r.health)));
+    d.push(row("장기요양 0.4997% (건강보험료의 13.90%)", "−" + won(r.ltci)));
+    d.push(row("고용보험 0.9%", "−" + won(r.employ)));
+    d.push(row("4대보험 공제 후", won(r.net4), "sum"));
+    d.push(row("3.3% 원천징수 (소득세 3% + 지방소득세 0.3%)", "−" + won(r.tax33)));
+    d.push(row("3.3% 공제 후", won(r.net33), "sum"));
+    $("deductBody").innerHTML = d.join("");
+    $("deductNote").innerHTML = "근로소득세(간이세액표)와 지방소득세는 반영하지 않았습니다. 4대보험은 2027년 근로자 부담 요율을 썼고, 고용보험은 2027년 요율 미확정으로 0.9%를 가정했습니다.";
+
+    /* 계산 과정 */
+    var t = [];
+    t.push(row("1일 근무시간 × 1주 근무일수", (Math.round(s.day * 100) / 100) + "시간 × " + (Math.round(s.days * 100) / 100) + "일 = " + (Math.round(r.rawWeek * 100) / 100) + "시간"));
+    t.push(row("소정근로시간 (주 40시간 상한)", (Math.round(r.weekScheduled * 100) / 100) + "시간"));
+    t.push(row("주휴시간 = 소정근로 ÷ 5 (최대 8시간)", (Math.round(r.holidayHours * 100) / 100) + "시간"));
+    t.push(row("기본급", won(r.base)));
+    t.push(row("주휴수당", won(r.holidayPay)));
+    t.push(row("연장근로수당 (" + (s.big5 ? "1.5배" : "1배") + ")", won(r.otPay)));
+    t.push(row("야간근로 가산 (" + (s.big5 ? "0.5배" : "가산 없음") + ")", won(r.nightPay)));
+    t.push(row("휴일근로수당 (8시간 이내 1.5배, 초과 2배)", won(r.holPay)));
+    t.push(row("1주 합계", won(r.weekTotal), "sum"));
+    t.push(row("월 환산 = 주급 × 4.354주", won(r.monthly), "sum"));
+    $("detailBody").innerHTML = t.join("");
+
+    $("resultBox").hidden = false;
+    window.__lastResult = r;
+    window.__lastState = JSON.parse(JSON.stringify(s));
+  }
+
+  function text(r, s) {
+    var L = [];
+    L.push("[2027 최저시급·수당 계산]");
+    L.push("시급 " + won(s.hourly) + " · 1일 " + s.day + "시간 · 주 " + s.days + "일 · " + (s.big5 ? "5인 이상" : "5인 미만"));
+    L.push("연장 " + s.ot + "시간 · 야간 " + s.night + "시간 · 휴일 " + s.holiday + "시간");
+    L.push("주휴수당 " + won(r.holidayPay) + " · 주급 " + won(r.weekTotal));
+    L.push("월급(세전) " + won(r.monthly));
+    L.push("4대보험 " + won(r.four) + " → " + won(r.net4));
+    L.push("3.3% 공제 → " + won(r.net33));
+    L.push("biya-maker.github.io/min-wage-2027-calc");
+    return L.join("\n");
+  }
+
+  /* 세그먼트 */
+  function selectSegment(groupId, attr, value) {
+    var group = $(groupId);
+    if (!group) return;
+    Array.prototype.forEach.call(group.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+    });
+  }
+
+  $("yearGroup").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-year]");
+    if (!b) return;
+    var y = b.getAttribute("data-year");
+    selectSegment("yearGroup", "data-year", y);
+    state.year = y;
+    $("hourly").value = MIN[y].toLocaleString("ko-KR");
+    updateHints();
+    if (!$("resultBox").hidden) render();
+  });
+
+  $("sizeGroup").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-size]");
+    if (!b) return;
+    var v = b.getAttribute("data-size");
+    selectSegment("sizeGroup", "data-size", v);
+    state.big5 = v === "big5";
+    updateHints();
+    if (!$("resultBox").hidden) render();
+  });
+
+  function updateHints() {
+    var h = SL.num($("hourly").value, 0);
+    var y = h === MIN["2027"] ? "2027" : h === MIN["2026"] ? "2026" : null;
+    if (y) {
+      state.year = y;
+      selectSegment("yearGroup", "data-year", y);
+      $("hourlyHint").textContent = y + "년 최저임금 " + MIN[y].toLocaleString("ko-KR") + "원 · 월 환산 " + MONTH_MIN[y].toLocaleString("ko-KR") + "원(209시간)";
+    } else {
+      selectSegment("yearGroup", "data-year", "custom");
+      $("hourlyHint").textContent = "최저임금(2027년 10,700원)과 비교해 미달 여부를 표시합니다.";
+    }
+    var wh = Math.min(SL.num($("dayHours").value, 0) * SL.num($("weekDays").value, 0), 40);
+    var hh = wh >= 15 ? wh / 5 : 0;
+    $("weekHint").textContent = "주 소정근로 " + (Math.round(wh * 100) / 100) + "시간 · 주휴 " + (Math.round(hh * 100) / 100) + "시간"
+      + (wh < 15 ? " · 15시간 미만이라 주휴수당 없음" : "");
+    $("sizeHint").textContent = state.big5
+      ? "5인 이상은 연장·야간·휴일근로에 가산수당이 붙습니다(근로기준법 제56조)."
+      : "5인 미만은 가산수당 의무가 없습니다. 주휴수당과 최저임금법은 그대로 적용됩니다.";
+  }
+
+  ["hourly", "dayHours", "weekDays", "ot", "night", "holiday"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      updateHints();
+      if (!$("resultBox").hidden) render();
+    });
+  });
+
+  $("calcBtn").addEventListener("click", function () {
+    render();
+    $("resultBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("editBtn").addEventListener("click", function () {
+    document.querySelector(".tool-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("hourly").focus();
+  });
+
+  $("resetBtn").addEventListener("click", function () {
+    $("hourly").value = "10,700";
+    $("dayHours").value = "8";
+    $("weekDays").value = "5";
+    $("ot").value = "0";
+    $("night").value = "0";
+    $("holiday").value = "0";
+    state.year = "2027";
+    state.big5 = true;
+    selectSegment("yearGroup", "data-year", "2027");
+    selectSegment("sizeGroup", "data-size", "big5");
+    updateHints();
+    $("resultBox").hidden = true;
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    if (!window.__lastResult) return;
+    SL.copy(text(window.__lastResult, window.__lastState)).then(function () {
+      SL.flashButton($("copyBtn"), "결과 복사");
+    }).catch(function () {
+      window.prompt("아래 텍스트를 복사해 주세요.", text(window.__lastResult, window.__lastState));
+    });
+  });
+
+  SL.bindCommaInput($("hourly"));
+  updateHints();
+  render();
+})();
+</script>
+</body>
+</html>

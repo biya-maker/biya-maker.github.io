@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== SITE META ===== -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 연말정산 카드 공제 최적화 계산기 — 12월에 체크카드 얼마 더 써야 하나 | 딴짓플레이</title>
+  <meta name="description" content="2026년 귀속 신용카드 등 소득공제를 총급여 25% 문턱부터 기본한도·추가한도까지 그대로 계산하고, 12월에 체크카드·신용카드·전통시장으로 얼마를 더 써야 공제액이 최대가 되는지 알려 줍니다. 신용 15%·체크·현금 30%·전통시장·대중교통 40%·문화체육 30% 조건 반영.">
+  <meta name="keywords" content="카드 소득공제 계산기, 2026 연말정산 카드 공제, 신용카드 소득공제 25%, 체크카드 30%, 전통시장 40%, 대중교통 40%, 문화체육 30%, 카드 공제 한도 300만, 12월 체크카드, 연말정산 미리보기, 소득공제 최적화">
+  <meta name="author" content="딴짓플레이">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://biya-maker.github.io/card-deduction-calc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="딴짓플레이">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2026 연말정산 카드 공제 최적화 계산기 — 12월에 얼마를 더 써야 하나">
+  <meta property="og:description" content="총급여 25% 문턱과 기본·추가한도를 반영해 지금까지의 카드 공제액을 계산하고, 12월에 체크카드·전통시장으로 더 써야 할 금액을 알려 줍니다.">
+  <meta property="og:url" content="https://biya-maker.github.io/card-deduction-calc/">
+  <meta property="og:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="딴짓플레이 — 2026 카드 공제 최적화 계산기">
+  <meta property="article:modified_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
+  <meta name="twitter:image:alt" content="딴짓플레이 — 2026 카드 공제 최적화 계산기">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <!-- ===== /SITE META ===== -->
+  <script src="../assets/theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "딴짓플레이", "item": "https://biya-maker.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "2026 카드 공제 최적화 계산기", "item": "https://biya-maker.github.io/card-deduction-calc/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "신용카드 소득공제는 얼마부터 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연간 카드·현금영수증 사용액이 총급여의 25%(최저사용금액)를 넘는 부분부터 공제됩니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 0원이고, 1,250만 원을 넘는 금액에만 공제율이 적용됩니다. 이 25% 문턱은 공제율이 낮은 순서(신용카드 15% → 체크카드·현금영수증·문화체육 30% → 전통시장·대중교통 40%)로 채운 것으로 계산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 카드 공제 기본한도는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "총급여 7,000만 원 이하는 300만 원이고, 2026년 사용분부터 자녀가 1명이면 350만 원, 2명 이상이면 400만 원으로 늘어납니다. 총급여 7,000만 원 초과는 기본 250만 원, 자녀 1명 275만 원, 2명 이상 300만 원입니다. 여기서 자녀는 20세 이하이면서 소득 100만 원 이하인 기본공제 대상으로 세고 영유아도 포함합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "12월에는 체크카드로 얼마를 더 써야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이미 25% 문턱을 넘었고 기본한도가 남아 있다면, 남은 한도만큼 체크카드·현금영수증(30%)으로 쓰는 것이 신용카드(15%)보다 두 배 효율입니다. 다만 기본한도까지 채운 뒤에는 전통시장·대중교통(40%)만 추가한도 대상이라, 12월에는 그쪽 지출을 늘리는 편이 가장 이득입니다. 이 계산기의 '12월 최적 사용 계획'이 필요한 금액을 원 단위로 계산해 보여 줍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "문화체육 30% 공제는 어떤 조건인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "도서·공연·박물관·미술관·영화관람료·체육시설(문화체육 사용분)은 30%로 공제됩니다. 다만 총급여 7,000만 원 이하만 이 공제율을 받고, 7,000만 원을 넘으면 그 사용분을 신용카드 사용분으로 보아 15%를 적용합니다. 2026년 귀속 기준이며 총급여 7,000만 원 이하면 이 금액도 추가한도(연 300만 원)에 합산됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "카드 공제를 받으면 세금이 얼마나 줄어드나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "소득공제는 세금이 아니라 과세표준을 줄이는 장치입니다. 줄어든 과세표준에 본인의 한계세율을 곱한 만큼 세금이 줄어듭니다. 과세표준 1,400만 원 이하면 6%, 5,000만 원 이하면 15%, 8,800만 원 이하면 24% 구간이라 같은 공제액이라도 사람마다 절세 효과가 다릅니다. 이 계산기는 참고로 15% 가정 값을 함께 보여 줍니다." }
+      }
+    ]
+  }
+  </script>
+  <!-- ===== Google Analytics 4 (gtag.js) ===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSMVB22LRW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RSMVB22LRW');
+  </script>
+  <!-- ===== /Google Analytics 4 ===== -->
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<!-- ===== 공통 헤더 ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="딴짓플레이 홈">
+      <span class="brand-mark" aria-hidden="true">딴</span>
+      딴짓플레이<span class="brand-dot">.</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators" aria-current="page">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 카드 공제 최적화</div>
+      <h1>연말정산 카드 공제<br>최적화 계산기</h1>
+      <p>2026년 귀속 신용카드 등 소득공제를 <strong>총급여 25% 문턱 → 기본한도 → 추가한도</strong> 순서 그대로 계산합니다. 지금까지 쓴 금액을 넣으면 ① 문턱을 넘었는지 ② 지금 예상 공제액이 얼마인지 ③ <strong>12월에 체크카드·전통시장으로 얼마를 더 써야 공제가 최대가 되는지</strong>를 원 단위로 보여 줍니다.</p>
+      <div class="hero-chips">
+        <span class="chip">2026년 귀속</span>
+        <span class="chip">한도·공제율 그대로</span>
+        <span class="chip">전송·저장 없음</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:16px">
+    <div class="wrap">
+      <div class="tool-shell">
+        <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
+          <span class="badge ok">2026년 12월 10일 기준</span>
+          <div class="preset-bar">
+            <button class="btn btn-ghost btn-sm" id="presetA" type="button" data-preset='{"fields":{"total":"5,000","kids":"0","credit":"1,500","check":"600","market":"100","transit":"60","culture":"0"}}'>예시: 총급여 5천</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"total":"8,000","kids":"2","credit":"2,500","check":"800","market":"200","transit":"100","culture":"50"}}'>예시: 총급여 8천·자녀 2</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:0;padding-top:0;border-top:0">
+          <div class="field-group-title"><span class="dot"></span>1. 소득과 가족 <small>한도를 정하는 두 가지</small></div>
+          <div class="field-grid">
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">총급여 (비과세 제외)</span>
+              <span class="input-wrap"><input id="total" type="text" inputmode="numeric" placeholder="예: 5,000" autocomplete="off"><span class="unit">만원</span></span>
+            </label>
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">자녀 수 (20세 이하)</span>
+              <span class="input-wrap"><input id="kids" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">명</span></span>
+            </label>
+          </div>
+          <p class="note-inline">자녀 수는 <b>기본공제 대상(20세 이하·소득 100만 원 이하)</b>으로 셉니다. 2026년 사용분부터 자녀 1명 350만 원, 2명 이상 400만 원으로 기본한도가 올라갑니다.</p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title"><span class="dot green"></span>2. 지금까지 쓴 금액 <small>1월~12월 누적, 카드사 앱 연간 사용액</small></div>
+          <div class="field-grid">
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">신용카드 (15%)</span>
+              <span class="input-wrap"><input id="credit" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span>
+            </label>
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">체크카드·현금영수증 (30%)</span>
+              <span class="input-wrap"><input id="check" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span>
+            </label>
+          </div>
+          <div class="field-grid" style="margin-top:10px">
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">전통시장 (40%)</span>
+              <span class="input-wrap"><input id="market" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span>
+            </label>
+            <label>
+              <span class="field-hint" style="margin:0 0 6px;font-weight:600;color:var(--ink-2);font-size:.84rem;display:block">대중교통 (40%)</span>
+              <span class="input-wrap"><input id="transit" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span>
+            </label>
+          </div>
+          <label class="field" style="margin-top:10px">
+            <span>문화체육 사용분 (도서·공연·박물관·미술관·영화·체육시설, 30%)</span>
+            <span class="input-row"><span class="input-wrap"><input id="culture" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">만원</span></span></span>
+            <span class="field-hint">총급여 7,000만 원을 넘으면 30% 대신 신용카드 15%로 계산합니다.</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="calcBtn" type="button" style="margin-top:18px">공제액과 12월 계획 계산하기</button>
+        <p class="note-inline">입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 새로고침하면 사라집니다.</p>
+      </div>
+
+      <!-- 결과 -->
+      <div id="resultBox" hidden>
+        <div class="tool-shell" style="margin-top:14px">
+          <div class="result-hero">
+            <div class="verdict" id="rVerdict">지금까지의 예상 소득공제액</div>
+            <div class="big" id="rBig">0원</div>
+            <p class="sub" id="rSub"></p>
+          </div>
+
+          <div class="stat-grid">
+            <dl class="stat"><dt>총급여 25% 문턱</dt><dd id="sThreshold">-</dd></dl>
+            <dl class="stat"><dt>올해 사용액 합계</dt><dd id="sGross">-</dd></dl>
+            <dl class="stat"><dt>기본한도</dt><dd id="sBaseLimit">-</dd></dl>
+            <dl class="stat hl"><dt>남은 문턱 / 한도</dt><dd id="sRemain">-</dd></dl>
+          </div>
+
+          <div class="formula" id="rFormula"></div>
+          <ul class="warn-list" id="warnList" hidden></ul>
+        </div>
+
+        <div class="tool-shell">
+          <div class="field-group-title" style="margin-bottom:6px"><span class="dot"></span>공제액 구성 <small style="font-weight:500">문턱을 넘은 금액에만 공제율을 곱합니다</small></div>
+          <div class="result-lines">
+            <div class="result-line"><span>신용카드 <b id="nCredit">0</b>만 × 15%</span><b id="lCredit">-</b></div>
+            <div class="result-line"><span>체크·현금영수증 <b id="nCheck">0</b>만 × 30%</span><b id="lCheck">-</b></div>
+            <div class="result-line"><span>전통시장 <b id="nMarket">0</b>만 × 40%</span><b id="lMarket">-</b></div>
+            <div class="result-line"><span>대중교통 <b id="nTransit">0</b>만 × 40%</span><b id="lTransit">-</b></div>
+            <div class="result-line"><span>문화체육 <b id="nCulture">0</b>만 × 30%</span><b id="lCulture">-</b></div>
+            <div class="result-line"><span>공제율 적용 합계</span><b id="lWeighted">-</b></div>
+            <div class="result-line"><span>기본한도 적용</span><b id="lBasePart">-</b></div>
+            <div class="result-line"><span>추가한도 적용 (전통시장·대중교통)</span><b id="lAdditional">-</b></div>
+            <div class="result-line hl"><span>최종 소득공제액</span><b id="lFinal">-</b></div>
+          </div>
+          <p class="note-inline" id="taxNote"></p>
+
+          <div class="field-group-title" style="margin:20px 0 6px"><span class="dot coral"></span>12월 최적 사용 계획 <small style="font-weight:500">공제가 가장 많이 늘어나는 순서</small></div>
+          <div class="result-hero" style="margin-bottom:10px">
+            <div class="verdict" id="planVerdict">12월에 더 써야 할 금액</div>
+            <div class="big" id="planBig">0원</div>
+            <p class="sub" id="planSub"></p>
+          </div>
+          <div class="spec-wrap">
+            <table class="calc-table">
+              <caption>결제 수단별로 공제를 끝까지 채우는 데 필요한 추가 사용액 · 단위: 원</caption>
+              <thead><tr><th>결제 수단</th><th>필요 추가 사용</th><th>도달 공제액</th><th>증가분</th></tr></thead>
+              <tbody id="planBody"></tbody>
+            </table>
+          </div>
+          <p class="note-inline" id="planNote"></p>
+
+          <div class="field-group-title" style="margin:18px 0 6px"><span class="dot green"></span>계산 과정</div>
+          <div class="spec-wrap">
+            <table class="calc-table">
+              <caption>2026년 귀속 기준 · 단위: 원</caption>
+              <tbody id="detailBody"></tbody>
+            </table>
+          </div>
+
+          <div class="cta-row" style="margin-top:14px">
+            <button class="btn btn-primary" id="copyBtn" type="button">결과 복사</button>
+            <button class="btn btn-ghost" id="editBtn" type="button">입력값 수정</button>
+          </div>
+          <p class="disclaimer" style="margin-bottom:0">
+            <strong>참고용 추정치이며 세무·법률 전문가 자문이 아닙니다.</strong> 실제 공제액은 국세청 연말정산 간소화 자료, 회사가 처리한 카드 사용 내역, 부양가족 변동에 따라 달라집니다. 공제를 받으려고 쓰지 않아도 될 돈을 쓰면 오히려 손해입니다. 신고 전에는 홈택스 ‘연말정산 미리보기’와 대조하세요.
+          </p>
+        </div>
+      </div>
+
+      <article class="article" id="guide">
+        <p class="updated">2026년 12월 10일 기준 · 읽는 시간 약 8분 · 2026년 귀속(2027년 1~2월 정산) 기준</p>
+
+        <h2 id="g1">1. 카드 공제는 ‘쓴 금액 전체’가 아니라 문턱을 넘은 금액에만</h2>
+        <p>연말정산에서 신용카드 등 소득공제는 카드로 쓴 돈을 그대로 빼 주는 제도가 아닙니다. 조세특례제한법 제126조의2는 두 개의 벽을 세워 둡니다. 첫째는 <strong>최저사용금액</strong>으로, 연간 카드·현금영수증 사용액이 <strong>총급여의 25%</strong>를 넘는 부분부터만 공제합니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 0원입니다. 둘째는 <strong>한도</strong>로, 공제액이 기본한도를 넘으면 정해진 범위 안에서만 조금 더 인정합니다.</p>
+        <p>공제율은 결제 수단과 업종에 따라 다릅니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 도서·공연·박물관·미술관·영화관람료·체육시설 같은 문화체육 사용분 30%입니다. 여기서 중요한 규칙이 하나 있습니다. <strong>25% 문턱은 공제율이 낮은 순서로 채운 것으로 계산합니다.</strong> 신용카드 사용분에서 먼저 깎고, 그다음 체크카드·현금영수증·문화체육, 마지막으로 전통시장·대중교통 순서입니다. 이 계산기도 같은 순서로 계산하기 때문에, 신용카드를 많이 쓸수록 문턱에 먹히는 금액이 커지고 공제액은 줄어듭니다.</p>
+        <p>이해를 돕기 위해 총급여 5,000만 원, 신용카드 1,500만 원, 체크카드 600만 원, 전통시장 100만 원, 대중교통 60만 원을 예로 듭니다. 사용액 합계는 2,260만 원이고 문턱 1,250만 원을 넘습니다. 문턱은 신용카드에서 먼저 1,250만 원을 깎아 가므로 신용카드는 250만 원만 남고, 나머지는 그대로입니다. 공제액은 250만×15% + 600만×30% + 100만×40% + 60만×40% = <strong>281만 5,000원</strong>입니다. 기본한도 300만 원보다 작아 한도는 걸리지 않습니다.</p>
+
+        <h2 id="g2">2. 2026년 기본한도와 추가한도</h2>
+        <p>기본한도는 총급여와 자녀 수로 정해집니다. 총급여 7,000만 원 이하는 300만 원이고, <strong>2026년 사용분부터 자녀가 1명이면 350만 원, 2명 이상이면 400만 원</strong>으로 올라갑니다. 총급여가 7,000만 원을 넘으면 기본 250만 원, 자녀 1명 275만 원, 자녀 2명 이상 300만 원입니다. 여기서 자녀는 자녀세액공제와 기준이 다릅니다. 자녀세액공제는 9세 이상(2017년생 제외)이지만, 카드 기본한도에 세는 자녀는 <strong>20세 이하이면서 소득 100만 원 이하</strong>인 기본공제 대상이고 영유아도 1명으로 셉니다.</p>
+        <p>기본한도를 넘는 공제액이 있으면 추가한도가 열립니다. 추가로 인정되는 금액은 <strong>전통시장·대중교통 공제액</strong>(총급여 7,000만 원 이하면 문화체육 공제액까지 합산)이고, 연 300만 원(총급여 7,000만 원 초과는 200만 원)까지입니다. 계산식은 ‘기본한도를 넘은 공제액’과 ‘전통시장·대중교통 공제액’ 중 <strong>작은 쪽</strong>입니다. 그래서 기본한도만 채우고 전통시장을 거의 쓰지 않았다면 추가한도는 거의 열리지 않습니다.</p>
+        <p>문화체육 30%에는 조건이 붙습니다. 총급여 7,000만 원 이하만 30%이고, 넘으면 그 사용분을 신용카드 사용분으로 보아 15%를 적용합니다. 이 계산기도 7,000만 원 초과자는 문화체육 금액을 신용카드에 합쳐 계산하고, 결과 화면에 그 사실을 적어 둡니다.</p>
+
+        <h2 id="g3">3. 12월에 얼마를 더 써야 유리한가</h2>
+        <p>연말이 되면 “체크카드로 얼마를 더 긁어야 하나”라는 질문이 나옵니다. 답은 세 단계로 정리됩니다.</p>
+        <ol>
+          <li><strong>문턱부터 넘깁니다.</strong> 아직 총급여 25%를 못 넘었다면, 그 금액까지는 어떤 카드로 써도 공제가 0원입니다. 문턱을 채우는 금액은 손해가 아니라, 앞으로 쓸 돈에 30~40% 공제를 받기 위한 입장료입니다.</li>
+          <li><strong>기본한도를 채웁니다.</strong> 문턱을 넘은 뒤에는 공제율이 높은 순서대로 쓰는 게 좋습니다. 전통시장·대중교통 40%, 체크카드·현금영수증 30%, 신용카드 15% 순입니다. 기본한도가 남아 있는데 신용카드로 더 긁으면 공제는 15%만 붙습니다.</li>
+          <li><strong>추가한도를 채웁니다.</strong> 기본한도를 다 채운 뒤에는 전통시장·대중교통만 추가한도(연 300만 원)에 들어갑니다. 체크카드로 아무리 써도 이 단계에서는 공제가 늘지 않습니다.</li>
+        </ol>
+        <p>이 계산기의 ‘12월 최적 사용 계획’은 이 순서를 그대로 계산해, 문턱을 채우는 금액과 기본한도·추가한도를 채우는 금액을 각각 원 단위로 알려 줍니다. 결제 수단별 표도 함께 보여 주므로, 전통시장을 거의 가지 않는 사람은 체크카드로 어디까지 채울 수 있는지 비교해 판단할 수 있습니다.</p>
+        <p>한 가지는 꼭 짚어야 합니다. <strong>공제를 받으려고 안 쓸 돈을 쓰면 손해</strong>입니다. 1만 원을 더 쓰면 전통시장 기준 4,000원이 과세표준에서 빠지고, 한계세율 15%라면 세금이 600원 줄어듭니다. 9,400원을 더 내고 600원을 아끼는 셈입니다. 이미 살 물건이 남아 있거나, 12월에 어차피 나갈 지출(장보기·교통·문화생활)이 있다면 결제 수단만 바꾸는 것이 핵심입니다.</p>
+
+        <h2 id="g4">4. 숫자로 보는 사례 두 가지</h2>
+        <p>같은 계산기로 실제 계산한 값입니다. 위의 예시 버튼을 눌러 그대로 확인할 수 있습니다.</p>
+        <h3>사례 A — 총급여 5,000만 원, 자녀 0명</h3>
+        <p>신용 1,500만, 체크 600만, 전통시장 100만, 대중교통 60만 원. 문턱 1,250만 원을 넘어 공제액 <strong>281만 5,000원</strong>, 기본한도 300만 원에 18만 5,000원이 모자랍니다. 이 상태에서 전통시장·대중교통으로 47만 원을 더 쓰면 기본한도를 채워 공제액이 300만 원이 됩니다(증가분 18만 5,000원). 체크카드로 채우려면 62만 원, 신용카드로는 124만 원이 필요합니다. 기본한도를 채운 뒤 추가한도 300만 원까지 열려면 전통시장에 750만 원을 더 써야 하고, 그때 공제액은 최대 600만 원이 됩니다.</p>
+        <h3>사례 B — 총급여 8,000만 원, 자녀 2명</h3>
+        <p>신용 2,500만, 체크 800만, 전통시장 200만, 대중교통 100만, 문화체육 50만 원. 총급여가 7,000만 원을 넘어 문화체육 50만 원은 신용카드 15%로 합산되고, 기본한도는 자녀 2명으로 300만 원입니다. 공제율 적용 합계는 442만 5,000원이라 기본한도 300만 원을 넘고, 추가한도는 전통시장·대중교통 공제액 120만 원만큼 열려 최종 공제액은 <strong>420만 원</strong>입니다. 총급여 7,000만 원 초과는 추가한도가 200만 원이라, 최대치 500만 원까지 가려면 전통시장에 201만 원을 더 써야 합니다. 이미 거기까지 왔다면 12월에 더 써도 공제는 늘지 않습니다.</p>
+
+        <h2 id="g5">5. 미반영 항목과 2027년 변경 예고</h2>
+        <p><strong>미반영</strong> — 2026년 8월 3일 정부가 발표한 세제개편안(대중교통 추가공제 종료, 기본공제 소득요건 완화 등)은 국회 심의 전이고 대부분 2027년 귀속부터 적용하는 안이라 이 계산기에 넣지 않았습니다. 확정되면 2027년 귀속분부터 기준을 바꿔야 합니다. 또 국세청 간소화 자료에 잡히지 않는 카드사 포인트 결제, 상품권 구매, 세금·공과금 납부, 다른 사람 카드로 결제한 금액은 공제 대상이 아니며 이 계산기도 구분하지 않습니다. 총급여는 비과세 식대·차량수당을 뺀 금액을 넣어야 합니다.</p>
+
+        <h2 id="g6">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>신용카드 소득공제는 얼마부터 받을 수 있나요?</summary>
+            <p>연간 카드·현금영수증 사용액이 총급여의 25%를 넘는 부분부터입니다. 25% 문턱은 신용카드 15% → 체크·현금·문화체육 30% → 전통시장·대중교통 40% 순서로 채운 것으로 계산합니다.</p>
+          </details>
+          <details>
+            <summary>2026년 기본한도는 얼마인가요?</summary>
+            <p>총급여 7,000만 원 이하 300만 원(자녀 1명 350만, 2명 이상 400만), 초과 250만 원(자녀 1명 275만, 2명 이상 300만)입니다. 자녀는 20세 이하·소득 100만 원 이하 기준입니다.</p>
+          </details>
+          <details>
+            <summary>12월에는 체크카드로 얼마를 더 써야 하나요?</summary>
+            <p>문턱을 넘었고 기본한도가 남아 있으면 남은 한도만큼 체크카드·현금영수증(30%)이 신용카드(15%)보다 두 배 효율입니다. 기본한도를 채운 뒤에는 전통시장·대중교통(40%)만 추가한도에 들어갑니다.</p>
+          </details>
+          <details>
+            <summary>문화체육 30%는 어떤 조건인가요?</summary>
+            <p>도서·공연·박물관·미술관·영화관람료·체육시설 사용분이 30%이고, 총급여 7,000만 원 이하만 적용됩니다. 넘으면 신용카드 15%로 계산합니다.</p>
+          </details>
+          <details>
+            <summary>공제를 받으면 세금이 얼마나 줄어드나요?</summary>
+            <p>공제액에 본인의 한계세율을 곱한 만큼입니다. 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24% 구간이라 사람마다 다릅니다. 이 계산기는 15% 가정 값을 참고로 보여 줍니다.</p>
+          </details>
+        </div>
+
+        <div class="sources">
+          <strong>적용 기준과 근거</strong><br>
+          · 조세특례제한법 제126조의2 제2항(공제율 — 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육 30%)<br>
+          · 같은 조 제10항(기본한도 — 총급여 7,000만 원 이하 300만 원, 초과 250만 원, 2026년 사용분부터 자녀 1명 350만·275만, 2명 이상 400만·300만)<br>
+          · 같은 조 제11항(추가한도 — 전통시장·대중교통에 문화체육 합산, 연 300만 원·200만 원)<br>
+          · 조세특례제한법 시행령 제121조의2 제18항(자녀 수 기준 — 20세 이하·소득 100만 원 이하)<br>
+          · 국세청 「연말정산 종합 안내」·「근로소득」 — 신용카드 등 사용액 소득공제(2026-11 확인)<br>
+          · 기획재정부 2026년 세법개정안(2026. 8. 3. 발표) — 대중교통 추가공제 종료 등 2027년 귀속 적용안, 국회 심의 전
+        </div>
+      </article>
+
+      <div class="section" style="padding-bottom:0">
+        <div class="section-head"><h2>연관 계산기</h2></div>
+        <div class="card-grid">
+          <a class="tool-card" href="../yearend-tax-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">💸</span>
+            <h3>2026 연말정산 예상 환급액</h3>
+            <p>카드 공제까지 넣고 결정세액과 13월의 월급(환급액)을 통째로 계산합니다.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../salary-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">💰</span>
+            <h3>2026 연봉 실수령액</h3>
+            <p>총급여와 비과세를 구분해 월 실수령액부터 확인합니다.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../insurance-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🧾</span>
+            <h3>2026 4대보험료</h3>
+            <p>공제 항목으로 돌아가는 국민연금·건강보험료를 항목별로.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 공통 푸터 ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      딴짓플레이
+      <span>생활 계산기와 가벼운 테스트로 매일의 판단을 조금 더 쉽게.</span>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#calculators">계산기</a>
+      <a href="../index.html#tests">테스트</a>
+      <a href="../index.html#daily">데일리·게임</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="footer-legal">
+      <p>딴짓플레이의 계산 결과는 입력값에 기반한 참고용 추정치이며 금융·세무·법률 자문이 아닙니다. 실제 세액은 국세청 신고 결과와 다를 수 있습니다.</p>
+      <p>© <span data-year>2026</span> 딴짓플레이 (Ddanjit Play) · 문의 ddanjitplay@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/common.js"></script>
+<script src="../assets/presets.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MAN = 10000;
+
+  function man(id) { return Math.round(SL.num($(id).value, 0) * MAN); }
+  function int(id) { return Math.round(SL.num($(id).value, 0)); }
+  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function manLabel(n) {
+    var v = Math.round(n);
+    if (!v) return "0원";
+    var sign = v < 0 ? "-" : "";
+    v = Math.abs(v);
+    var eok = Math.floor(v / 100000000);
+    var m = Math.floor((v % 100000000) / 10000);
+    var rest = v % 10000;
+    var out = "";
+    if (eok) out += eok.toLocaleString("ko-KR") + "억 ";
+    if (m) out += m.toLocaleString("ko-KR") + "만 ";
+    if (rest) out += rest.toLocaleString("ko-KR") + "원";
+    else if (out) out = out.trim() + " 원";
+    return sign + out;
+  }
+
+  /* 신용카드 등 소득공제 — 조특법 제126조의2 제2항·제10항·제11항
+     최저사용금액(총급여 25%)은 공제율이 낮은 순서(신용카드 15% → 체크·현금영수증·문화체육 30% → 전통시장·대중교통 40%)로 채운다.
+     문화체육 30%는 총급여 7,000만 원 이하만. 넘으면 결제 수단대로(신용카드 15%) 본다. */
+  function cardDeduction(total, c) {
+    var low = total <= 70000000;
+    var baseLimit;
+    if (low) baseLimit = c.kids === 0 ? 3000000 : c.kids === 1 ? 3500000 : 4000000;
+    else baseLimit = c.kids === 0 ? 2500000 : c.kids === 1 ? 2750000 : 3000000;
+    var extraLimit = low ? 3000000 : 2000000;
+
+    var remaining = total * 0.25;
+    function after(amt) {
+      var used = Math.min(amt, remaining);
+      remaining -= used;
+      return amt - used;
+    }
+    var creditNet = after(c.credit + (low ? 0 : c.culture));
+    var checkNet = after(c.check);
+    var cultureNet = low ? after(c.culture) : 0;
+    var marketNet = after(c.market);
+    var transitNet = after(c.transit);
+
+    var weighted = creditNet * 0.15 + checkNet * 0.30 + cultureNet * 0.30 +
+      marketNet * 0.40 + transitNet * 0.40;
+    var extraEligible = Math.min(marketNet * 0.40 + transitNet * 0.40 + cultureNet * 0.30, extraLimit);
+    var basePart = Math.min(weighted, baseLimit);
+    var additional = Math.min(Math.max(0, weighted - baseLimit), extraEligible);
+    var deduction = basePart + additional;
+
+    return {
+      deduction: deduction, basePart: basePart, additional: additional,
+      baseLimit: baseLimit, extraLimit: extraLimit, weighted: weighted,
+      extraEligible: extraEligible, threshold: total * 0.25,
+      net: { credit: creditNet, check: checkNet, culture: cultureNet, market: marketNet, transit: transitNet },
+      gross: c.credit + c.check + c.market + c.transit + c.culture
+    };
+  }
+
+  var CATS = [
+    { key: "market", label: "전통시장 (대중교통도 같은 40%)", rate: "40%", keys: ["market"] },
+    { key: "check", label: "체크카드·현금영수증", rate: "30%", keys: ["check"] },
+    { key: "credit", label: "신용카드", rate: "15%", keys: ["credit"] },
+    { key: "culture", label: "문화체육", rate: "30%", keys: ["culture"] }
+  ];
+
+  var last = null, lastInput = null;
+
+  function read() {
+    return {
+      total: man("total"),
+      kids: Math.max(0, int("kids")),
+      credit: man("credit"),
+      check: man("check"),
+      market: man("market"),
+      transit: man("transit"),
+      culture: man("culture")
+    };
+  }
+
+  function clone(a) { return { credit: a.credit, check: a.check, market: a.market, transit: a.transit, culture: a.culture }; }
+
+  function D(total, kids, amounts) {
+    var c = clone(amounts);
+    c.kids = kids;
+    return cardDeduction(total, c).deduction;
+  }
+
+  /* 추가 사용액은 대표 결제수단 한 곳에 물린다(공제율이 같은 대중교통으로 써도 결과는 같다) */
+  function addExtra(amounts, kinds, value) {
+    var out = clone(amounts);
+    out[kinds[0]] += value;
+    return out;
+  }
+
+  /* base 상태에서 kinds에 extra원을 더했을 때 target 이상이 되는 최소 금액(10,000원 올림) */
+  function minimalExtra(total, kids, base, kinds, target, cap) {
+    var limit = cap || 200000000;
+    if (D(total, kids, addExtra(base, kinds, limit)) < target - 0.5) return null;
+    var lo = 0, hi = limit;
+    while (hi - lo > 500) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (D(total, kids, addExtra(base, kinds, mid)) >= target - 0.5) hi = mid;
+      else lo = mid;
+    }
+    return Math.ceil(hi / 10000) * 10000;
+  }
+
+  function row(label, value, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th>' + label + '</th><td>' + value + '</td></tr>';
+  }
+
+  function render() {
+    var c = read();
+    var cd = cardDeduction(c.total, c);
+    var threshold = cd.threshold;
+    var gross = cd.gross;
+    var remainThreshold = Math.max(0, threshold - gross);
+    var D0 = cd.deduction;
+
+    /* 문턱은 신용카드로 채운 상태를 1단계로 본다 */
+    var base1 = clone(c);
+    base1.credit += remainThreshold;
+    var D1 = D(c.total, c.kids, base1);
+
+    /* 전통시장·대중교통으로 도달 가능한 최대 공제액 */
+    var huge = 200000000;
+    var DmaxMT = D(c.total, c.kids, addExtra(base1, ["market"], huge));
+    var targetBase = Math.min(DmaxMT, cd.baseLimit);
+    var e1 = D1 >= targetBase ? 0 : minimalExtra(c.total, c.kids, base1, ["market"], targetBase, huge);
+    var base2 = addExtra(base1, ["market"], e1 || 0);
+    var D2 = D(c.total, c.kids, base2);
+    var e2 = D2 >= DmaxMT ? 0 : minimalExtra(c.total, c.kids, base2, ["market"], DmaxMT, huge);
+    var planExtra = remainThreshold + (e1 || 0) + (e2 || 0);
+
+    /* 표시 */
+    $("rBig").textContent = won(D0);
+    $("rVerdict").textContent = "지금까지의 예상 소득공제액";
+    $("rSub").textContent = remainThreshold > 0
+      ? "총급여 25% 문턱(" + won(threshold) + ")까지 " + won(remainThreshold) + " 남았습니다"
+      : "문턱을 넘었습니다 · 기본한도 " + manLabel(cd.baseLimit) + " 중 " + manLabel(cd.basePart) + " 사용";
+
+    $("sThreshold").textContent = won(threshold);
+    $("sGross").textContent = won(gross);
+    $("sBaseLimit").textContent = manLabel(cd.baseLimit) + " (추가 " + manLabel(cd.extraLimit) + ")";
+    $("sRemain").textContent = remainThreshold > 0
+      ? "문턱 " + manLabel(remainThreshold)
+      : "한도 " + manLabel(Math.max(0, cd.baseLimit - cd.basePart)) + " / 추가 " + manLabel(Math.max(0, cd.extraLimit - cd.additional));
+
+    $("nCredit").textContent = Math.round(cd.net.credit / MAN).toLocaleString("ko-KR");
+    $("nCheck").textContent = Math.round(cd.net.check / MAN).toLocaleString("ko-KR");
+    $("nMarket").textContent = Math.round(cd.net.market / MAN).toLocaleString("ko-KR");
+    $("nTransit").textContent = Math.round(cd.net.transit / MAN).toLocaleString("ko-KR");
+    $("nCulture").textContent = Math.round(cd.net.culture / MAN).toLocaleString("ko-KR");
+    $("lCredit").textContent = won(cd.net.credit * 0.15);
+    $("lCheck").textContent = won(cd.net.check * 0.30);
+    $("lMarket").textContent = won(cd.net.market * 0.40);
+    $("lTransit").textContent = won(cd.net.transit * 0.40);
+    $("lCulture").textContent = won(cd.net.culture * 0.30);
+    $("lWeighted").textContent = won(cd.weighted);
+    $("lBasePart").textContent = won(cd.basePart) + " (한도 " + manLabel(cd.baseLimit) + ")";
+    $("lAdditional").textContent = cd.additional > 0 ? won(cd.additional) : "0원 (대상 아님)";
+    $("lFinal").textContent = won(cd.deduction);
+
+    $("taxNote").innerHTML = "같은 공제액이라도 절세 효과는 소득세 구간에 따라 다릅니다. 과세표준 15% 구간이라면 세금이 약 <b>"
+      + won(cd.deduction * 0.15) + "</b> 줄어드는 셈입니다(참고용).";
+
+    $("rFormula").innerHTML = "<b>공제액</b> = (공제율 적용 합계 " + won(cd.weighted) + " 중 기본한도 "
+      + manLabel(cd.baseLimit) + "까지) + (한도를 넘은 금액과 전통시장·대중교통 공제액 " + manLabel(cd.extraEligible)
+      + " 중 작은 쪽, 최대 " + manLabel(cd.extraLimit) + ") = <b>" + won(cd.deduction) + "</b>";
+
+    /* 경고 */
+    var warns = [];
+    if (c.total <= 0) {
+      warns.push("<b>총급여를 먼저 넣어 주세요.</b> 문턱과 한도가 총급여로 정해집니다.");
+    }
+    if (remainThreshold > 0 && c.total > 0) {
+      warns.push("<b>아직 25% 문턱을 넘지 못했습니다.</b> " + won(remainThreshold) + "을 더 써야 그다음 금액부터 공제가 시작됩니다. 지금 상태의 공제액은 " + won(D0) + "원입니다.");
+    }
+    if (c.culture > 0 && c.total > 70000000) {
+      warns.push("<b>총급여가 7,000만 원을 넘습니다.</b> 문화체육 사용분 30% 대신 신용카드 15%로 계산했습니다.");
+    }
+    if (cd.basePart >= cd.baseLimit && cd.additional > 0 && cd.additional >= cd.extraEligible - 1) {
+      warns.push("<b>기본한도와 추가한도를 모두 채웠습니다.</b> 12월에 더 써도 소득공제는 늘지 않습니다.");
+    }
+    if (cd.weighted > cd.baseLimit && cd.extraEligible < 1) {
+      warns.push("<b>기본한도를 넘었지만 추가한도가 열리지 않았습니다.</b> 추가한도는 전통시장·대중교통(7,000만 원 이하면 문화체육 포함) 공제액으로만 채워집니다.");
+    }
+    var wl = $("warnList");
+    if (warns.length) { wl.hidden = false; wl.innerHTML = warns.map(function (w) { return "<li>" + w + "</li>"; }).join(""); }
+    else { wl.hidden = true; wl.innerHTML = ""; }
+
+    /* 12월 계획 */
+    var planDelta = DmaxMT - D0;
+    if (planExtra <= 0 || planDelta <= 0) {
+      $("planBig").textContent = "0원";
+      $("planVerdict").textContent = "12월에 더 써도 늘지 않습니다";
+      $("planSub").textContent = "이미 이 계산기 기준 최대 공제액(" + won(D0) + ")에 닿았습니다. 남은 지출은 결제 수단만 바꿔도 효과가 없습니다.";
+    } else {
+      var steps = [];
+      if (remainThreshold > 0) steps.push("문턱 " + manLabel(remainThreshold));
+      if (e1) steps.push("기본한도까지 " + manLabel(e1));
+      if (e2) steps.push("추가한도까지 " + manLabel(e2));
+      $("planBig").textContent = won(planExtra);
+      $("planVerdict").textContent = "12월 최적 추가 사용액";
+      $("planSub").textContent = (steps.length ? steps.join(" + ") + " → " : "")
+        + "공제액 " + won(D0) + " → " + won(DmaxMT) + " (+" + won(planDelta) + ", 실효 "
+        + (planExtra ? Math.round(planDelta / planExtra * 1000) / 10 : 0) + "%)";
+    }
+
+    var pb = [];
+    CATS.forEach(function (cat) {
+      var dmax = D(c.total, c.kids, addExtra(base1, cat.keys, huge));
+      var need = 0;
+      if (dmax > D1) {
+        need = minimalExtra(c.total, c.kids, base1, cat.keys, dmax, huge) || 0;
+      }
+      var totalNeed = remainThreshold + need;
+      var delta = dmax - D0;
+      var rate = totalNeed > 0 ? Math.round(delta / totalNeed * 1000) / 10 : 0;
+      pb.push('<tr><th>' + cat.label + ' <span class="muted">(' + cat.rate + ')</span></th><td>'
+        + (totalNeed > 0 ? won(totalNeed) + '<br><span class="muted">문턱 ' + manLabel(remainThreshold) + ' + ' + manLabel(need) + '</span>' : "추가 없음")
+        + '</td><td>' + won(dmax) + '</td><td>' + (delta > 0 ? "+" + won(delta) + ' <span class="muted">(' + rate + '%)</span>' : "0원") + '</td></tr>');
+    });
+    $("planBody").innerHTML = pb.join("");
+    $("planNote").innerHTML = "실효 공제율은 추가로 쓴 금액 대비 늘어난 공제액 비율입니다. 전통시장은 40%가 그대로 나오고(대중교통으로 써도 같습니다), 체크카드는 기본한도와 추가한도 대상 금액까지만 도달하며, 신용카드는 15%라 같은 공제를 받는 데 2.7배를 써야 합니다. 문화체육은 총급여 7,000만 원 이하면 30%이고 추가한도에도 들어가 한 번 더 이득입니다.";
+
+    /* 계산 과정 */
+    var t = [];
+    t.push(row("총급여", won(c.total)));
+    t.push(row("최저사용금액 (총급여 × 25%)", won(threshold)));
+    t.push(row("올해 사용액 합계", won(gross)));
+    t.push(row("문턱 차감 후 신용카드 사용분", won(cd.net.credit) + " × 15% = " + won(cd.net.credit * 0.15)));
+    t.push(row("문턱 차감 후 체크·현금영수증", won(cd.net.check) + " × 30% = " + won(cd.net.check * 0.30)));
+    t.push(row("문턱 차감 후 전통시장", won(cd.net.market) + " × 40% = " + won(cd.net.market * 0.40)));
+    t.push(row("문턱 차감 후 대중교통", won(cd.net.transit) + " × 40% = " + won(cd.net.transit * 0.40)));
+    t.push(row("문턱 차감 후 문화체육", won(cd.net.culture) + " × 30% = " + won(cd.net.culture * 0.30)));
+    t.push(row("공제율 적용 합계", won(cd.weighted), "sum"));
+    t.push(row("기본한도 (총급여 " + (c.total <= 70000000 ? "7,000만 원 이하" : "7,000만 원 초과") + ", 자녀 " + c.kids + "명)", manLabel(cd.baseLimit)));
+    t.push(row("기본한도 적용", won(cd.basePart)));
+    t.push(row("추가한도 대상 (전통시장·대중교통" + (c.total <= 70000000 ? "·문화체육" : "") + ", 최대 " + manLabel(cd.extraLimit) + ")", won(cd.extraEligible)));
+    t.push(row("추가한도 적용", won(cd.additional)));
+    t.push(row("최종 소득공제액", won(cd.deduction), "sum"));
+    $("detailBody").innerHTML = t.join("");
+
+    $("resultBox").hidden = false;
+    last = { cd: cd, c: c, planExtra: planExtra, planDelta: planDelta, DmaxMT: DmaxMT, remainThreshold: remainThreshold };
+    lastInput = JSON.parse(JSON.stringify(c));
+  }
+
+  function text() {
+    if (!last) return "";
+    var l = last;
+    var L = [];
+    L.push("[2026 카드 공제 최적화]");
+    L.push("총급여 " + manLabel(l.c.total) + " · 자녀 " + l.c.kids + "명");
+    L.push("사용액 신용 " + manLabel(l.c.credit) + " / 체크 " + manLabel(l.c.check) + " / 전통시장 " + manLabel(l.c.market) + " / 대중교통 " + manLabel(l.c.transit) + " / 문화체육 " + manLabel(l.c.culture));
+    L.push("문턱(25%) " + won(l.cd.threshold) + " · 남은 문턱 " + won(l.remainThreshold));
+    L.push("지금 예상 소득공제액 " + won(l.cd.deduction));
+    if (l.planExtra > 0) L.push("12월 최적 추가 사용 " + won(l.planExtra) + " → 공제액 +" + won(l.planDelta) + " (최대 " + won(l.DmaxMT) + ")");
+    else L.push("12월 추가 사용해도 공제액이 늘지 않습니다.");
+    L.push("biya-maker.github.io/card-deduction-calc");
+    return L.join("\n");
+  }
+
+  ["total", "kids", "credit", "check", "market", "transit", "culture"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (!$("resultBox").hidden) render();
+    });
+  });
+
+  $("calcBtn").addEventListener("click", function () {
+    render();
+    $("resultBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("editBtn").addEventListener("click", function () {
+    document.querySelector(".tool-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("total").focus();
+  });
+
+  $("resetBtn").addEventListener("click", function () {
+    ["total", "credit", "check", "market", "transit", "culture"].forEach(function (id) { $(id).value = ""; });
+    $("kids").value = "0";
+    $("resultBox").hidden = true;
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    SL.copy(text()).then(function () {
+      SL.flashButton($("copyBtn"), "결과 복사");
+    }).catch(function () {
+      window.prompt("아래 텍스트를 복사해 주세요.", text());
+    });
+  });
+
+  $("kids").setAttribute("inputmode", "numeric");
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 딴짓플레이 (Ddanjit Play) — 미니 웹 허브
 
-생활 계산기·테스트·운세 페이지를 모은 **순수 정적(HTML/CSS/JS) 멀티 페이지 사이트**입니다. 2026-12-03 기준 **42개 페이지**(홈 1 + 도구 37종 + 소개·개인정보·문의·404 4종)이고, 검색엔진 소유확인 파일 2개까지 합치면 HTML 44개입니다.
+생활 계산기·테스트·운세 페이지를 모은 **순수 정적(HTML/CSS/JS) 멀티 페이지 사이트**입니다. 2026-12-10 기준 **45개 페이지**(홈 1 + 도구 40종 + 소개·개인정보·문의·404 4종)이고, 검색엔진 소유확인 파일 2개까지 합치면 HTML 47개입니다.
 백엔드·빌드 도구·프레임워크가 없어서 GitHub Pages / Cloudflare Pages / Vercel 어디에나 폴더째 올리면 바로 동작합니다.
 
 ```
@@ -30,6 +30,8 @@ web_hub/
 ├── exchange-rate-calc/index.html   2026 환율·환전 수수료 계산기 (12개 통화) + 해설·FAQ
 ├── char-counter/index.html         2026 글자수 세기·줄바꿈 정리기 (공백 포함·제외·바이트) + 해설·FAQ
 ├── annual-leave-pay-calc/index.html 2026 연차수당 계산기 (통상시급·근속별 발생일수) + 해설·FAQ
+├── card-deduction-calc/index.html  2026 카드 공제 최적화 계산기 (25% 문턱·한도·12월 사용 계획) + 해설·FAQ
+├── min-wage-2027-calc/index.html   2027 최저시급 10,700원·야간·연장·휴일수당 계산기 + 해설·FAQ
 ├── worker-type-test/index.html     2026 직장인 유형 테스트 (10문항·7유형)
 ├── spending-type-test/index.html   2026 소비 유형 테스트 (10문항·7유형)
 ├── investment-type-test/index.html 2026 투자 성향 테스트 (10문항·5단계)
@@ -44,6 +46,7 @@ web_hub/
 ├── holiday-calendar/index.html     2026~2027 공휴일·황금연휴 달력 (D-day·연차 추천)
 ├── year-end-quiz-2026/index.html 2026 올해 결산 퀴즈 (10문항)
 ├── daily-fortune/index.html      오늘의 운세 (날짜 시드 · 연속 참여일)
+├── new-year-fortune-2027/index.html 2027 신년운세·토정비결 (정미년·띠별 12종·결과 카드)
 ├── trend-2026/index.html   2026 연말 트렌드 고사 (10문항 퀴즈 + 해설 글)
 ├── jeonse-calc/index.html  전세 vs 월세(반전세) 실질 주거비 계산기 + 해설
 ├── stock-calc/index.html   주식·ETF 물타기 평단가·목표가 계산기 + 해설
