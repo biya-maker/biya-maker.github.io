@@ -647,6 +647,8 @@
     var btn = e.target.closest("button");
     if (!btn || !btn.getAttribute("data-type")) return;
     state.type = btn.getAttribute("data-type");
+    last = null;
+    $("resultBox").hidden = true;
     syncType();
   });
 
@@ -654,6 +656,8 @@
     var btn = e.target.closest("button");
     if (!btn || !btn.getAttribute("data-deal")) return;
     state.officeDeal = btn.getAttribute("data-deal");
+    last = null;
+    $("resultBox").hidden = true;
     syncType();
   });
 
@@ -661,6 +665,7 @@
     var btn = e.target.closest("button");
     if (!btn || !btn.getAttribute("data-vat")) return;
     state.vat = btn.getAttribute("data-vat");
+    if (last) { last = null; $("resultBox").hidden = true; }
     $("vatSeg").querySelectorAll("button").forEach(function (b) {
       b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
