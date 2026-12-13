@@ -1632,9 +1632,9 @@ html[data-theme="dark"] .input-wrap input[type="date"] { color-scheme: dark; }
   .section { padding: 8px 0; }
   .section[style*="padding-top:16px"] { padding-top: 8px !important; }
   .tool-shell { padding: 12px 12px 14px; margin: 8px 0 6px; border-radius: var(--r-md); }
-  .tool-shell > .cta-row:first-child { flex-wrap: nowrap; gap: 6px; overflow-x: auto; margin-bottom: 10px !important; }
-  .tool-shell > .cta-row:first-child .badge { flex: 0 0 auto; font-size: .7rem; padding: 3px 8px; }
-  .preset-bar { width: auto; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 4px; }
+  .tool-shell > .cta-row:first-child { flex-wrap: wrap; gap: 6px; margin-bottom: 10px !important; }
+  .tool-shell > .cta-row:first-child .badge { flex: 0 1 auto; font-size: .7rem; padding: 3px 8px; }
+  .preset-bar { width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 4px; }
   .preset-bar .btn { flex: 0 0 auto; font-size: .74rem; padding: 6px 9px; }
   .field-group + .field-group { margin-top: 12px; padding-top: 12px; }
   .field-group-title { font-size: .86rem; margin-bottom: 8px; }
