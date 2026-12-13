@@ -126,7 +126,11 @@
     <div class="wrap">
       <div class="crumbs"><a href="../index.html">홈</a> › 2026 연말정산 계산기</div>
       <h1>2026 직장인 연말정산<br>예상 환급액 계산기</h1>
-      <p>연봉과 부양가족, 카드·연금·월세·의료비를 넣으면 <strong>2026년 귀속</strong> 기준으로 근로소득공제부터 결정세액, 13월의 월급(환급액)까지 계산합니다. 2026년부터 <strong>9세 이상</strong>으로 바뀐 자녀세액공제(2017년생 제외)와 오른 신용카드 기본한도도 그대로 반영합니다. 계산 과정과 가정값을 전부 화면에 적어 두었으니, 결과가 이상하면 어느 입력값을 의심해야 하는지 바로 확인할 수 있습니다.</p>
+      <ul class="quick-facts" aria-label="핵심 요약">
+        <li>연봉·부양가족만 넣어도 예상 환급액 계산</li>
+        <li>2026년 귀속 · 2027년 1~2월 정산 기준</li>
+        <li>카드·연금·월세·의료비는 선택 입력</li>
+      </ul>
       <div class="hero-chips">
         <span class="chip">2026년 귀속(2027년 1~2월 정산)</span>
         <span class="chip">2026년 11월 기준 법령 반영</span>
@@ -214,7 +218,7 @@
           <p class="note-inline" style="margin-top:8px">고용보험료는 소득공제 대상이 아닙니다. 자동 추정은 비과세 수당과 국민연금 기준소득월액 상·하한(41만~659만 원)을 반영합니다.</p>
         </div>
 
-        <div class="field-group">
+        <div class="field-group is-optional" data-more-label="카드·세액공제·기납부세액 더 넣기">
           <div class="field-group-title"><span class="dot coral"></span>3. 신용카드·현금영수증 <small>총급여의 25%를 넘는 금액부터</small></div>
           <label class="field">
             <span>신용카드 사용액 (연간)</span>
@@ -242,7 +246,7 @@
           <p class="note-inline" style="margin-top:0">공제액이 기본한도(300만·250만 원)를 넘으면, 넘은 금액 안에서 전통시장·대중교통(총급여 7,000만 원 이하면 문화체육 포함) 공제액을 연 300만 원(7,000만 원 초과는 200만 원)까지 더 공제합니다.</p>
         </div>
 
-        <div class="field-group">
+        <div class="field-group is-optional" data-more-label="카드·세액공제·기납부세액 더 넣기">
           <div class="field-group-title"><span class="dot"></span>4. 세액공제 항목 <small>모르면 비워 두세요</small></div>
           <label class="field">
             <span>연금계좌 납입액 (연금저축+IRP, 한도 900만 원)</span>
@@ -282,7 +286,7 @@
           </label>
         </div>
 
-        <div class="field-group">
+        <div class="field-group is-optional" data-more-label="카드·세액공제·기납부세액 더 넣기">
           <div class="field-group-title"><span class="dot green"></span>5. 이미 낸 세금 <small>원천징수영수증 또는 홈택스에서 확인</small></div>
           <label class="field">
             <span>기납부세액 (2026년에 급여에서 떼 간 소득세 합계)</span>
@@ -337,8 +341,34 @@
         </div>
       </div>
 
+      <div class="section related-inline" style="padding-bottom:0">
+        <div class="section-head"><h2>연관 계산기</h2></div>
+        <div class="card-grid">
+          <a class="tool-card" href="../salary-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">💰</span>
+            <h3>2026 연봉 실수령액 계산기</h3>
+            <p>연말정산 전에 매달 통장에 들어오는 금액부터. 4대보험·간이세액표.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../insurance-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🧾</span>
+            <h3>2026 4대보험료 계산기</h3>
+            <p>연말정산 소득공제에 들어가는 국민연금·건강보험료를 항목별로.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../global-income-tax-calc/index.html">
+            <span class="tool-icon coral" aria-hidden="true">🧮</span>
+            <h3>2026 종합소득세 계산기</h3>
+            <p>부업·프리랜서 수입이 있으면 5월에 더 내는 세금.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+        </div>
+      </div>
       <article class="article" id="guide">
         <p class="updated">2026년 12월 2일 기준 · 읽는 시간 약 7분 · 2026년 귀속(2027년 1~2월 정산) 기준</p>
+
+        <h2>이 계산기로 알 수 있는 것</h2>
+        <p>연봉과 부양가족, 카드·연금·월세·의료비를 넣으면 <strong>2026년 귀속</strong> 기준으로 근로소득공제부터 결정세액, 13월의 월급(환급액)까지 계산합니다. 2026년부터 <strong>9세 이상</strong>으로 바뀐 자녀세액공제(2017년생 제외)와 오른 신용카드 기본한도도 그대로 반영합니다. 계산 과정과 가정값을 전부 화면에 적어 두었으니, 결과가 이상하면 어느 입력값을 의심해야 하는지 바로 확인할 수 있습니다.</p>
         <h2 style="border-top:0;padding-top:0;margin-top:0" id="g1">1. 환급액은 다섯 단계로 만들어진다</h2>
         <p>연말정산은 세금을 더 내는 절차가 아니라, <strong>1년 동안 매달 급여에서 떼어 간 세금</strong>과 <strong>실제로 내야 할 세금</strong>을 비교해 차액을 돌려받거나 더 내는 절차입니다. 실제로 내야 할 세금을 결정세액, 이미 낸 세금을 기납부세액이라고 합니다. 결정세액이 기납부세액보다 작으면 환급, 크면 추가 납부입니다. 흔히 말하는 ‘13월의 월급’은 이 차액입니다.</p>
         <p>결정세액은 다음 다섯 단계로 계산합니다. 이 계산기도 같은 순서로 계산하고, 결과 화면에 각 단계의 금액을 그대로 보여 줍니다.</p>
@@ -447,29 +477,6 @@
         </div>
       </article>
 
-      <div class="section" style="padding-bottom:0">
-        <div class="section-head"><h2>연관 계산기</h2></div>
-        <div class="card-grid">
-          <a class="tool-card" href="../salary-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">💰</span>
-            <h3>2026 연봉 실수령액 계산기</h3>
-            <p>연말정산 전에 매달 통장에 들어오는 금액부터. 4대보험·간이세액표.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-          <a class="tool-card" href="../insurance-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">🧾</span>
-            <h3>2026 4대보험료 계산기</h3>
-            <p>연말정산 소득공제에 들어가는 국민연금·건강보험료를 항목별로.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-          <a class="tool-card" href="../global-income-tax-calc/index.html">
-            <span class="tool-icon coral" aria-hidden="true">🧮</span>
-            <h3>2026 종합소득세 계산기</h3>
-            <p>부업·프리랜서 수입이 있으면 5월에 더 내는 세금.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -498,6 +505,8 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/mobile-first.js"></script>
+<script src="../assets/track.js"></script>
 <script src="../assets/presets.js"></script>
 <script>
 (function () {

@@ -111,7 +111,11 @@
     <div class="wrap">
       <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 중개보수 계산</div>
       <h1>부동산 중개보수(복비)<br>계산기</h1>
-      <p>2026년 공인중개사법 시행규칙 <strong>별표1 상한요율</strong>로 주택 매매·전세·월세 중개보수의 <strong>법정 상한</strong>을 원 단위로 계산합니다. 월세는 환산보증금(×100, 5,000만 원 미만은 ×70), 낮은 구간은 한도액까지 그대로 반영하고, <strong>부가세 10%를 더한 실지급액</strong>도 함께 보여 줍니다.</p>
+      <ul class="quick-facts" aria-label="핵심 요약">
+        <li>2026년 공인중개사법 상한요율로 계산</li>
+        <li>월세는 환산보증금(×100)으로 바꿔 적용</li>
+        <li>부가세 10% 더한 실지급액까지 표시</li>
+      </ul>
       <div class="hero-chips">
         <span class="chip">2026년 12월 기준</span>
         <span class="chip">시행규칙 별표1·별표2</span>
@@ -177,7 +181,7 @@
           <p class="note-inline">월세가 0이면 전세로 계산합니다. 월세가 있으면 <b>보증금 + 월세×100</b>, 그 합계가 5,000만 원 미만이면 <b>보증금 + 월세×70</b>으로 다시 계산합니다.</p>
         </div>
 
-        <div class="field-group">
+        <div class="field-group is-optional" data-more-label="부가세 유형 더 넣기 (일반·간이·면세)">
           <div class="field-group-title"><span class="dot coral"></span>3. 부가가치세 <small>사무소 과세유형에 따라</small></div>
           <div class="segmented" id="vatSeg" role="group" aria-label="부가세 유형" style="margin-bottom:4px">
             <button type="button" data-vat="general" aria-pressed="true">일반과세 10%</button>
@@ -240,8 +244,34 @@
         </div>
       </div>
 
+      <div class="section related-inline" style="padding-bottom:0">
+        <div class="section-head"><h2>연관 계산기</h2></div>
+        <div class="card-grid">
+          <a class="tool-card" href="../acquisition-tax-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🏠</span>
+            <h3>2026 취득세 계산기</h3>
+            <p>매매 잔금 때 함께 나가는 취득세·지방교육세를 계산합니다.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../jeonse-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🔑</span>
+            <h3>전세 vs 월세 실질 주거비</h3>
+            <p>대출이자와 기회비용까지 넣어 전세와 반전세를 같은 기준으로.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+          <a class="tool-card" href="../loan-calc/index.html">
+            <span class="tool-icon green" aria-hidden="true">🏦</span>
+            <h3>대출 원리금 계산기</h3>
+            <p>잔금대출의 월 납입액과 총 이자를 상환방식별로 비교합니다.</p>
+            <span class="tool-go">계산해 보기</span>
+          </a>
+        </div>
+      </div>
       <article class="article" id="guide">
         <p class="updated">2026년 12월 12일 기준 · 읽는 시간 약 7분 · 공인중개사법 시행규칙 [시행 2026. 8. 28.] 기준</p>
+
+        <h2>이 계산기로 알 수 있는 것</h2>
+        <p>2026년 공인중개사법 시행규칙 <strong>별표1 상한요율</strong>로 주택 매매·전세·월세 중개보수의 <strong>법정 상한</strong>을 원 단위로 계산합니다. 월세는 환산보증금(×100, 5,000만 원 미만은 ×70), 낮은 구간은 한도액까지 그대로 반영하고, <strong>부가세 10%를 더한 실지급액</strong>도 함께 보여 줍니다.</p>
 
         <h2 id="g1">1. 요율표의 숫자는 ‘정가’가 아니라 ‘상한’</h2>
         <p>부동산 중개보수, 흔히 복비라고 부르는 돈에는 정해진 가격표가 없습니다. 공인중개사법 제32조는 개업공인중개사가 중개의뢰인에게 보수를 받되, 그 한도를 국토교통부령과 시·도 조례로 정한다고 규정합니다. 시행규칙 별표1은 거래금액 구간마다 <strong>상한요율</strong>과 <strong>한도액</strong>을 적어 두었고, 이 표의 숫자는 “이보다 더는 받을 수 없다”는 선입니다.</p>
@@ -336,29 +366,6 @@
         </div>
       </article>
 
-      <div class="section" style="padding-bottom:0">
-        <div class="section-head"><h2>연관 계산기</h2></div>
-        <div class="card-grid">
-          <a class="tool-card" href="../acquisition-tax-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">🏠</span>
-            <h3>2026 취득세 계산기</h3>
-            <p>매매 잔금 때 함께 나가는 취득세·지방교육세를 계산합니다.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-          <a class="tool-card" href="../jeonse-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">🔑</span>
-            <h3>전세 vs 월세 실질 주거비</h3>
-            <p>대출이자와 기회비용까지 넣어 전세와 반전세를 같은 기준으로.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-          <a class="tool-card" href="../loan-calc/index.html">
-            <span class="tool-icon green" aria-hidden="true">🏦</span>
-            <h3>대출 원리금 계산기</h3>
-            <p>잔금대출의 월 납입액과 총 이자를 상환방식별로 비교합니다.</p>
-            <span class="tool-go">계산해 보기</span>
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -387,6 +394,8 @@
 </footer>
 
 <script src="../assets/common.js"></script>
+<script src="../assets/mobile-first.js"></script>
+<script src="../assets/track.js"></script>
 <script src="../assets/presets.js"></script>
 <script>
 (function () {
