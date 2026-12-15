@@ -184,7 +184,7 @@
 
           <label class="check-item">
             <input type="checkbox" data-item="5">
-            <span class="ci-body"><b>교육비 세액공제</b><small>취학 전·초중고 1인 300만 원, 대학생 1인 900만 원 · 15% · 직계존속 제외</small></span>
+            <span class="ci-body"><b>교육비 세액공제</b><small>취학 전·초중고 1인 300만 원, 대학생 1인 900만 원 · 15% · 직계존속 제외 · (최대 900만 원 입력)</small></span>
             <span class="ci-amount"><input type="text" inputmode="numeric" data-amt="5" value="300" aria-label="교육비"><span>만원</span></span>
           </label>
 
@@ -531,7 +531,7 @@
 
     /* 5. 교육비 */
     if (on[5]) {
-      var edu = Math.min(amt[5] || 0, 3000000);
+      var edu = Math.min(amt[5] || 0, 9000000);
       add(5, "교육비 세액공제", edu, edu * 0.15);
     }
 
