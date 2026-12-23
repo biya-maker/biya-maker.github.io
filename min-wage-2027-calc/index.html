@@ -554,7 +554,12 @@
     if (r.holidayHours > 0) parts.push("주휴 " + (Math.round(r.holidayHours * 100) / 100) + "시간 × " + won(r.effectiveHourly));
     if (r.otTotal > 0) parts.push("연장 " + (Math.round(r.otTotal * 100) / 100) + "시간 × " + won(r.effectiveHourly) + " × " + (s.big5 ? "1.5" : "1.0"));
     if (r.nightHours > 0) parts.push("야간 " + (Math.round(r.nightHours * 100) / 100) + "시간 × " + won(r.effectiveHourly) + " × " + (s.big5 ? "0.5" : "0"));
-    if (s.holiday > 0) parts.push("휴일 " + (Math.round(s.holiday * 100) / 100) + "시간 × " + won(r.effectiveHourly) + " × " + (s.big5 ? "1.5" : "1.0"));
+    if (s.holiday > 0) {
+      var hol8 = Math.min(s.holiday, 8), holOver = Math.max(0, s.holiday - 8);
+      var holPart = "휴일 " + (Math.round(hol8 * 100) / 100) + "시간 × " + won(r.effectiveHourly) + " × " + (s.big5 ? "1.5" : "1.0");
+      if (holOver > 0) holPart += " + " + (Math.round(holOver * 100) / 100) + "시간 × " + won(r.effectiveHourly) + " × " + (s.big5 ? "2.0" : "1.0");
+      parts.push(holPart);
+    }
     $("rFormula").innerHTML = (s.probation
         ? "<b>적용 시급</b> = " + won(s.hourly) + " × 0.9(수습) = <b>" + won(r.effectiveHourly) + "</b><br>"
         : "")
