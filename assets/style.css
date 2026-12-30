@@ -1738,3 +1738,17 @@ html[data-theme="dark"] .input-wrap input[type="date"] { color-scheme: dark; }
 
 /* hidden 속성이 컴포넌트 display 규칙에 덮이지 않게 */
 [hidden] { display: none !important; }
+
+/* 연도별 기준 계산기 상호 링크 (2026 ↔ 2027) */
+.year-link {
+  margin: 12px 0 0;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.year-link a {
+  color: var(--brand-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.year-link a:hover { text-decoration-thickness: 2px; }
