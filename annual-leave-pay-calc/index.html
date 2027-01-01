@@ -5,16 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>2026 연차수당 계산기 — 미사용 연차·연차휴가 수당 | 딴짓플레이</title>
-  <meta name="description" content="월급과 1일 소정근로시간, 총 연차일수와 사용일수를 넣으면 2026년 미사용 연차수당(세전)을 계산합니다. 통상시급 자동 계산, 근속연수별 연차 발생일수 표, 입사일로 연차일수 자동 채우기까지.">
-  <meta name="keywords" content="2026 연차수당 계산기, 미사용 연차수당, 연차휴가 수당, 통상임금 계산, 통상시급 209시간, 연차 발생일수, 1년 미만 연차, 연차수당 세금">
+  <title>연차수당 계산기 — 미사용 연차·연차휴가 수당 | 딴짓플레이</title>
+  <meta name="description" content="월급과 1일 소정근로시간, 총 연차일수와 사용일수를 넣으면 미사용 연차수당(세전)을 계산합니다. 2027년 최저임금 10,700원 기준, 통상시급 자동 계산, 근속연수별 연차 발생일수 표, 입사일로 연차일수 자동 채우기까지.">
+  <meta name="keywords" content="연차수당 계산기, 미사용 연차수당, 연차휴가 수당, 통상임금 계산, 통상시급 209시간, 연차 발생일수, 1년 미만 연차, 연차수당 세금">
   <meta name="author" content="딴짓플레이">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://biya-maker.github.io/annual-leave-pay-calc/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="딴짓플레이">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="2026 연차수당 계산기 (미사용 연차)">
+  <meta property="og:title" content="연차수당 계산기 (미사용 연차)">
   <meta property="og:description" content="월급과 연차 사용일수로 미사용 연차수당을 세전 기준으로 계산합니다.">
   <meta property="og:url" content="https://biya-maker.github.io/annual-leave-pay-calc/">
   <meta property="og:image" content="https://biya-maker.github.io/assets/og-default.png">
@@ -22,11 +22,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="딴짓플레이 — 2026 생활 계산기, 테스트, 데일리 게임">
-  <meta property="article:modified_time" content="2026-12-03">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
   <meta name="twitter:image:alt" content="딴짓플레이 — 2026 생활 계산기, 테스트, 데일리 게임">
-  <meta name="twitter:title" content="2026 연차수당 계산기 (미사용 연차)">
+  <meta name="twitter:title" content="연차수당 계산기 (미사용 연차)">
   <meta name="twitter:description" content="월급과 연차 사용일수로 미사용 연차수당을 세전 기준으로 계산합니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "딴짓플레이", "item": "https://biya-maker.github.io/" },
-    { "@type": "ListItem", "position": 2, "name": "2026 연차수당 계산기", "item": "https://biya-maker.github.io/annual-leave-pay-calc/" }
+    { "@type": "ListItem", "position": 2, "name": "연차수당 계산기", "item": "https://biya-maker.github.io/annual-leave-pay-calc/" }
   ]
 }
   </script>
@@ -125,7 +125,7 @@
   <div class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 연차수당</div>
-      <h1>2026 연차수당 계산기<br>(미사용 연차)</h1>
+      <h1>연차수당 계산기<br>(미사용 연차)</h1>
       <p>연차수당은 <strong>1일 통상임금 × 미사용 연차일수</strong>입니다. 월 통상임금을 넣으면 209시간 기준 통상시급과 1일 통상임금을 자동으로 구하고, 총 연차일수에서 사용일수를 빼 남은 일수만큼 세전 금액을 계산합니다. 입사일을 넣으면 근속연수별 법정 연차일수까지 채워 줍니다.</p>
       <div class="hero-chips">
         <span class="chip">통상시급 자동</span>
@@ -139,7 +139,7 @@
     <div class="wrap">
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
-          <span class="badge ok">근로기준법 제60조 · 2026년 기준</span>
+          <span class="badge ok">근로기준법 제60조 · 2027년 최저임금 기준</span>
           <span style="display:flex;gap:6px">
             <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시 값 넣기</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
@@ -246,14 +246,14 @@
       </div>
 
       <article class="article" id="guide">
-        <p class="updated">2026년 12월 3일 기준 · 읽는 시간 약 8분 · 근로기준법 기준</p>
+        <p class="updated">2027년 1월 1일 기준 · 읽는 시간 약 8분 · 근로기준법 기준</p>
 
         <h2 style="border-top:0;padding-top:0;margin-top:0" id="g1">1. 연차수당은 세 숫자로 끝난다</h2>
         <p>연차수당은 쓰지 못한 연차를 돈으로 정산하는 제도입니다. 계산식은 “1일 통상임금 × 미사용 연차일수”이고, 1일 통상임금은 “시간급 통상임금 × 1일 소정근로시간”입니다. 주 40시간·하루 8시간 근무라면 시간급 통상임금은 월 통상임금을 209시간으로 나눈 값입니다. 월 300만 원이면 시간급 약 14,354원, 1일 114,833원이 되고, 미사용 10일이면 1,148,330원입니다.</p>
         <p>여기서 갈리는 것은 ‘무엇을 통상임금으로 보는가’입니다. 통상임금은 정해진 근로의 대가로 정기적·일률적으로 지급하기로 한 임금입니다. 기본급은 확실히 들어가고, 식대·교통비·직책수당처럼 매달 고정적으로 지급되는 수당도 포함될 수 있습니다. 2024년 12월 19일 대법원 전원합의체 판결은 통상임금 판단에서 ‘고정성’을 필수 요소로 보던 기존 법리를 바꿨습니다. 그래서 재직 조건이 붙은 정기상여금도 조건을 충족하면 통상임금에 들어갈 수 있습니다.</p>
 
         <h2 id="g2">2. 209시간은 어디서 나왔나</h2>
-        <p>주 40시간 근무에 주휴 8시간을 더하면 주 48시간입니다. 여기에 한 달 평균 주 수 4.345주를 곱하면 208.56시간이 되고, 이를 반올림해 209시간으로 씁니다. 고용노동부가 최저임금 월 환산액을 계산할 때도 같은 209시간을 쓰고, 2026년 최저임금 10,320원의 월 환산액은 2,156,880원입니다.</p>
+        <p>주 40시간 근무에 주휴 8시간을 더하면 주 48시간입니다. 여기에 한 달 평균 주 수 4.345주를 곱하면 208.56시간이 되고, 이를 반올림해 209시간으로 씁니다. 고용노동부가 최저임금 월 환산액을 계산할 때도 같은 209시간을 쓰고, 2027년 최저임금 10,700원의 월 환산액은 2,236,300원입니다(2026년 10,320원·2,156,880원).</p>
         <p>주 40시간 미만 근무자는 이 숫자를 그대로 쓰면 안 됩니다. 주 35시간 계약이면 주휴를 포함한 월 소정근로시간이 183시간 안팎이 되므로, 월 통상임금을 209로 나누면 시간급이 실제보다 낮게 나옵니다. 이 계산기의 ‘월 소정근로시간’ 칸을 계약에 맞게 고치면 됩니다.</p>
 
         <h2 id="g3">3. 나는 연차가 며칠인가</h2>
@@ -330,7 +330,7 @@
           · 근로기준법 제60조 — 연차 유급휴가의 발생과 가산<br>
           · 근로기준법 제61조 — 연차 유급휴가의 사용 촉진<br>
           · 근로기준법 시행령 제6조 — 월 소정근로시간 산정<br>
-          · 고용노동부, 2026년 적용 최저임금 고시(시급 10,320원, 월 2,156,880원)<br>
+          · 고용노동부 고시 제2026-60호, 2027년 적용 최저임금(시급 10,700원, 월 2,236,300원·209시간)<br>
           · 고용노동부 근로개선정책과-4218(2013. 7. 18.) — 연차수당은 통상임금 또는 평균임금<br>
           · 대법원 2024. 12. 19. 전원합의체 판결 — 통상임금의 고정성 요건
         </div>
@@ -341,19 +341,19 @@
         <div class="card-grid">
           <a class="tool-card" href="../severance-calc/index.html">
             <span class="tool-icon" aria-hidden="true">📦</span>
-            <h3>2026 퇴직금 계산기</h3>
+            <h3>퇴직금 계산기</h3>
             <p>평균임금·통상임금 비교와 세후 참고치까지.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
           <a class="tool-card" href="../weekly-holiday-pay-calc/index.html">
             <span class="tool-icon green" aria-hidden="true">📅</span>
-            <h3>2026 주휴수당 계산기</h3>
+            <h3>주휴수당 계산기</h3>
             <p>주 15시간 이상 근무자의 주휴수당.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
           <a class="tool-card" href="../salary-calc/index.html">
             <span class="tool-icon coral" aria-hidden="true">💰</span>
-            <h3>2026 연봉 실수령액 계산기</h3>
+            <h3>연봉 실수령액 계산기</h3>
             <p>4대보험·소득세 반영 월 실수령액.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
@@ -394,7 +394,7 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
-  var MIN_WAGE_2026 = 10320;
+  var MIN_WAGE = 10700;
 
   function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
   function num(v) { return SL.num(v, 0); }
@@ -503,7 +503,7 @@
     var warns = [];
     if (d.used > d.total) warns.push("사용한 연차가 총 연차일수보다 많습니다. 미사용 일수를 0일로 계산했습니다.");
     if (d.total > 25) warns.push("법정 연차는 최대 25일입니다. 25일을 넘는 일수는 회사 규정에 따른 별도 휴가인지 확인하세요.");
-    if (d.hourly > 0 && d.hourly < MIN_WAGE_2026) warns.push("통상시급이 2026년 최저임금 " + MIN_WAGE_2026.toLocaleString("ko-KR") + "원보다 낮습니다. 통상임금에 포함되는 수당이 빠지지 않았는지 확인하세요.");
+    if (d.hourly > 0 && d.hourly < MIN_WAGE) warns.push("통상시급이 2027년 최저임금 " + MIN_WAGE.toLocaleString("ko-KR") + "원보다 낮습니다. 통상임금에 포함되는 수당이 빠지지 않았는지 확인하세요.");
     if (d.dayHours > 8) warns.push("1일 소정근로시간이 8시간을 넘습니다. 법정 기준은 8시간이므로 계약 내용을 확인하세요.");
     var tenure = updateTenure();
     if (tenure && d.total !== tenure.leave.days) {
@@ -530,7 +530,7 @@
     var daily = Math.round(d.hourly * d.dayHours);
     var pay = Math.round(daily * d.left);
     return [
-      "[딴짓플레이] 2026 연차수당 계산",
+      "[딴짓플레이] 연차수당 계산",
       "월 통상임금 " + won(d.monthly || Math.round(d.hourly * d.monthHours)),
       "통상시급 " + won(d.hourly) + " · 1일 통상임금 " + won(daily),
       "총 " + d.total + "일 중 " + d.used + "일 사용 → 미사용 " + d.left + "일",
@@ -562,7 +562,7 @@
     $("monthHours").value = "209";
     $("dayHours").value = "8";
     $("hireDate").value = "2021-03-02";
-    $("baseDate").value = "2026-12-03";
+    $("baseDate").value = "2027-01-01";
     $("totalDays").value = "17";
     $("usedDays").value = "5";
     updateLeft();

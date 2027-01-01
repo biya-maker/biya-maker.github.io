@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>2026 한국사 상식 퀴즈 — 고대부터 현대까지 12문항 | 딴짓플레이</title>
+  <title>한국사 상식 퀴즈 — 고대부터 현대까지 12문항 | 딴짓플레이</title>
   <meta name="description" content="광개토대왕릉비·진흥왕·발해·광종·팔만대장경·훈민정음·명량·열하일기·강화도 조약·임시정부·4·19·6월 민주항쟁까지, 고대부터 현대까지 핵심 12문항. 즉시 해설과 오답 노트, 최종 등급까지.">
   <meta name="keywords" content="한국사 퀴즈, 한국사 상식 테스트, 한국사 12문항, 광개토대왕릉비, 훈민정음 반포, 명량해전, 강화도 조약, 4·19 혁명">
   <meta name="author" content="딴짓플레이">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "2026 한국사 상식 퀴즈",
+      "name": "한국사 상식 퀴즈",
       "item": "https://biya-maker.github.io/korean-history-quiz/"
     }
   ]
@@ -58,7 +58,7 @@
   {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "2026 한국사 상식 퀴즈",
+  "name": "한국사 상식 퀴즈",
   "about": "한국사 핵심 인물과 사건",
   "educationalLevel": "일반",
   "inLanguage": "ko-KR",
@@ -163,8 +163,8 @@
 <main id="main">
   <div class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="../index.html">홈</a> › 2026 한국사 상식 퀴즈</div>
-      <h1>2026 한국사 상식 퀴즈</h1>
+      <div class="crumbs"><a href="../index.html">홈</a> › 한국사 상식 퀴즈</div>
+      <h1>한국사 상식 퀴즈</h1>
       <p>광개토대왕릉비부터 6월 민주항쟁까지, 고대에서 현대까지 시대를 고루 담은 한국사 상식 12문항입니다. 연도와 인물을 정확히 확인해 만들었고, 보기를 고르면 즉시 해설이 열립니다. 마지막에 등급과 오답 노트가 나옵니다.</p>
       <div class="hero-chips">
         <span class="chip">12문항 · 약 4분</span>
@@ -222,7 +222,7 @@
           </div>
           <div class="quiz-actions" style="margin-top:12px">
             <button class="btn btn-primary" id="copyBtn" type="button">결과 복사</button>
-            <button class="btn btn-ghost" id="saveImgBtn" type="button" data-result-card='{"test":"2026 한국사 상식 퀴즈","title":"#rGrade","score":"#rScore","scoreLabel":"/ 100","summary":"#rDesc","tags":"#rTags","url":"biya-maker.github.io/korean-history-quiz","file":"history-quiz","emoji":"#rEmoji"}'>결과 이미지 저장</button>
+            <button class="btn btn-ghost" id="saveImgBtn" type="button" data-result-card='{"test":"한국사 상식 퀴즈","title":"#rGrade","score":"#rScore","scoreLabel":"/ 100","summary":"#rDesc","tags":"#rTags","url":"biya-maker.github.io/korean-history-quiz","file":"history-quiz","emoji":"#rEmoji"}'>결과 이미지 저장</button>
             <button class="btn btn-ghost" id="retryBtn" type="button">다시 풀기</button>
           </div>
           <div class="wrong-notes" id="wrongNotes" hidden>
@@ -314,13 +314,13 @@
         <div class="card-grid">
           <a class="tool-card" href="../idiom-quiz/index.html">
             <span class="tool-icon coral" aria-hidden="true">📜</span>
-            <h3>2026 사자성어 퀴즈</h3>
+            <h3>사자성어 퀴즈</h3>
             <p>뜻·빈칸·유래 12문항. 한자까지 함께.</p>
             <span class="tool-go">풀어 보기</span>
           </a>
           <a class="tool-card" href="../korean-spelling-quiz/index.html">
             <span class="tool-icon green" aria-hidden="true">✏️</span>
-            <h3>2026 한국어 맞춤법 퀴즈</h3>
+            <h3>한국어 맞춤법 퀴즈</h3>
             <p>자주 틀리는 맞춤법·띄어쓰기 12문항.</p>
             <span class="tool-go">풀어 보기</span>
           </a>
@@ -536,7 +536,7 @@
     var wrongs = state.answers.filter(function (a) { return !a.right; })
       .map(function (a) { return a.q + 1; });
     return [
-      "[딴짓플레이] 2026 한국사 상식 퀴즈",
+      "[딴짓플레이] 한국사 상식 퀴즈",
       score + "점 / 100 · " + g.grade,
       "정답 " + state.correct + "개" + (wrongs.length ? " (틀린 번호: " + wrongs.join(", ") + ")" : " · 전부 정답"),
       "한국사 12문항, 너는 몇 점?",

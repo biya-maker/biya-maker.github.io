@@ -5,16 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>2026 대출 중도상환수수료 계산기 (잔존일수 비례·은행별 요율) | 딴짓플레이</title>
-  <meta name="description" content="중도상환금액과 수수료율, 대출 실행일·상환일을 넣으면 잔존일수에 비례한 중도상환수수료를 계산합니다. 2026년 은행별 공시 요율과 3년 부과 규정, 면제 한도, 수수료를 이자로 회수하는 기간까지.">
-  <meta name="keywords" content="2026 중도상환수수료 계산기, 중도상환수수료율, 잔존일수, 3년 부과, 은행별 중도상환수수료, KB국민 0.55%, 실비용 개편, 상호금융권 중도상환수수료, 면제 한도">
+  <title>2027 대출 중도상환수수료 계산기 (잔존일수 비례·은행별 요율) | 딴짓플레이</title>
+  <meta name="description" content="중도상환금액과 수수료율, 대출 실행일·상환일을 넣으면 잔존일수에 비례한 중도상환수수료를 계산합니다. 2027년 1월 1일 적용 은행별 공시 요율과 3년 부과 규정, 면제 한도, 수수료를 이자로 회수하는 기간까지.">
+  <meta name="keywords" content="2027 중도상환수수료 계산기, 중도상환수수료율, 잔존일수, 3년 부과, 은행별 중도상환수수료, KB국민 0.67%, 실비용 개편, 상호금융권 중도상환수수료, 면제 한도">
   <meta name="author" content="딴짓플레이">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://biya-maker.github.io/prepayment-fee-calc/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="딴짓플레이">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="2026 대출 중도상환수수료 계산기 (잔존일수 비례·은행별 요율)">
+  <meta property="og:title" content="2027 대출 중도상환수수료 계산기 (잔존일수 비례·은행별 요율)">
   <meta property="og:description" content="갚는 날에 따라 줄어드는 중도상환수수료를 은행 산식 그대로 계산하고, 면제 한도와 이자 절감액을 함께 비교합니다.">
   <meta property="og:url" content="https://biya-maker.github.io/prepayment-fee-calc/">
   <meta property="og:image" content="https://biya-maker.github.io/assets/og-default.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="딴짓플레이 — 2026 생활 계산기 19개, 테스트 8개, 데일리 게임 5개">
-  <meta property="article:modified_time" content="2026-11-22">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://biya-maker.github.io/assets/og-default.png">
   <meta name="twitter:image:alt" content="딴짓플레이 — 2026 생활 계산기 19개, 테스트 8개, 데일리 게임 5개">
@@ -38,7 +38,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "딴짓플레이", "item": "https://biya-maker.github.io/" },
-      { "@type": "ListItem", "position": 2, "name": "2026 중도상환수수료 계산기", "item": "https://biya-maker.github.io/prepayment-fee-calc/" }
+      { "@type": "ListItem", "position": 2, "name": "2027 중도상환수수료 계산기", "item": "https://biya-maker.github.io/prepayment-fee-calc/" }
     ]
   }
   </script>
@@ -55,7 +55,7 @@
       {
         "@type": "Question",
         "name": "1년 뒤에 갚으면 수수료가 얼마나 되나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "대출기간을 3년으로 볼 때 남은 2년분, 즉 요율의 약 3분의 2가 적용됩니다. 1억 원을 요율 0.55%로 빌리고 1년 뒤 갚으면 1억 원 × 0.55% × 730일 ÷ 1,095일 = 약 36만 7천 원입니다. 2년 뒤라면 남은 1년분이라 절반인 약 18만 3천 원으로 줄어듭니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "대출기간을 3년으로 볼 때 남은 2년분, 즉 요율의 약 3분의 2가 적용됩니다. 1억 원을 요율 0.67%로 빌리고 1년 뒤 갚으면 1억 원 × 0.67% × 731일 ÷ 1,096일 = 약 44만 7천 원(446,870원)입니다. 2년 뒤라면 남은 1년분이라 절반인 약 22만 3천 원(223,129원)으로 줄어듭니다." }
       },
       {
         "@type": "Question",
@@ -65,12 +65,12 @@
       {
         "@type": "Question",
         "name": "은행마다 요율이 왜 다른가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "2025년 1월 13일부터 중도상환수수료를 자금운용 차질에 따른 손실과 행정·모집비용 같은 실비용 안에서만 받도록 제도가 바뀌었고, 금융회사가 해마다 실비용을 다시 산정해 공시합니다. 대출 종류·금리 방식·계약 시점에 따라 요율이 달라 2026년 가계 부동산담보 기준으로 KB국민은 0.55%(변동)·0.75%(고정), 신한은 0.69%·0.59%, 우리는 0.95%·0.71%입니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "2025년 1월 13일부터 중도상환수수료를 자금운용 차질에 따른 손실과 행정·모집비용 같은 실비용 안에서만 받도록 제도가 바뀌었고, 금융회사가 해마다 실비용을 다시 산정해 공시합니다. 대출 종류·금리 방식·계약 시점에 따라 요율이 달라, 2027년 1월 공시 가계 부동산담보 기준으로 KB국민은 0.67%(변동)·0.68%(고정), 신한은 0.71%·0.60%, 하나는 0.86%·0.91%, NH농협은 0.97%·0.77%, 우리는 0.95%·0.71%입니다." }
       },
       {
         "@type": "Question",
         "name": "수수료를 내고 갚는 게 이득인가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "남은 기간의 이자 절감액이 수수료보다 크면 이득입니다. 수수료는 3년 안에 갚을수록 크고 시간이 지나면 줄어들며, 이자 절감액은 갚는 날부터 만기까지의 기간에 비례합니다. 1억 원을 연 4.5%로 빌렸다면 하루 이자가 약 1만 2,300원이므로, 수수료 36만 7천 원은 약 30일치 이자입니다. 한 달만 더 보유해도 회수되는 셈입니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "남은 기간의 이자 절감액이 수수료보다 크면 이득입니다. 수수료는 3년 안에 갚을수록 크고 시간이 지나면 줄어들며, 이자 절감액은 갚는 날부터 만기까지의 기간에 비례합니다. 1억 원을 연 4.5%로 빌렸다면 하루 이자가 약 1만 2,329원이므로, 수수료 44만 7천 원은 약 36일치 이자입니다. 36일만 더 보유해도 회수되는 셈입니다." }
       }
     ]
   }
@@ -124,11 +124,11 @@
   <div class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="../index.html">홈</a> › <a href="../index.html#calculators">계산기</a> › 중도상환수수료</div>
-      <h1>2026 대출 중도상환수수료<br>계산기</h1>
+      <h1>2027 대출 중도상환수수료<br>계산기</h1>
       <p>빌린 지 얼마 안 됐을 때 갚으면 이자를 아끼는 대신 <strong>수수료</strong>가 붙습니다. 갚는 금액과 날짜를 넣으면 은행이 쓰는 잔존일수 비례 산식으로 수수료를 계산하고, 그 돈을 이자로 회수하는 데 며칠 걸리는지까지 보여 줍니다.</p>
       <div class="hero-chips">
         <span class="chip">잔존일수 비례</span>
-        <span class="chip">2026 은행 요율</span>
+        <span class="chip">2027년 1월 공시 요율</span>
         <span class="chip">전송·저장 없음</span>
       </div>
     </div>
@@ -138,10 +138,10 @@
     <div class="wrap">
       <div class="tool-shell">
         <div class="cta-row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
-          <span class="badge ok">2026년 11월 기준</span>
+          <span class="badge ok">2027년 1월 1일 공시 기준</span>
           <div class="preset-bar">
-            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 1억·0.55%·10개월</button>
-            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"amount":"300,000,000","feeRate":"0.75","bankPreset":"0.75","startDate":"2026-02-02","payDate":"2026-11-22","endDate":"2028-12-31","originalAmount":"0","exemptRate":"10","exemptUsed":"0","loanRate":"5.0"}}'>예시: 3억·0.75%·만기 2년</button>
+            <button class="btn btn-ghost btn-sm" id="exampleBtn" type="button">예시: 1억·0.67%·10개월</button>
+            <button class="btn btn-ghost btn-sm" id="presetB" type="button" data-preset='{"fields":{"amount":"300,000,000","feeRate":"0.91","bankPreset":"0.91","startDate":"2027-02-02","payDate":"2027-11-22","endDate":"2029-12-31","originalAmount":"0","exemptRate":"10","exemptUsed":"0","loanRate":"5.0"}}'>예시: 3억·0.91%·만기 2년</button>
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">초기화</button>
           </div>
         </div>
@@ -158,31 +158,31 @@
           <label class="field">
             <span>중도상환수수료율</span>
             <span class="input-row">
-              <span class="input-wrap"><input id="feeRate" type="text" inputmode="decimal" value="0.55" autocomplete="off"><span class="unit">%</span></span>
+              <span class="input-wrap"><input id="feeRate" type="text" inputmode="decimal" value="0.67" autocomplete="off"><span class="unit">%</span></span>
             </span>
-            <span class="field-hint">2026년 신규 대출 기준입니다. 대출 실행 시점의 요율이 만기까지 유지되므로 약정서의 값을 우선하세요.</span>
+            <span class="field-hint">2027년 1월 1일부터 새로 받는 대출에 적용되는 공시 요율입니다. 대출 실행 시점의 요율이 만기까지 유지되므로(이미 받은 대출은 약정 당시 요율) 약정서의 값을 우선하세요.</span>
           </label>
           <div class="field-grid" style="margin-top:2px">
             <label>
-              <span class="sub-label">은행 공시 요율 불러오기 (2026)</span>
+              <span class="sub-label">은행 공시 요율 불러오기 (2027년 1월 공시)</span>
               <select id="bankPreset" class="input-wrap rate-select" style="padding:11px 10px;font:inherit;font-weight:600;width:100%">
                 <option value="">직접 입력</option>
-                <option value="0.55">KB국민 · 부동산담보 변동 0.55%</option>
-                <option value="0.75">KB국민 · 부동산담보 고정 0.75%</option>
-                <option value="0.69">신한 · 부동산담보 변동 0.69%</option>
-                <option value="0.59">신한 · 부동산담보 고정 0.59%</option>
+                <option value="0.67">KB국민 · 부동산담보 변동 0.67%</option>
+                <option value="0.68">KB국민 · 부동산담보 고정 0.68%</option>
+                <option value="0.71">신한 · 부동산담보 변동 0.71%</option>
+                <option value="0.60">신한 · 부동산담보 고정 0.60%</option>
                 <option value="0.95">우리 · 부동산담보 변동 0.95%</option>
                 <option value="0.71">우리 · 부동산담보 고정 0.71%</option>
-                <option value="0.78">하나 · 부동산담보 변동 0.78%</option>
-                <option value="0.65">하나 · 부동산담보 고정 0.65%</option>
-                <option value="0.93">NH농협 · 부동산담보 변동 0.93%</option>
-                <option value="0.63">NH농협 · 부동산담보 고정 0.63%</option>
-                <option value="0.11">KB국민 · 신용 변동 0.11%</option>
-                <option value="0.18">KB국민 · 신용 고정 0.18%</option>
+                <option value="0.86">하나 · 부동산담보 변동 0.86%</option>
+                <option value="0.91">하나 · 부동산담보 고정 0.91%</option>
+                <option value="0.97">NH농협 · 부동산담보 변동 0.97%</option>
+                <option value="0.77">NH농협 · 부동산담보 고정 0.77%</option>
+                <option value="0.08">KB국민 · 신용 변동 0.08%</option>
+                <option value="0.12">KB국민 · 신용 고정 0.12%</option>
               </select>
             </label>
           </div>
-          <p class="field-hint">카카오뱅크·토스뱅크는 부동산담보대출 중도상환수수료가 0%로 공시돼 있습니다. 전세자금대출은 보증서 담보 요율을 적용합니다.</p>
+          <p class="field-hint">2027년 1월 1일부터 새로 취급하는 대출에 적용되는 요율입니다(5대 은행 가계 부동산·동산 담보, 신한·하나·NH·KB는 보도 기준). 2026년 공시 요율은 2026년 중 체결한 계약에 그대로 유지됩니다. 우리은행은 2026년 공시(변동 0.95%·고정 0.71%)와 같은 수준으로 확인됐습니다. 카카오뱅크는 2027년 6월 30일 신청분까지 면제(0%)를 연장했고, 토스뱅크도 0%로 공시돼 있습니다. 전세자금대출은 보증서 담보 요율을 적용합니다.</p>
         </div>
 
         <div class="field-group">
@@ -190,11 +190,11 @@
           <div class="field-grid cols-3">
             <label>
               <span class="sub-label">대출 실행일</span>
-              <span class="input-wrap"><input id="startDate" type="date" value="2026-01-15" style="text-align:left"></span>
+              <span class="input-wrap"><input id="startDate" type="date" value="2027-01-15" style="text-align:left"></span>
             </label>
             <label>
               <span class="sub-label">중도상환일</span>
-              <span class="input-wrap"><input id="payDate" type="date" value="2026-11-22" style="text-align:left"></span>
+              <span class="input-wrap"><input id="payDate" type="date" value="2027-11-22" style="text-align:left"></span>
             </label>
             <label>
               <span class="sub-label">대출 만기일</span>
@@ -225,7 +225,7 @@
             <span class="input-row">
               <span class="input-wrap"><input id="loanRate" type="text" inputmode="decimal" value="4.5" autocomplete="off"><span class="unit">%</span></span>
             </span>
-            <span class="field-hint">수수료를 내고 갚는 게 이득인지 보려면 필요합니다. 2026년 11월 기준 주담대 평균은 연 4.88%입니다.</span>
+            <span class="field-hint">수수료를 내고 갚는 게 이득인지 보려면 필요합니다. 약정서에 적힌 실제 대출 금리를 넣으세요.</span>
           </label>
         </div>
 
@@ -276,26 +276,27 @@
       </div>
 
       <article class="article" id="guide">
-        <p class="updated">2026년 11월 22일 기준 · 읽는 시간 약 10분 · 2026년 은행연합회 공시 요율 반영</p>
+        <p class="updated">2027년 1월 1일 기준 · 읽는 시간 약 10분 · 2027년 1월 공시(2027-01-01 적용) 은행별 요율 반영</p>
 
         <h2 style="border-top:0;padding-top:0;margin-top:0" id="g1">1. 수수료는 세 숫자의 곱이다</h2>
         <p>은행연합회가 안내하는 계산식은 <strong>중도상환금액 × 중도상환수수료율 × 대출잔여일수 ÷ 대출기간</strong>입니다. 여기서 대출기간은 최초 실행일부터 만기일까지이고, 수수료 부과기간이 그보다 짧으면 부과기간을 대출기간으로 봅니다. 잔여일수는 대출기간에서 실행일부터 상환일까지의 경과일수를 뺀 값입니다. 즉 갚는 날이 이를수록 남은 기간이 길어 수수료가 커지고, 3년에 가까워질수록 0에 수렴합니다.</p>
-        <p>예를 들어 1억 원을 요율 0.55%로 빌리고 실행 311일 뒤에 갚는다면, 부과기간 3년(1,096일) 가운데 남은 785일이 적용됩니다. 1억 원 × 0.55% × 785 ÷ 1,096 = 393,932원입니다. 같은 1억 원이라도 실행 직후에 갚으면 55만 원, 2년 뒤에 갚으면 18만 원대로 내려갑니다. 수수료율은 대출을 받을 때 정해져 만기까지 유지되므로, 나중에 공시 요율이 바뀌어도 내 계약에는 영향이 없습니다.</p>
+        <p>예를 들어 1억 원을 요율 0.67%로 빌리고 실행 311일 뒤에 갚는다면, 부과기간 3년(1,096일) 가운데 남은 785일이 적용됩니다. 1억 원 × 0.67% × 785 ÷ 1,096 = 479,881원입니다. 같은 1억 원이라도 실행 직후에 갚으면 67만 원, 2년 뒤에 갚으면 22만 원대로 내려갑니다. 수수료율은 대출을 받을 때 정해져 만기까지 유지되므로, 나중에 공시 요율이 바뀌어도 내 계약에는 영향이 없습니다.</p>
 
-        <h2 id="g2">2. 3년이라는 경계와 2025~2026년 개편</h2>
+        <h2 id="g2">2. 3년이라는 경계와 2025년 이후 개편</h2>
         <p>중도상환수수료는 원칙적으로 금지되고, 예외적으로 대출 계약 성립일부터 3년 이내에 상환할 때만 부과할 수 있습니다(금융소비자보호법 제20조 제1항 제4호). 그래서 30년 만기 주택담보대출도 수수료 계산에서는 기간을 3년으로 봅니다. 3년이 지난 뒤에는 은행이든 보험사든 수수료를 받을 수 없고, 일부 상품은 약정서에 1~2년처럼 더 짧은 부과기간을 두기도 합니다.</p>
         <p>요율의 근거도 바뀌었습니다. 2024년 7월 금융소비자보호 감독규정을 개정해 중도상환수수료를 ① 자금운용 차질에 따른 손실(새 대출처를 찾는 동안의 이자손실, 재대출 금리차)과 ② 대출 관련 행정·모집비용(인지세, 감정평가비, 법무사 수수료, 모집수수료) 같은 실비용 안에서만 받도록 했고, 2025년 1월 13일 이후 새로 맺는 계약부터 적용했습니다. 그 결과 대부분 은행의 요율이 1%대에서 0.5~0.9%대로 내려갔습니다. 상호금융권(농협·수협·산림조합)과 새마을금고는 금융소비자보호법 적용 대상이 아니어서 늦게 따라왔는데, 2026년 1월 1일부터 같은 방식이 시행됐습니다.</p>
         <table>
-          <thead><tr><th>은행 (2026 가계·부동산담보)</th><th>변동금리</th><th>고정금리</th></tr></thead>
+          <thead><tr><th>은행 (2027년 1월 공시, 가계 부동산·동산담보)</th><th>변동금리</th><th>고정금리</th></tr></thead>
           <tbody>
-            <tr><td>KB국민</td><td>0.55%</td><td>0.75%</td></tr>
-            <tr><td>신한</td><td>0.69%</td><td>0.59%</td></tr>
+            <tr><td>KB국민</td><td>0.67%</td><td>0.68%</td></tr>
+            <tr><td>신한</td><td>0.71%</td><td>0.60%</td></tr>
             <tr><td>우리</td><td>0.95%</td><td>0.71%</td></tr>
-            <tr><td>하나</td><td>0.78%</td><td>0.65%</td></tr>
-            <tr><td>NH농협</td><td>0.93%</td><td>0.63%</td></tr>
+            <tr><td>하나</td><td>0.86%</td><td>0.91%</td></tr>
+            <tr><td>NH농협</td><td>0.97%</td><td>0.77%</td></tr>
             <tr><td>카카오뱅크</td><td>0%</td><td>0%</td></tr>
           </tbody>
         </table>
+        <p><strong>2026년 공시와 달라진 점</strong> — 변동금리형 담보대출은 KB국민 0.55→0.67%, 신한 0.69→0.71%, 하나 0.78→0.86%, NH농협 0.93→0.97%로 올랐고, 고정금리형은 하나 0.65→0.91%, NH농협 0.63→0.77%, 신한 0.59→0.60%로 올랐지만 KB국민은 0.75→0.68%로 내렸습니다. 우리은행은 2026년 공시(변동 0.95%·고정 0.71%)와 같은 수준으로 확인됐습니다. 새 요율은 2027년 1월 1일부터 새로 받거나 대환하는 대출에 적용되고, 이미 받은 대출은 약정 당시 요율이 만기까지 유지됩니다. 카카오뱅크는 주택담보대출 중도상환해약금 면제를 2027년 6월 30일 신청분까지 6개월 더 연장했습니다.</p>
         <p><strong>미반영 항목</strong> — 2025년 1월 12일 이전에 받은 대출은 당시 요율(예: KB국민 부동산담보 변동 1.20%, 고정 1.40%)이 적용되는데, 이 계산기는 입력한 요율 하나만 씁니다. 보금자리론(0.5% 한도), 디딤돌대출(0.6% 한도) 같은 정책대출의 별도 상한, 은행별 연간 면제 한도의 정확한 산정 방식, 상환금액이 최초 대출금액을 넘는 경우의 처리, 상환일의 말일 포함 여부와 윤년은 반영하지 않았습니다.</p>
 
         <h2 id="g3">3. 면제 한도와 '이득인가' 판단</h2>
@@ -303,11 +304,11 @@
         <p>수수료를 내고 갚는 게 이득인지는 '남은 기간의 이자'와 비교하면 됩니다. 수수료는 3년이 지나면 사라지고, 이자 절감액은 갚는 날부터 만기까지 계속 쌓입니다. 다만 갚을 돈을 다른 곳에 둘 기회비용은 계산에 넣지 않았습니다. 이 계산기의 '이자로 회수하는 기간'은 하루 이자(상환금액 × 금리 ÷ 365)로 수수료를 나눈 단순 추정입니다.</p>
 
         <h2 id="g4">4. 숫자로 보는 사례 두 가지</h2>
-        <h3>사례 A — 1억 원, 요율 0.55%, 10개월 뒤 상환</h3>
-        <p>2026년 1월 15일 실행, 2026년 11월 22일 상환입니다. 부과기간은 2029년 1월 15일까지 1,096일이고 경과일수는 311일이라 잔존일수 785일, 적용 비율 71.62%입니다. 수수료는 393,932원입니다. 면제 한도가 없고 연 4.5% 대출이라면 하루 이자가 12,329원이므로, 수수료는 약 32일치 이자입니다. 한 달만 더 보유해도 회수되는 금액입니다.</p>
+        <h3>사례 A — 1억 원, 요율 0.67%, 10개월 뒤 상환</h3>
+        <p>2027년 1월 15일 실행, 2027년 11월 22일 상환입니다. 부과기간은 2030년 1월 15일까지 1,096일이고 경과일수는 311일이라 잔존일수 785일, 적용 비율 71.62%입니다. 수수료는 479,881원입니다. 면제 한도가 없고 연 4.5% 대출이라면 하루 이자가 12,329원이므로, 수수료는 약 39일치 이자입니다. 39일만 더 보유해도 회수되는 금액입니다.</p>
 
-        <h3>사례 B — 3억 원, 요율 0.75%, 만기가 3년보다 짧은 대출</h3>
-        <p>2026년 2월 2일 실행, 만기 2028년 12월 31일, 2026년 11월 22일 상환입니다. 만기까지가 3년에 못 미쳐 부과기간이 1,063일로 짧아지고, 경과 293일을 빼면 잔존 770일입니다. 수수료는 3억 원 × 0.75% × 770 ÷ 1,063 = 1,629,821원입니다. 같은 금액을 3년 만기로 봤다면 잔존일수가 803일이 되어 1,648,494원이 되므로, 만기가 짧은 대출은 부과기간도 함께 줄어든다는 점을 기억해야 합니다. 연 5%라면 하루 이자는 41,096원이고, 수수료 회수에는 약 40일이 걸립니다.</p>
+        <h3>사례 B — 3억 원, 요율 0.91%, 만기가 3년보다 짧은 대출</h3>
+        <p>2027년 2월 2일 실행, 만기 2029년 12월 31일, 2027년 11월 22일 상환입니다(하나은행 고정금리형 0.91% 기준). 만기까지가 3년에 못 미쳐 부과기간이 1,063일로 짧아지고, 경과 293일을 빼면 잔존 770일입니다. 수수료는 3억 원 × 0.91% × 770 ÷ 1,063 = 1,977,516원입니다. 같은 금액을 3년 만기로 봤다면 잔존일수가 803일이 되어 2,000,173원이 되므로, 만기가 짧은 대출은 부과기간도 함께 줄어든다는 점을 기억해야 합니다. 연 5%라면 하루 이자는 41,096원이고, 수수료 회수에는 약 48일이 걸립니다.</p>
 
         <h2 id="g5">5. 자주 틀리는 지점</h2>
         <ul>
@@ -327,7 +328,7 @@
           </details>
           <details>
             <summary>1년 뒤에 갚으면 수수료가 얼마나 되나요?</summary>
-            <p>대출기간을 3년으로 볼 때 남은 2년분, 즉 요율의 약 3분의 2가 적용됩니다. 1억 원을 요율 0.55%로 빌리고 1년 뒤 갚으면 1억 원 × 0.55% × 730일 ÷ 1,095일 = 약 36만 7천 원입니다. 2년 뒤라면 남은 1년분이라 절반인 약 18만 3천 원으로 줄어듭니다.</p>
+            <p>대출기간을 3년으로 볼 때 남은 2년분, 즉 요율의 약 3분의 2가 적용됩니다. 1억 원을 요율 0.67%로 빌리고 1년 뒤 갚으면 1억 원 × 0.67% × 731일 ÷ 1,096일 = 약 44만 7천 원(446,870원)입니다. 2년 뒤라면 남은 1년분이라 절반인 약 22만 3천 원(223,129원)으로 줄어듭니다.</p>
           </details>
           <details>
             <summary>일부만 갚아도 수수료가 붙나요?</summary>
@@ -335,22 +336,24 @@
           </details>
           <details>
             <summary>은행마다 요율이 왜 다른가요?</summary>
-            <p>2025년 1월 13일부터 중도상환수수료를 자금운용 차질에 따른 손실과 행정·모집비용 같은 실비용 안에서만 받도록 제도가 바뀌었고, 금융회사가 해마다 실비용을 다시 산정해 공시합니다. 대출 종류·금리 방식·계약 시점에 따라 요율이 달라 2026년 가계 부동산담보 기준으로 KB국민은 0.55%(변동)·0.75%(고정), 신한은 0.69%·0.59%, 우리는 0.95%·0.71%입니다.</p>
+            <p>2025년 1월 13일부터 중도상환수수료를 자금운용 차질에 따른 손실과 행정·모집비용 같은 실비용 안에서만 받도록 제도가 바뀌었고, 금융회사가 해마다 실비용을 다시 산정해 공시합니다. 대출 종류·금리 방식·계약 시점에 따라 요율이 달라, 2027년 1월 공시 가계 부동산담보 기준으로 KB국민은 0.67%(변동)·0.68%(고정), 신한은 0.71%·0.60%, 하나는 0.86%·0.91%, NH농협은 0.97%·0.77%, 우리는 0.95%·0.71%입니다.</p>
           </details>
           <details>
             <summary>수수료를 내고 갚는 게 이득인가요?</summary>
-            <p>남은 기간의 이자 절감액이 수수료보다 크면 이득입니다. 수수료는 3년 안에 갚을수록 크고 시간이 지나면 줄어들며, 이자 절감액은 갚는 날부터 만기까지의 기간에 비례합니다. 1억 원을 연 4.5%로 빌렸다면 하루 이자가 약 1만 2,300원이므로, 수수료 36만 7천 원은 약 30일치 이자입니다. 한 달만 더 보유해도 회수되는 셈입니다.</p>
+            <p>남은 기간의 이자 절감액이 수수료보다 크면 이득입니다. 수수료는 3년 안에 갚을수록 크고 시간이 지나면 줄어들며, 이자 절감액은 갚는 날부터 만기까지의 기간에 비례합니다. 1억 원을 연 4.5%로 빌렸다면 하루 이자가 약 1만 2,329원이므로, 수수료 44만 7천 원은 약 36일치 이자입니다. 36일만 더 보유해도 회수되는 셈입니다.</p>
           </details>
         </div>
 
         <div class="sources">
           <strong>적용 기준과 근거</strong><br>
-          · 은행연합회 소비자포털 「대출관련 중도상환수수료율」(2026년 공시, 가계) — 계산식과 은행별 요율<br>
+          · 은행연합회 소비자포털 「대출관련 중도상환수수료율」(2027년 공시, 2027-01-01 적용, 가계) — 계산식과 은행별 요율<br>
+          · 아이뉴스24 2027-01-01 보도 「변동형 주담대 중도상환수수료 줄인상」 — KB국민 0.67·0.68%, 신한 0.71·0.60%, 하나 0.86·0.91%, NH농협 0.97·0.77%, 신용대출 KB 0.08·0.12%·신한 0.04·0.08%·NH 0.05·0.01%<br>
+          · 카카오뱅크 2026-12-10 안내 — 주택담보대출 중도상환해약금 면제 2027-06-30 신청분까지 연장<br>
           · 금융위원회 「금융소비자보호에 관한 감독규정」 제14조 제6항 제9호 개정(2024-07) — 실비용 범위 내 부과, 2025-01-13 시행<br>
           · 금융위원회 「상호금융업 감독규정」 개정 의결(2025-10-22) — 상호금융권 중도상환수수료 개편, 2026-01-01 시행<br>
           · 금융소비자보호법 제20조 제1항 제4호 — 계약 성립일부터 3년 이내 상환에만 부과 가능<br>
-          · KB국민은행 「중도상환수수료」 안내(2026-07-07 기준) — 수수료율표, 3년 초과 대출의 만기 간주, 연간 10% 면제<br>
-          · 요율은 2026-11 확인값이며, 실제 수수료는 약정서와 상환 시점 조회 금액이 기준입니다.
+          · KB국민은행 「중도상환수수료」 안내 — 수수료율표, 3년 초과 대출의 만기 간주, 연간 10% 면제<br>
+          · 요율은 2027-01-01 공시·보도 확인값이며 2026년 공시 요율은 2026년 중 체결한 계약에 적용됩니다. 실제 수수료는 약정서와 상환 시점 조회 금액이 기준입니다.
         </div>
       </article>
 
@@ -359,13 +362,13 @@
         <div class="card-grid">
           <a class="tool-card" href="../loan-calc/index.html">
             <span class="tool-icon" aria-hidden="true">🏦</span>
-            <h3>2026 대출 원리금 계산기</h3>
+            <h3>대출 원리금 계산기</h3>
             <p>중도상환으로 아끼는 이자를 상환방식별로 비교.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
           <a class="tool-card" href="../dsr-calc/index.html">
             <span class="tool-icon coral" aria-hidden="true">📊</span>
-            <h3>2026 DSR 계산기</h3>
+            <h3>2027 DSR 계산기</h3>
             <p>갈아타기 전에 내 소득으로 얼마까지 되는지 확인.</p>
             <span class="tool-go">계산해 보기</span>
           </a>
@@ -629,7 +632,7 @@
     var c = collect(), r = compute(c);
     if (!r.ok) return "중도상환금액과 날짜를 먼저 입력해 주세요.";
     return [
-      "[딴짓플레이] 2026 중도상환수수료 계산",
+      "[딴짓플레이] 2027 중도상환수수료 계산",
       "중도상환금액 " + won(c.amount) + " · 요율 " + c.feeRate + "%",
       "실행 " + ymd(c.start) + " · 상환 " + ymd(c.pay) + " · 만기 " + ymd(c.end),
       "부과기간 " + r.total + "일 · 경과 " + r.elapsed + "일 · 잔존 " + r.remain + "일 (" + r.ratio.toFixed(2) + "%)",
@@ -680,10 +683,10 @@
   });
   $("exampleBtn").addEventListener("click", function () {
     $("amount").value = "100,000,000";
-    $("feeRate").value = "0.55";
-    $("bankPreset").value = "0.55";
-    $("startDate").value = "2026-01-15";
-    $("payDate").value = "2026-11-22";
+    $("feeRate").value = "0.67";
+    $("bankPreset").value = "0.67";
+    $("startDate").value = "2027-01-15";
+    $("payDate").value = "2027-11-22";
     $("endDate").value = "2046-01-15";
     $("originalAmount").value = "0";
     $("exemptRate").value = "10";
@@ -695,10 +698,10 @@
   });
   $("resetBtn").addEventListener("click", function () {
     $("amount").value = "";
-    $("feeRate").value = "0.55";
-    $("bankPreset").value = "0.55";
-    $("startDate").value = "2026-01-15";
-    $("payDate").value = "2026-11-22";
+    $("feeRate").value = "0.67";
+    $("bankPreset").value = "0.67";
+    $("startDate").value = "2027-01-15";
+    $("payDate").value = "2027-11-22";
     $("endDate").value = "2046-01-15";
     $("originalAmount").value = "0";
     $("exemptRate").value = "10";
